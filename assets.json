@@ -478,5 +478,14 @@
         "assets/characters/blink/nakako-teary-wet-2.png"
       ]
     }
+  },
+  "browFrames": {
+    "nakako": {
+      "angry": [
+        null,
+        "assets/characters/blink/nakako-angry-brow-1.png",
+        "assets/characters/blink/nakako-angry-brow-2.png"
+      ]
+    }
   }
 }

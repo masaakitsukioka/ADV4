@@ -1,0 +1,421 @@
+実行日時: 2026-11-30T19:00:29+09:00
+PlaywrightでChromeとWebKitを使用。テスト出力は作業用の複製に保存。
+共通ハーネスと録画スクリプトを除く45本を実行。ナカコの録画は別途実行。
+PASS: 45 / FAIL: 0
+
+$ node tests/apple-layout-261121.cjs
+exit=0
+PASS iphone-se 667 375
+PASS iphone-mini 812 375
+PASS iphone-16 852 393
+PASS iphone-17 874 402
+PASS iphone-air 912 420
+PASS iphone-plus 932 430
+PASS iphone-max 956 440
+PASS ipad-mini 1133 744
+PASS ipad-11 1180 820
+PASS ipad-pro-11 1210 834
+PASS ipad-air-13 1366 1024
+PASS ipad-13 1376 1032
+PASS mac-air 1470 830
+PASS macbook 1512 860
+PASS fhd 1920 1080
+PASS monitor 2560 1305
+PASS air-safari 912 356
+PASS 16-safari 852 340
+PASS ipad-safari 1180 760
+PASS asymmetric left-only safe area and bottom-only home bar
+
+
+$ node tests/assets.cjs
+exit=0
+PASS: 126 PNG dimensions (70 existing + 54 Nakako portraits + 2 backgrounds), masks and aligned frame registrations, asset definitions, target coordinate transforms at 3 sizes, image success/failure and stale image callbacks
+
+
+$ node tests/cmd-261120.cjs
+exit=0
+PASS: nine viewports, fixed neighbouring command positions/fonts, 1.28 scale bounds, .4 opacity/reset, eight targets without scrolling/clipping/obscuring, translucent return backing/padding/radius/no shadow, 472x531 parent/body/img/canvas frame
+
+
+$ node tests/conditions.cjs
+exit=0
+PASS: condition/effect/once/visit unit tests; scenario JS/JSON equality
+
+
+$ node tests/debug-261118.cjs
+exit=0
+PASS 1920x1080
+PASS 1280x720
+PASS 390x844: rotation notice
+
+
+$ node tests/debug-dialogue.cjs
+exit=0
+PASS 1920x1080: 180 dialogue entries
+PASS 1280x720: 180 dialogue entries
+PASS 390x844: rotation notice
+
+
+$ node tests/deduce-261118.cjs
+exit=0
+PASS 1920x1080
+PASS 1280x720
+PASS 390x844: rotation notice
+
+
+$ node tests/deduce-crash-measure-261121.cjs
+exit=0
+PASS webkit iphone-air warnings 0
+
+
+$ node tests/deduce-crash-memory-261121.cjs
+exit=0
+PASS chromium bounded portrait cache/canvas, single lighting bitmap, worker release, deduction layer
+PASS webkit bounded portrait cache/canvas, single lighting bitmap, worker release, deduction layer
+
+
+$ node tests/deduce-crash-recovery-261121.cjs
+exit=0
+PASS chromium automatic save, interrupted recovery, marker cleared, storage denial, manual slot preserved
+PASS webkit automatic save, interrupted recovery, marker cleared, storage denial, manual slot preserved
+
+
+$ node tests/deduce-polish.cjs
+exit=0
+PASS: questions at nine sizes with compact compose inside scene, q3/q4 no overlap, varied sidebar/no duplicate number, balanced ink stamp, 140% solved with 1.8s reveal/1s hold/.5s fade, live ending scene and reset
+
+
+$ node tests/expr-a.cjs
+exit=0
+PASS: six expression images, full-image blink/mouth frames, character-specific mappings and missing-tag fallbacks
+
+
+$ node tests/idle.cjs
+exit=0
+PASS: real 15s exploration/10s dialogue waits, 70ms blink frames, 400ms separation, 180ms double blink, choices/deduction, reduced-motion blink/mouth, shared breathing and expression hop
+
+
+$ node tests/landscape-only-261121.cjs
+exit=0
+PASS 1920 1080
+PASS 1280 720
+PASS 912 356
+PASS 912 420
+PASS 844 390
+PASS 667 375
+PASS 915 412
+PASS 1180 820
+PASS portrait pause/resume, manifest and 50px safe areas
+
+
+$ node tests/logic.cjs
+exit=0
+PASS: room-local commands, once-only acquisition, current movement and visits
+
+
+$ node tests/manga-fix1.cjs
+exit=0
+PASS: six enlarged command rows have operable letter centres; corridor targets on arrival/click; no orphan arrow; paper choices; all five deduction leads readable; audit rejects narrow/clipped text
+
+
+$ node tests/manga-fix2.cjs
+exit=0
+PASS: permanent paper/actors; retained expressions; normal 26ms typing; stale command focus Enter/Space; 80ms stagger; same list and selection after dialogue; listener completion/save/legacy/validation; room/new-game reset
+
+
+$ node tests/manga-rebuild.cjs
+exit=0
+PASS: examination mark, speaker/name/body/inline advance, choices, notebook, movement, rotated cover coordinates, 8 time/place renders, light cache and screenshots
+
+
+$ node tests/menu-note-261120.cjs
+exit=0
+PASS: five tabs/keyboard, P from every page, persistent arrival/read/reaction, inline PHS selection, 3-slot save/load/settings/legacy, 5-person original chart and 17-person grouped views/no overlap, unchanged five-person labels, ArmedLemon swap, empty doodles, deduction lock, 1920/1280 screenshots
+
+
+$ node tests/menu-phs-browser.cjs
+exit=0
+PASS: persistent/deferred arrival, five-tab navigation, inline PHS/reactions/read state, actual 3-slot save/load/title/legacy, unscrolled relation chart at three sizes, memo full text, focus trap, touch, deduction lock
+
+
+$ node tests/menu-phs.cjs
+exit=0
+PASS: conditional one-time receipt, unread/read, undiscovered nodes, conditional real names, hinted/deceased records, relation update tokens, save roundtrip, old saves, invalid notebook rejection, scenario equality.
+
+
+$ node tests/mobile-landscape-261120.cjs
+exit=0
+PASS 1280x720: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 36.9px
+PASS 912x356: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 37.0px
+PASS 912x420: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 37.0px
+PASS 844x390: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 37.0px
+PASS 667x375: stage positions, both characters, dialogue and deduction
+PASS: visual viewport resize/scroll, offsets and asymmetric safe-area protection
+
+
+$ node tests/nakako-261121.cjs
+exit=0
+PASS: right actor, expressions, wet animation, reduced motion, conversation and room resets
+
+
+$ node tests/nakako-animation-unit.cjs
+exit=0
+PASS: brow sequence/timing, blink and talk priority, cancellation, wet cycle, reduced motion
+
+
+$ node tests/portrait-animation.cjs
+exit=0
+PASS: closed/half/open mouth cycle, immediate close after reveal, idle half/closed/open blink and no simultaneous speaking blink
+
+
+$ node tests/presentation-resolution.cjs
+exit=0
+PASS: aligned full-portrait replacement, closed base, missing/invalid fallback, no stacked image
+
+
+$ node tests/qa-deduction-hit-261121.cjs
+exit=0
+PASS chromium 852x340: deduction text tap and confirmation
+PASS chromium 912x356: deduction text tap and confirmation
+PASS chromium 667x375: deduction text tap and confirmation
+PASS webkit 852x340: deduction text tap and confirmation
+PASS webkit 912x356: deduction text tap and confirmation
+PASS webkit 667x375: deduction text tap and confirmation
+
+
+$ node tests/qa-fix1-261121.cjs
+exit=0
+PASS chromium 852 340 partial, filled, wrong
+PASS chromium 912 356 partial, filled, wrong
+PASS chromium 667 375 partial, filled, wrong
+PASS chromium 812 375 partial, filled, wrong
+PASS chromium 852 393 partial, filled, wrong
+PASS chromium 912 420 partial, filled, wrong
+PASS chromium 1180 820 partial, filled, wrong
+PASS chromium 1920 1080 partial, filled, wrong
+PASS webkit 852 340 partial, filled, wrong
+PASS webkit 912 356 partial, filled, wrong
+PASS webkit 667 375 partial, filled, wrong
+PASS webkit 812 375 partial, filled, wrong
+PASS webkit 852 393 partial, filled, wrong
+PASS webkit 912 420 partial, filled, wrong
+PASS webkit 1180 820 partial, filled, wrong
+PASS webkit 1920 1080 partial, filled, wrong
+
+
+$ node tests/qa-fix1-notebook-261121.cjs
+exit=0
+PASS chromium 852 340 tabs, real names, toast and dialogue
+PASS chromium 912 356 tabs, real names, toast and dialogue
+PASS chromium 667 375 tabs, real names, toast and dialogue
+PASS chromium 812 375 tabs, real names, toast and dialogue
+PASS chromium 852 393 tabs, real names, toast and dialogue
+PASS chromium 912 420 tabs, real names, toast and dialogue
+PASS chromium 1180 820 tabs, real names, toast and dialogue
+PASS chromium 1920 1080 tabs, real names, toast and dialogue
+PASS webkit 852 340 tabs, real names, toast and dialogue
+PASS webkit 912 356 tabs, real names, toast and dialogue
+PASS webkit 667 375 tabs, real names, toast and dialogue
+PASS webkit 812 375 tabs, real names, toast and dialogue
+PASS webkit 852 393 tabs, real names, toast and dialogue
+PASS webkit 912 420 tabs, real names, toast and dialogue
+PASS webkit 1180 820 tabs, real names, toast and dialogue
+PASS webkit 1920 1080 tabs, real names, toast and dialogue
+
+
+$ node tests/qa-lifetime-261121.cjs
+exit=0
+[{"virtualMinutes":0,"cycles":0,"heapBytes":2075628,"heapTotalBytes":2686976,"nodes":3516,"documents":3,"listeners":96},{"virtualMinutes":10,"cycles":20,"heapBytes":2176084,"heapTotalBytes":2686976,"nodes":3548,"documents":3,"listeners":140},{"virtualMinutes":20,"cycles":40,"heapBytes":2194664,"heapTotalBytes":2686976,"nodes":3534,"documents":3,"listeners":122},{"virtualMinutes":30,"cycles":60,"heapBytes":2200692,"heapTotalBytes":2686976,"nodes":3548,"documents":3,"listeners":140}]
+
+
+$ node tests/qa-loading-261121.cjs
+exit=0
+PASS chromium: slow font shows loading and falls back after 8s
+PASS webkit: slow font shows loading and falls back after 8s
+
+
+$ node tests/qa-notebook-layout-261121.cjs
+exit=0
+PASS 844x390: relation labels and PHS instructions
+PASS 667x375: relation labels and PHS instructions
+PASS 912x420: relation labels and PHS instructions
+PASS 956x440: relation labels and PHS instructions
+PASS 852x340: relation labels and PHS instructions
+
+
+$ node tests/qa-playthrough-261121.cjs
+exit=0
+PASS chromium iphone-se warnings 0
+PASS chromium iphone-mini warnings 0
+PASS chromium iphone-16 warnings 0
+PASS chromium iphone-17 warnings 0
+PASS chromium iphone-air warnings 0
+PASS chromium iphone-plus warnings 0
+PASS chromium iphone-max warnings 0
+PASS chromium ipad-mini warnings 0
+PASS chromium ipad-11 warnings 0
+PASS chromium ipad-pro-11 warnings 0
+PASS chromium ipad-air-13 warnings 0
+PASS chromium ipad-13 warnings 0
+PASS chromium mac-air warnings 0
+PASS chromium macbook warnings 0
+PASS chromium fhd warnings 0
+PASS chromium monitor warnings 0
+PASS chromium air-safari warnings 0
+PASS chromium 16-safari warnings 0
+PASS chromium ipad-safari warnings 0
+PASS webkit iphone-air warnings 0
+PASS webkit ipad-11 warnings 0
+
+
+$ node tests/qa-settings-261121.cjs
+exit=0
+PASS chromium: four settings, three slots, overwrite and reload restored
+PASS webkit: four settings, three slots, overwrite and reload restored
+
+
+$ node tests/qa-ui-261121.cjs
+exit=0
+PASS chromium-852x340 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-912x356 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-667x375 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-912x420 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-956x440 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1180x820 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1376x1032 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1512x860 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1920x1080 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-852x340 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-912x356 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-667x375 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-912x420 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-956x440 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1180x820 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1376x1032 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1512x860 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1920x1080 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+
+
+$ node tests/qa-webkit-261121.cjs
+exit=0
+PASS WebKit 912x420: tap, keyboard, menu, rotation pause/resume
+PASS WebKit 1180x820: tap, keyboard, menu, rotation pause/resume
+PASS WebKit: denied storage on load and save shows an error without crashing
+
+
+$ node tests/qa-worker-261121.cjs
+exit=0
+PASS chromium worker: [{"label":"朝","ms":517,"frames":31,"bitmap":{"width":1920,"height":1080}},{"label":"昼","ms":0,"frames":0,"bitmap":null},{"label":"放課後","ms":237,"frames":14,"bitmap":{"width":1920,"height":1080}},{"label":"夜","ms":257,"frames":16,"bitmap":{"width":1920,"height":1080}}]
+PASS webkit worker: [{"label":"朝","ms":1224,"frames":74,"bitmap":{"width":1920,"height":1080}},{"label":"昼","ms":0,"frames":0,"bitmap":null},{"label":"放課後","ms":426,"frames":25,"bitmap":{"width":1920,"height":1080}},{"label":"夜","ms":459,"frames":28,"bitmap":{"width":1920,"height":1080}}]
+
+
+$ node tests/saves.cjs
+exit=0
+PASS: examination save/restore, old-save migration, rejection of malformed keys, new-game reset and retained slot
+
+
+$ node tests/scene-transfers.cjs
+exit=0
+PASS: place stamp/background transition, shared manuscript dialogue and exit guard, restart restores manga stage
+
+
+$ node tests/se-261118.cjs
+exit=0
+PASS: real movement and item acquisition timing, no repeat/show/load sounds, multiple items, separate OFF setting and legacy saves
+
+
+$ node tests/stability.cjs
+exit=0
+PASS: reveal/advance, IME and repeated-key guards, native button activation, choice cancels automatic advance, stale dialogue stays closed
+
+
+$ node tests/story.cjs
+exit=0
+PASS: command-only story, room-local discovery, random chat, transition ordering, no deduction exit, persistent problem window, ABC replacement/swapping, three saves, restart, legacy saves, three-line message pagination.
+PASS: no-repeat incident priority then ten daily chats per scene, saveable chat history, show excludes Saiji, item discovery/inspection/show variants, narration portraits, instant writing dismissal with persistent actors, success/reveal choreography.
+
+
+$ node tests/transfers.cjs
+exit=0
+PASS: retired file-transfer UI absent; three current save slots and denied/quota storage handled
+
+
+$ node tests/ui-audit.cjs（初回の110秒上限に達したため、画面サイズを分けて再実行）
+exit=0
+SIZES=1920x1080,1280x720 exit=0
+1920x1080 done 35 states; errors 0 http 0
+1280x720 done 35 states; errors 0 http 0
+■ 会話本文の細い列・描画範囲・切れ：0件
+■ 画面外にはみ出す文字：0件
+■ 枠で切れる文字：0件
+■ 12px未満の文字：0件
+■ 36px未満のボタン：0件
+■ 他の要素に隠れるボタン：0件
+■ コントラスト不足：0件
+■ 同梱外の書体で描画：0件
+■ 作者見本の副次情報・装飾（記録のみ）：0件
+
+SIZES=1024x768,768x1024,844x390 exit=0
+1024x768 done 35 states; errors 0 http 0
+768x1024 portrait notice verified
+844x390 done 35 states; errors 0 http 0
+■ 会話本文の細い列・描画範囲・切れ：0件
+■ 画面外にはみ出す文字：0件
+■ 枠で切れる文字：0件
+■ 12px未満の文字：0件
+■ 36px未満のボタン：0件
+■ 他の要素に隠れるボタン：0件
+■ コントラスト不足：0件
+■ 同梱外の書体で描画：0件
+■ 作者見本の副次情報・装飾（記録のみ）：0件
+
+SIZES=667x375,390x844,375x667,360x640 exit=0
+667x375 done 35 states; errors 0 http 0
+390x844 portrait notice verified
+375x667 portrait notice verified
+360x640 portrait notice verified
+■ 会話本文の細い列・描画範囲・切れ：0件
+■ 画面外にはみ出す文字：0件
+■ 枠で切れる文字：0件
+■ 12px未満の文字：0件
+■ 36px未満のボタン：0件
+■ 他の要素に隠れるボタン：0件
+■ コントラスト不足：0件
+■ 同梱外の書体で描画：0件
+■ 作者見本の副次情報・装飾（記録のみ）：0件
+
+
+$ node tests/ui-layout.cjs
+exit=0
+PASS 1920x1080: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 1280x720: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 1024x768: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 768x1024: rotation notice and input disabled
+PASS 844x390: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 667x375: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 390x844: rotation notice and input disabled
+PASS 375x667: rotation notice and input disabled
+PASS 360x640: rotation notice and input disabled
+
+
+$ node tests/record-nakako.cjs
+exit=0
+
+Chromeで読み込み・動画のシークを確認（名前、幅、高さ、録画の秒数）
+normal 1920 1080
+surprised 1920 1080
+thinking 1920 1080
+confident 1920 1080
+smile 1920 1080
+angry 1920 1080
+down 1920 1080
+annoyed 1920 1080
+rage 1920 1080
+teary 1920 1080
+right-actor-switch 1920 1080 8.88
+teary-wet 1920 1080 9.2
+angry-brow 1920 1080 9.36

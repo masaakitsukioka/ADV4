@@ -191,3 +191,5 @@ body,#game{background:#f7f5ee;color:#141414}
 @keyframes rightActorIn{from{translate:40% 0;opacity:0}to{translate:0 0;opacity:1}}
 @keyframes rightActorOut{from{translate:0 0;opacity:1}to{translate:40% 0;opacity:0}}
 @media(prefers-reduced-motion:reduce){#game #characterStage .right-enter .character-body,#game #characterStage .right-exit .character-body{animation:none!important}}
+
+#mangaStage #nakakoCard .character-body{animation-duration:3.9s;animation-delay:-1.3s}

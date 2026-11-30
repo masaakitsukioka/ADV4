@@ -29,6 +29,14 @@ assert.equal(all.length,26);
 assert.deepEqual(assets.emotionOverrides,reference.emotionOverrides);assert.deepEqual(assets.emotionMap,reference.emotionMap);
 assert.deepEqual(assets.mouthFrames,reference.mouthFrames);assert.deepEqual(assets.blinkFrames,reference.blinkFrames);assert.deepEqual(assets.wetFrames,reference.wetFrames);for(const file of assets.wetFrames.nakako.teary.slice(1)){const png=fs.readFileSync(path.join(base,file));assert.equal(png.readUInt32BE(16),1280);assert.equal(png.readUInt32BE(20),1440)}
 for(const kind of ['mouthFrames','blinkFrames'])for(const person of ['haruki','saiji','nakako'])for(const mood of Object.keys(reference.characters[person]))for(const file of assets[kind][person][mood].slice(1)){const png=fs.readFileSync(path.join(base,file));assert.equal(png.readUInt32BE(16),1280);assert.equal(png.readUInt32BE(20),1440)}
+assert.deepEqual(assets.browFrames,reference.browFrames);
+const portraits=new Set();
+for(const person of ['haruki','saiji','nakako']){
+ for(const file of Object.values(assets.characters[person]))portraits.add(file);
+ for(const kind of ['mouthFrames','blinkFrames','wetFrames','browFrames'])for(const frames of Object.values(assets[kind]?.[person]||{}))for(const file of frames.slice(1))portraits.add(file);
+}
+assert.equal(portraits.size,124);
+for(const file of portraits){const png=fs.readFileSync(path.join(base,file));assert.equal(png.readUInt32BE(16),1280,file);assert.equal(png.readUInt32BE(20),1440,file)}
 for(const file of Object.values(reference.windowMasks)){const png=fs.readFileSync(path.join(base,file));assert.equal(png.readUInt32BE(16),1920);assert.equal(png.readUInt32BE(20),1080)}
 assert(!html.includes('.svg'));assert(!html.includes('🧑🏻'));assert(!html.includes('background:#181b28!important'));
 for(const size of [{width:1280,height:800},{width:844,height:390},{width:667,height:375}]){
@@ -51,5 +59,5 @@ for(const size of [{width:1280,height:800},{width:844,height:390},{width:667,hei
  requests.find(x=>x.path.endsWith('haruki_surprised.png')).onload();await Promise.resolve();assert(elements.harukiArt.src.endsWith('haruki_surprised.png'));
  run('setCharacterImage("saiji","思案")');requests.find(x=>x.path.endsWith('saiji_thinking.png')).onerror();await Promise.resolve();assert.equal(elements.saijiArt.style.display,'none');
  run('ASSETS.scenes.classroom.background="missing.png";state.room="classroom";setSceneBackground("classroom")');requests.find(x=>x.path==='missing.png').onerror();await Promise.resolve();assert.equal(elements.pixelScene.style.visibility,'visible');assert.equal(elements.scene.style.backgroundImage,'none');
- console.log('PASS: 124 PNG dimensions (70 existing + 52 new portraits + 2 backgrounds), masks and aligned frame registrations, asset definitions, target coordinate transforms at 3 sizes, image success/failure and stale image callbacks');
+ console.log('PASS: 126 PNG dimensions (70 existing + 54 Nakako portraits + 2 backgrounds), masks and aligned frame registrations, asset definitions, target coordinate transforms at 3 sizes, image success/failure and stale image callbacks');
 })().catch(e=>{console.error(e);process.exitCode=1});

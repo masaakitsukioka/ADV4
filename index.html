@@ -331,6 +331,7 @@ const NAKAKO_EXPRESSIONS=['normal','surprised','thinking','confident','smile','a
 ASSETS.characters.nakako=Object.fromEntries(NAKAKO_EXPRESSIONS.map(key=>[key,`assets/characters/nakako_${key}.png`]));
 ASSETS.mouthFrames.nakako=Object.fromEntries(NAKAKO_EXPRESSIONS.map(key=>[key,[null,1,2].map(n=>n?`assets/characters/talk/nakako-${key}-mouth-${n}.png`:null)]));
 ASSETS.blinkFrames.nakako=Object.fromEntries(NAKAKO_EXPRESSIONS.map(key=>[key,[null,1,2].map(n=>n?`assets/characters/blink/nakako-${key}-eyes-${n}.png`:null)]));
+ASSETS.browFrames={nakako:{angry:[null,'assets/characters/blink/nakako-angry-brow-1.png','assets/characters/blink/nakako-angry-brow-2.png']}};
 ASSETS.wetFrames={nakako:{teary:[null,'assets/characters/blink/nakako-teary-wet-1.png','assets/characters/blink/nakako-teary-wet-2.png']}};
 ASSETS.emotionOverrides.nakako={'通常':'normal','驚き':'surprised','思案':'thinking','困惑':'thinking','確信':'confident','納得':'confident','自信':'confident','笑顔':'smile','怒り':'angry','落ち込み':'down','悲しみ':'down','呆れ':'annoyed','激怒':'rage','泣きそう':'teary','涙':'teary'};
 let rightActor='saiji',rightSwapTimer=null;
@@ -358,7 +359,7 @@ function switchRightActor(id,instant=false){
 }
 function resetRightCharacter(){switchRightActor('saiji',true)}
 function characterExpression(id,emotion){const key=ASSETS.emotionOverrides[id]?.[emotion]||(id==='nakako'?'normal':ASSETS.emotionMap[emotion])||'normal';return ASSETS.characters[id]?.[key]?key:'normal'}
-function prunePortraitImages(id,key){const keep=new Set([ASSETS.characters[id]?.[key],...(ASSETS.mouthFrames[id]?.[key]||[]),...(ASSETS.blinkFrames[id]?.[key]||[]),...(ASSETS.wetFrames?.[id]?.[key]||[])]);for(const path of imageCache.keys())if((path.startsWith('assets/characters/'+id+'_')||path.startsWith('assets/characters/talk/'+id+'-')||path.startsWith('assets/characters/blink/'+id+'-'))&&!keep.has(path))imageCache.delete(path)}
+function prunePortraitImages(id,key){const keep=new Set([ASSETS.characters[id]?.[key],...(ASSETS.mouthFrames[id]?.[key]||[]),...(ASSETS.blinkFrames[id]?.[key]||[]),...(ASSETS.wetFrames?.[id]?.[key]||[]),...(ASSETS.browFrames?.[id]?.[key]||[])]);for(const path of imageCache.keys())if((path.startsWith('assets/characters/'+id+'_')||path.startsWith('assets/characters/talk/'+id+'-')||path.startsWith('assets/characters/blink/'+id+'-'))&&!keep.has(path))imageCache.delete(path)}
 function setCharacterImage(id,emotion,bounce=false){const key=characterExpression(id,emotion),path=ASSETS.characters[id]?.[key];const img=$(id+'Art');if(!img)return;prunePortraitImages(id,key);img.style.display='none';$(id+'Fallback').style.display='';loadImage(path).then(im=>{if(img.dataset.request!==path)return;if(im){const changed=img.dataset.shown!==path;img.src=path;img.dataset.shown=path;img.style.display='block';$(id+'Fallback').style.display='none';if(changed&&bounce&&typeof bounceCharacter==='function')bounceCharacter(id)}});img.dataset.request=path}
 function setSceneBackground(roomId){
  const path=ASSETS.scenes[roomId]?.background,scene=$('scene');

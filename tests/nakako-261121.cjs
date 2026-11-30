@@ -22,6 +22,10 @@ const {chromium}=require('playwright'),assert=require('assert');
    const frames=await page.evaluate(async()=>{const seen=new Set();for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,100));if($('nakakoTalk').dataset.animation==='wet')seen.add($('nakakoTalk').dataset.frame)}return [...seen]});assert(frames.includes('1')&&frames.includes('2'),JSON.stringify(frames));
   }
   await page.evaluate(()=>{textSettings.index=0;say([['ナカコ','口パク優先の長い仮の台詞です。'.repeat(10),'涙']])});await page.waitForTimeout(600);assert.equal(await page.evaluate(()=>$('nakakoTalk').dataset.animation),'talk');await page.evaluate(()=>{advance();textSettings.index=3});if(reducedMotion==='no-preference'){await page.waitForTimeout(500);assert.equal(await page.evaluate(()=>$('nakakoTalk').dataset.animation),'wet')}
+  await page.evaluate(()=>{say([['ナカコ','仮の台詞','怒り']]);window.brows=new Set();window.browSample=setInterval(()=>{const c=$('nakakoTalk');if(c.dataset.animation==='brow'&&!c.classList.contains('hidden'))brows.add(c.dataset.frame)},10)});
+  await page.waitForTimeout(6500);
+  const brows=await page.evaluate(()=>{clearInterval(browSample);return [...brows]});
+  if(reducedMotion==='reduce'){assert.deepEqual(brows,[]);assert.equal(await page.evaluate(()=>browTimer),null)}else assert(brows.includes('1')&&brows.includes('2'),JSON.stringify(brows));
   await page.evaluate(()=>say([['サイジ','仮の台詞','通常']]));assert.equal(await page.evaluate(()=>rightActor),'saiji');
   await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);advance()});assert.equal(await page.evaluate(()=>rightActor),'saiji');
   await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);lastPortraitDay=-1;renderManga()});assert.equal(await page.evaluate(()=>rightActor),'saiji');

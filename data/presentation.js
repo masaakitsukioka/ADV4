@@ -21,11 +21,23 @@ function showItemGraphic(key,label){
 }
 function itemGraphicFor(item){return SCENARIO.items[item]?.graphic?.[state.flags.okaboChecked?'examined':'closed']||SCENARIO.items[item]?.graphic?.closed}
 const blinkTimers=new Map(),portraitTokens=new Map();
+let browTimer=null,browGeneration=0;
+function stopBrow(){browGeneration++;clearTimeout(browTimer);browTimer=null}
+function startBrow(id){
+ stopBrow();if(presentationReduced())return;const generation=browGeneration,token=portraitTokens.get(id);
+ const valid=()=>generation===browGeneration&&portraitTokens.get(id)===token&&rightActor===id&&!presentationReduced();
+ function wait(){browTimer=setTimeout(()=>{let step=0;function tick(){
+  if(!valid())return;const canvas=$(id+'Talk');
+  if(!canvas.classList.contains('hidden')&&canvas.dataset.animation!=='brow'){wait();return}
+  canvas.dataset.animation='brow';displayPortraitFrame(id,ASSETS.browFrames[id].angry,[1,2,1,0,1,0][step++],valid);
+  if(step<6)browTimer=setTimeout(tick,70);else browTimer=setTimeout(()=>{if(!valid())return;hidePortraitFrame(id);wait()},70);
+ }tick()},1500+Math.random()*2000)}wait();
+}
 let wetTimer=null,wetGeneration=0;
 function stopWet(){wetGeneration++;clearTimeout(wetTimer);wetTimer=null}
 function startWet(id){stopWet();if(presentationReduced())return;const generation=wetGeneration,token=portraitTokens.get(id);let frame=1;const valid=()=>generation===wetGeneration&&portraitTokens.get(id)===token&&rightActor===id;function tick(){if(!valid())return;$(id+'Talk').dataset.animation='wet';displayPortraitFrame(id,ASSETS.wetFrames[id].teary,frame,valid);frame=frame===1?2:1;wetTimer=setTimeout(tick,250)}wetTimer=setTimeout(tick,250)}
 function hidePortraitFrame(id){$(id+'Talk').classList.add('hidden');$(id+'Talk').dataset.frame='0';$(id+'Card').classList.remove('animating')}
-function clearBlink(id){if(id==='nakako')stopWet();clearTimeout(blinkTimers.get(id));blinkTimers.delete(id);portraitTokens.set(id,(portraitTokens.get(id)||0)+1)}
+function clearBlink(id){if(id==='nakako'){stopWet();stopBrow()}clearTimeout(blinkTimers.get(id));blinkTimers.delete(id);portraitTokens.set(id,(portraitTokens.get(id)||0)+1)}
 function stopTalking(){
  talkGeneration++;clearTimeout(talkTimer);talkTimer=null;
  for(const id of existingCharacterIds()){clearBlink(id);hidePortraitFrame(id)}
@@ -51,12 +63,14 @@ async function displayPortraitFrame(id,paths,frame,valid){
 const blinkReservations=new Map(),portraitBounceFrames=new Map();
 function scheduleBlink(id){
  clearBlink(id);if(id==='nakako'&&characterExpression(id,$(id+'Emotion').textContent)==='teary'){startWet(id);return}const token=portraitTokens.get(id);
+ if(id==='nakako'&&characterExpression(id,$(id+'Emotion').textContent)==='angry')startBrow(id);
  const valid=()=>portraitTokens.get(id)===token;
  const start=()=>{if(!valid())return;
   const card=$(id+'Card'),style=getComputedStyle(card);
   if($('characterStage').classList.contains('hidden')||style.visibility==='hidden'||style.display==='none'){scheduleBlink(id);return}
   const now=performance.now(),other=id==='haruki'?rightActor:'haruki',until=blinkReservations.get(other)||0;
   if(now<until){blinkTimers.set(id,setTimeout(start,until-now+1));return}
+  if(id==='nakako'){stopBrow();hidePortraitFrame(id)}
   const twice=Math.random()<.15;
   blinkReservations.set(id,now+210+(twice?180+210:0)+400);
   const key=characterExpression(id,$(id+'Emotion').textContent),frames=ASSETS.blinkFrames?.[id]?.[key];let i=0;

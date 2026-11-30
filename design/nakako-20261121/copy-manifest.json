@@ -1,0 +1,272 @@
+[
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-game_261121.png",
+    "target": "assets/characters/nakako_normal.png",
+    "sha256": "19dc4a2f96820355f3473038b9a5e161e2b6729431344f193017d6a7135630b5"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-eyes-half_261121.png",
+    "target": "assets/characters/blink/nakako-normal-eyes-1.png",
+    "sha256": "bc35a073bd173342282b6e27ecdffe4863884bfbd64714b700a0fdb180695204"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-eyes-closed_261121.png",
+    "target": "assets/characters/blink/nakako-normal-eyes-2.png",
+    "sha256": "58b006cd1e841a6bddc2fe156950a7a07d23a5701a57a3adb56054189a939178"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-mouth-half_261121.png",
+    "target": "assets/characters/talk/nakako-normal-mouth-1.png",
+    "sha256": "44be06033da865a280d6fc3e23c07c5482fa4d5b6f21c313c80ef3d3d552d6a5"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-mouth-open_261121.png",
+    "target": "assets/characters/talk/nakako-normal-mouth-2.png",
+    "sha256": "72bba072858fa922f32f222c05d7222f88edc164bacc146514a40df3b516b07b"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-surprised-game_261121.png",
+    "target": "assets/characters/nakako_surprised.png",
+    "sha256": "44a4aedc398a313cb30d0d8bc12e91888c43ce6d605bb4e44bf2b32a28cd41c3"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-surprised-eyes-half_261121.png",
+    "target": "assets/characters/blink/nakako-surprised-eyes-1.png",
+    "sha256": "84cbcf1d9196606ec7b862d49f53085decf3fc272f6025b0aedd218e0938ca9a"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-surprised-eyes-closed_261121.png",
+    "target": "assets/characters/blink/nakako-surprised-eyes-2.png",
+    "sha256": "e289d7f32efc7e89a9c6552ff07d606c6b542f6d5b10076a8eb750d2d36ada86"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-surprised-mouth-half_261121.png",
+    "target": "assets/characters/talk/nakako-surprised-mouth-1.png",
+    "sha256": "6d3134601fee8216de6566f5656f230aa9c009eceae3cecbfaf42c4cc7dc347b"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-surprised-mouth-open_261121.png",
+    "target": "assets/characters/talk/nakako-surprised-mouth-2.png",
+    "sha256": "f63fc3e2680325ed3d34b0259d4327c1d9c0ef881758c981eab30ecf6d736f57"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-thinking-game_261130.png",
+    "target": "assets/characters/nakako_thinking.png",
+    "sha256": "4089374019c2d8ef7bb36198ecb0d133637206fd2b47ecb37cf719fc095e028d"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-thinking-eyes-half_261130.png",
+    "target": "assets/characters/blink/nakako-thinking-eyes-1.png",
+    "sha256": "509b913a26401ea22d4c0b176cd3e4420bbf13e1523a0638cb0e3abf9250c8e5"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-thinking-eyes-closed_261130.png",
+    "target": "assets/characters/blink/nakako-thinking-eyes-2.png",
+    "sha256": "83202fbeb3effed6e4194997c50611eb9f04af4187fe138e6b21294cfe809c27"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-thinking-mouth-half_261130.png",
+    "target": "assets/characters/talk/nakako-thinking-mouth-1.png",
+    "sha256": "ff79fc7454042afa734597a7299d05d92137a068694615c34abfa949f3a32f4e"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-thinking-mouth-open_261130.png",
+    "target": "assets/characters/talk/nakako-thinking-mouth-2.png",
+    "sha256": "b37a178b5bff8a23126ecb598a5f36e76c164068afe373a688c05e9292078530"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-confident-game_261121.png",
+    "target": "assets/characters/nakako_confident.png",
+    "sha256": "32ab1c9eaf0d9b1bc1061fe17ae86252394c9e2950fad52595d2ebce0ed808d2"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-confident-eyes-half_261121.png",
+    "target": "assets/characters/blink/nakako-confident-eyes-1.png",
+    "sha256": "4105dcd0ea1324e8d68b2b49aac4c23ddbef89c6540d66d7f654cb259c63c01b"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-confident-eyes-closed_261121.png",
+    "target": "assets/characters/blink/nakako-confident-eyes-2.png",
+    "sha256": "d8b8b6f44a9679f009ec8cad43d44e2b3e3aa025fdedae7182e0108a452bac9c"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-confident-mouth-half_261121.png",
+    "target": "assets/characters/talk/nakako-confident-mouth-1.png",
+    "sha256": "4b240d5749103a5f5e210f955f303deac29cba5919d8bb7e4b3c69100a4b7dc2"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-confident-mouth-open_261121.png",
+    "target": "assets/characters/talk/nakako-confident-mouth-2.png",
+    "sha256": "68898aa4143a0468347cb732f2d4400b2d8f809c2ffc0bb49c8d5213e04a4d65"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-smile-game_261130.png",
+    "target": "assets/characters/nakako_smile.png",
+    "sha256": "f2dcfc77c19e527105147459b1de86a0188319974786a3cae066a1233f6e3fb1"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-smile-eyes-half_261130.png",
+    "target": "assets/characters/blink/nakako-smile-eyes-1.png",
+    "sha256": "448bfca8a30452a12f0065fe0fea431359d8e2a7c60726436d85b712425fa739"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-smile-eyes-closed_261130.png",
+    "target": "assets/characters/blink/nakako-smile-eyes-2.png",
+    "sha256": "774ab9a89f7c03968dd711af8a84a155183a823acc4c1770ce8779c2cbbae1c2"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-smile-mouth-half_261130.png",
+    "target": "assets/characters/talk/nakako-smile-mouth-1.png",
+    "sha256": "19e2f985d010b6c9bfe2c28239c5e3d7736ab396581bc2629179cdf1902da21d"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-smile-mouth-open_261130.png",
+    "target": "assets/characters/talk/nakako-smile-mouth-2.png",
+    "sha256": "f82fe582dbe0507ae8bc4b9b8efb2c4b5dc4ab241e02f38018cac687abfba739"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-angry-game_261130.png",
+    "target": "assets/characters/nakako_angry.png",
+    "sha256": "e1ab9b589e78af5e1c7d30a17f5d01664d09ee43ee7fc53385441b5b6fa8f4fc"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-angry-eyes-half_261130.png",
+    "target": "assets/characters/blink/nakako-angry-eyes-1.png",
+    "sha256": "6078e0e4aeae4e3e7badd9a89a57748eacefe980b016889ad5d3a95f83396fde"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-angry-eyes-closed_261130.png",
+    "target": "assets/characters/blink/nakako-angry-eyes-2.png",
+    "sha256": "96d705872d190fc30e5e6ff82d0732242424f16b1487c80557253eb148052f44"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-angry-mouth-half_261130.png",
+    "target": "assets/characters/talk/nakako-angry-mouth-1.png",
+    "sha256": "074b5ce8f9ecda3f87f2ddcbcd6743a0311513898d6353e9930219bedc26d09d"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-angry-mouth-open_261130.png",
+    "target": "assets/characters/talk/nakako-angry-mouth-2.png",
+    "sha256": "e040ea384166cd81230ceffd8338ab8a2d5969d7608cf86b355bbc1de95b7cda"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-down-game_261130.png",
+    "target": "assets/characters/nakako_down.png",
+    "sha256": "a2ba08b99a1ee7a86ef313983124f120820ea3b1e7d93fce01c478cd3a00f3bf"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-down-eyes-half_261130.png",
+    "target": "assets/characters/blink/nakako-down-eyes-1.png",
+    "sha256": "a124e044ddb72df7399844c740acb430f89d439a9401987856be38db3627b4dc"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-down-eyes-closed_261130.png",
+    "target": "assets/characters/blink/nakako-down-eyes-2.png",
+    "sha256": "ce32ff3d53f866a54b033488ba375b82855e44d75fd96e1fec21180e5fef00ec"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-down-mouth-half_261130.png",
+    "target": "assets/characters/talk/nakako-down-mouth-1.png",
+    "sha256": "2152c85cca23ae02bbf55f906cfc03c0891d2b563aa40946e34efa177a6881c5"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-down-mouth-open_261130.png",
+    "target": "assets/characters/talk/nakako-down-mouth-2.png",
+    "sha256": "f35343ca94c619d79105306c0b042ef144a680a090ed6a51917e3fdadeb56c06"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-annoyed-game_261130.png",
+    "target": "assets/characters/nakako_annoyed.png",
+    "sha256": "63227cf7d26eaf3fbf55e552de78f6fddab3c59ba7cf5c989e813c21d1c457d8"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-annoyed-eyes-half_261130.png",
+    "target": "assets/characters/blink/nakako-annoyed-eyes-1.png",
+    "sha256": "60bffb7124cf6bc3c338aa93adbbadcaf3058f5a252f565f4f17fd37a6295de8"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-annoyed-eyes-closed_261130.png",
+    "target": "assets/characters/blink/nakako-annoyed-eyes-2.png",
+    "sha256": "17853013c60bd8e357c3b9c9ee62bb869e69b04f7ad862f8abb7840872ef5834"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-annoyed-mouth-half_261130.png",
+    "target": "assets/characters/talk/nakako-annoyed-mouth-1.png",
+    "sha256": "001b57c28ebd7719ed7245a514bd2a29c6b7c713e806cbb24d8b221b70d6e9e4"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-annoyed-mouth-open_261130.png",
+    "target": "assets/characters/talk/nakako-annoyed-mouth-2.png",
+    "sha256": "c8ed279038dcdc186054c332f3f1a7bfecd97069d0f1e61abe3903d5b1568bcc"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-rage-game_261121.png",
+    "target": "assets/characters/nakako_rage.png",
+    "sha256": "678f8d5ca1c8f8d72cdc5c07022f04c3e8eb78117fd537892dbd5e9dddd4ce68"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-rage-eyes-half_261121.png",
+    "target": "assets/characters/blink/nakako-rage-eyes-1.png",
+    "sha256": "f292c5fd024631c74eeea2b345757f0eaa9d79877f328f78edf17ede33d79676"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-rage-eyes-closed_261121.png",
+    "target": "assets/characters/blink/nakako-rage-eyes-2.png",
+    "sha256": "27bde2a1ca8f78d61b0c8c4423ccfa55d2c8f82f527920fb63e96ac7e2b1ad0f"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-rage-mouth-half_261121.png",
+    "target": "assets/characters/talk/nakako-rage-mouth-1.png",
+    "sha256": "5a2dc370fcac3a3bab5a654c5521a47d4dcf9546d846cee6d1cc3bfc7731d737"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-rage-mouth-open_261121.png",
+    "target": "assets/characters/talk/nakako-rage-mouth-2.png",
+    "sha256": "4d067b4ccf2b8956d7db49b5b2c4961f97011c4eede58766efb8046f0f20df86"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-teary-game_261121.png",
+    "target": "assets/characters/nakako_teary.png",
+    "sha256": "d040131c361de08fc8017579d0fdff327aa56600a041c7564cce41a8cfeeae7f"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-teary-eyes-half_261121.png",
+    "target": "assets/characters/blink/nakako-teary-eyes-1.png",
+    "sha256": "5885105cb6261b8d20a3cf9b85c47414710e98c12572b83f0670cca151148626"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-teary-eyes-closed_261121.png",
+    "target": "assets/characters/blink/nakako-teary-eyes-2.png",
+    "sha256": "6ed6ecd6c2d451440d2e968cac239eb0c8af6872046ca136f68db5f5528af680"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-teary-mouth-half_261121.png",
+    "target": "assets/characters/talk/nakako-teary-mouth-1.png",
+    "sha256": "2d7170d3268389501c7e0487c00f3920d679da1ffc232d315394456d70283530"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-teary-mouth-open_261121.png",
+    "target": "assets/characters/talk/nakako-teary-mouth-2.png",
+    "sha256": "0192ef6661c90ac43cb283dbafed345cf583b994e770cac8bb6553c8718d7056"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-teary-eyes-wet1_261121.png",
+    "target": "assets/characters/blink/nakako-teary-wet-1.png",
+    "sha256": "dd4476ee0b3d3277f2d5d8dcce54b78d444f49e96191969bdb967bea1f9864e7"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-angry-brow-1_261130.png",
+    "target": "assets/characters/blink/nakako-angry-brow-1.png",
+    "sha256": "a40054ec91f5aabd93a69ddf20f1000ffbb07c36ac59af72632bd95a19c3ff01"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-teary-eyes-wet2_261121.png",
+    "target": "assets/characters/blink/nakako-teary-wet-2.png",
+    "sha256": "08e1ec6ed31ae45c81e2040332a8c0bdb1854049ad97a0d560396fab50111e5f"
+  },
+  {
+    "source": "/Volumes/Extreme SSD/ADV資料/キャラクター/nakako/nakako-angry-brow-2_261130.png",
+    "target": "assets/characters/blink/nakako-angry-brow-2.png",
+    "sha256": "4f801fa9b3777e060e4a78a01348fab6caf2caa2a80522b8e36a3a6abd929afd"
+  }
+]
