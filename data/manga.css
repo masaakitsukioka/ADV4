@@ -150,7 +150,7 @@ body,#game{background:#f7f5ee;color:#141414}
 #mangaStage #nextMark{animation:blink .85s steps(2,start) infinite}
 /* Header first, then one aligned paper cutout every 80 ms. */
 #mangaStage #commandDetail.list-enter h2{animation:listHeadingIn .14s ease-out both}
-#mangaStage #commandDetail.list-enter #commandChildren>*{animation:listPaperIn .16s ease-out var(--entry-delay,80ms) both}
+#mangaStage #commandDetail.list-enter #commandChildren>:where(:not(.new-command-paper,.new-command-settled)){animation:listPaperIn .16s ease-out var(--entry-delay,80ms) both}
 @keyframes listHeadingIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes listPaperIn{from{opacity:0;transform:translateY(10px) rotate(var(--paper-turn,0deg))}to{opacity:1;transform:translateY(0) rotate(var(--paper-turn,0deg))}}
 @media(prefers-reduced-motion:reduce){
@@ -193,4 +193,18 @@ body,#game{background:#f7f5ee;color:#141414}
  #game #mangaStage #characterStage .room-occupant,
  #game #mangaStage #characterStage .room-occupant.in-room,
  #mangaStage .character-body{transition:none}
+}
+
+/* Newly available command papers settle after the regular row entrance. */
+@media(prefers-reduced-motion:no-preference){
+ #mangaStage #commandDetail #commandChildren button.new-command-paper{
+  animation:newCommandPaper .48s var(--new-paper-delay,.15s) both;
+ }
+ @keyframes newCommandPaper{
+  0%{opacity:0;transform:translateX(28px) rotate(calc(var(--paper-turn,0deg) + 7deg))}
+  52%{opacity:1;transform:translateX(-5px) rotate(var(--paper-turn,0deg))}
+  65%{transform:rotate(var(--paper-turn,0deg));box-shadow:4px 5px #00000026}
+  78%{box-shadow:4px 5px #00000026,inset 0 0 0 160px #fff,0 0 12px 3px #fff}
+  100%{transform:rotate(var(--paper-turn,0deg));box-shadow:4px 5px #00000026}
+ }
 }

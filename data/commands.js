@@ -5,15 +5,107 @@ const dailyConversationHistory=new Map();
 function learnCommandNames(text){
  for(const person of SCENARIO.commands.people)if(text.includes(person.name))state.flags[person.flag]=true;
 }
-function commandInvestigations(){
- const entries=room().targets.map(t=>({id:t.id,label:t.name,run:()=>examine(t.id,t.name)}));
+const commandListKinds=['move','listen','investigate','search','show','showRecipient'];
+const investigationOrder=['desk','shelf','window','prepDoor','floor','notice','door'];
+const commandEntryKey=(kind,...parts)=>JSON.stringify([kind,...parts]);
+const occupantId=person=>person.id||person.name;
+function roomOccupants(roomId=state.room,progress=state){
+ return (DATA.rooms[roomId].occupants||[]).filter(person=>Events.matches(person.when,{...progress,room:roomId}));
+}
+function initialOccupant(person,roomId){
+ return Events.matches(person.when,{room:roomId,flags:SCENARIO.initial.flags,inventory:[],completedEvents:{},visits:{[SCENARIO.initial.room]:1}});
+}
+function personRoom(person){
+ return Object.keys(DATA.rooms).find(id=>roomOccupants(id).some(occupant=>occupant.name===person.name));
+}
+function showRecipients(roomId){
+ return roomOccupants(roomId).filter(person=>person.name!=='サイジ'&&person.id!=='saiji');
+}
+function commandPeople(){
+ return SCENARIO.commands.people.filter(person=>state.flags[person.flag]&&(!person.searchLines||personRoom(person)));
+}
+function commandInvestigations(roomId){
+ const current=DATA.rooms[roomId], progress={...state,room:roomId};
+ const entries=current.targets.slice().sort((a,b)=>
+  (investigationOrder.indexOf(a.id)<0?99:investigationOrder.indexOf(a.id))-(investigationOrder.indexOf(b.id)<0?99:investigationOrder.indexOf(b.id))
+ ).map(target=>({key:commandEntryKey('target',target.id),base:true,id:target.id,label:target.name,run:()=>examine(target.id,target.name)}));
  for(const extra of SCENARIO.commands.investigations){
-  if(extra.room===state.room&&Events.matches(extra.when,state))entries.push({id:extra.target,label:extra.label,run:()=>examine(extra.target,extra.label)});
+  if(extra.room===roomId&&Events.matches(extra.when,progress))entries.push({
+   key:commandEntryKey('extra',extra.target,extra.label),id:extra.target,label:extra.label,run:()=>examine(extra.target,extra.label)
+  });
  }
- for(const item of state.inventory.filter(item=>SCENARIO.items[item]?.room===state.room))entries.push({label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>inspectItem(item)});
+ for(const item of state.inventory.filter(item=>SCENARIO.items[item]?.room===roomId))entries.push({
+  key:commandEntryKey('item',item),label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>inspectItem(item)
+ });
  return entries;
 }
-function commandPeople(){return SCENARIO.commands.people.filter(p=>state.flags[p.flag])}
+function listenEntry(person,roomId){
+ const id=occupantId(person),listenKey=roomId+':'+id,events=person.events||[{lines:person.lines}];
+ const event=Events.select(events,{...state,room:roomId}),listenIndex=events.indexOf(event);
+ return {key:commandEntryKey('occupant',id),base:initialOccupant(person,roomId),
+  label:person.name,listenKey,listenIndex,run:()=>{
+   if(!event)return;
+   const record=()=>{
+    state.listened[listenKey]??=[];
+    if(!state.listened[listenKey].includes(listenIndex))state.listened[listenKey].push(listenIndex);
+    render();
+   };
+   if(person.events){record();runEvent(event)}else commandSpeak(event.lines,record);
+  }};
+}
+function commandEntries(kind,roomId){
+ if(kind==='investigate')return commandInvestigations(roomId);
+ if(kind==='listen')return roomOccupants(roomId).map(person=>listenEntry(person,roomId));
+ if(kind==='showRecipient')return showRecipients(roomId).map(person=>({
+  key:commandEntryKey('occupant',occupantId(person)),label:person.name,
+  base:initialOccupant(person,roomId),
+  run:()=>showItemToPerson(state.showingItem,person)
+ }));
+ if(kind==='search')return commandPeople().map(person=>({key:commandEntryKey('person',person.flag),label:person.name,run:()=>searchPerson(person)}));
+ if(kind==='show')return state.inventory.map(item=>({
+  key:commandEntryKey('item',item),label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>chooseItemToShow(item)
+ }));
+ return Object.entries(DATA.rooms).filter(([id])=>id!==roomId).map(([id,room])=>({
+  key:commandEntryKey('room',id),base:true,label:SCENARIO.commandLabels?.rooms?.[id]||room.name,
+  run:()=>{commandSelection=null;moveTo(id)}
+ }));
+}
+function updateCommandOrder(){
+ for(const roomId of Object.keys(DATA.rooms)){
+  for(const kind of commandListKinds){
+   const scope=roomId+':'+kind,entries=commandEntries(kind,roomId);
+   for(const entry of entries){
+    if(entry.base)continue;
+    const order=state.commandOrder[scope]??=[];
+    if(!order.includes(entry.key))order.push(entry.key);
+   }
+  }
+ }
+}
+function markNewCommandPapers(box,scope,entries,enter){
+ if(state.mode!=='exploration')return;
+ const pending=entries.filter(entry=>!entry.base);
+ if(!pending.length)return;
+ const seen=state.commandSeen[scope]??=[];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const keys=new Set(pending.map(entry=>entry.key));
+ for(const button of box.children){
+  const key=button.dataset.entryKey;
+  if(!keys.has(key)||seen.includes(key)||button.classList.contains('new-command-paper'))continue;
+  if(reduced||typeof decorateMangaCommands!=='function'){seen.push(key);continue}
+  button.style.setProperty('--new-paper-delay',((enter?(entries.length+1)*80+160:0)+150)+'ms');
+  button.classList.add('new-command-paper');
+  button.onanimationstart=event=>{
+   if(event.animationName==='newCommandPaper'&&state.mode==='exploration'&&!seen.includes(key))seen.push(key);
+  };
+  button.onanimationend=event=>{
+   if(event.animationName!=='newCommandPaper')return;
+   button.classList.add('new-command-settled');
+   button.classList.remove('new-command-paper');
+   if(typeof updateCommandArrow==='function')updateCommandArrow();
+  };
+ }
+}
 function commandConversations(){return SCENARIO.commands.conversations.filter(t=>(!t.room||t.room===state.room)&&(!t.when||Events.matches(t.when,state)))}
 function randomConversation(){
  const available=commandConversations(),related=available.filter(t=>t.eventRelated&&!state.flags[t.seenFlag]);
@@ -36,16 +128,18 @@ function showItemToPerson(item,person){
 }
 function chooseItemToShow(item){
  if(!state.inventory.includes(item))return;
- const people=(room().occupants||[]).filter(p=>p.name!=='サイジ'&&p.id!=='saiji');
+ const people=showRecipients();
  if(!people.length){commandSpeak([['','ここには見せる相手がいない。','通常',{item:itemGraphicFor(item),label:item}]]);return}
  commandSelection='showRecipient';state.showingItem=item;renderCommands();
 }
 function commandSpeak(lines,after=null){choicesPending=false;say(lines,after)}
 function searchPerson(person){
- if(person.room&&person.searchLines){
-  const location=state.room===person.room?'here':'elsewhere';
-  commandSpeak(person.searchLines[location]);
-  return;
+ if(person.searchLines){
+  const location=personRoom(person);
+  if(location){
+   commandSpeak(location===state.room?person.searchLines.here:person.searchLines.elsewhere[location]);
+   return;
+  }
  }
  const lines=person.name==='犯人'?
   (state.flags.deductionDone?[['ハルキ','オカボーに話を聞きたいけど、ここにはいないな。','通常'],['サイジ','ナカコに伝える前に、本人に声をかけよう。','通常']]:[['ハルキ','スケッチを破った人を探したいけど、誰なのかまだ確かめられていない。','困惑'],['サイジ','まずは残された手がかりを調べよう。','通常']]):
@@ -58,11 +152,12 @@ function chooseCommand(kind,focusFirst=true){
  if(kind==='chat'){randomConversation();return}
  if(kind==='search'&&!commandPeople().length){renderCommands();commandSpeak([['','まだ探す相手がいない。']]);return}
  if(kind==='show'&&!state.inventory.length){renderCommands();commandSpeak([['','見せられるアイテムをまだ持っていない。']]);return}
- if(kind==='listen'&&!(room().occupants||[]).length){renderCommands();commandSpeak([['','ここには誰もいない。']]);return}
+ if(kind==='listen'&&!roomOccupants().length){renderCommands();commandSpeak([['','ここには誰もいない。']]);return}
  commandSelection=kind;renderCommands();
- if(focusFirst)$('commandChildren').querySelector('button')?.focus();
+ if(focusFirst)$('commandChildren').querySelector('button')?.focus({preventScroll:true});
 }
 function renderCommands(){
+ if(state.flags.introSeen)updateCommandOrder();
  const visible=((['exploration','dialogue'].includes(state.mode)&&!deductionActive)||state.mode==='deduction-transition')&&state.flags.introSeen;
  showWindow('commandWindows',visible);
  if(!visible){commandSelection=null;commandListKey=null;commandListContext=null;if(typeof updateCommandArrow==='function')updateCommandArrow();return}
@@ -74,27 +169,22 @@ function renderCommands(){
  if(!commandSelection||commandSelection==='chat'){commandListKey=null;commandListContext=null;$('commandChildren').replaceChildren();if(typeof decorateMangaCommands==='function')decorateMangaCommands();return;}
  $('commandHeading').textContent=headings[commandSelection];
  const box=$('commandChildren');
- let entries=[];
- if(commandSelection==='listen'){
-  const occupants=room().occupants||[];
-  entries=occupants.map(person=>{const key=state.room+':'+(person.id||person.name),events=person.events||[{lines:person.lines}],event=Events.select(events,state),index=events.indexOf(event);return{label:person.name,listenKey:key,listenIndex:index,run:()=>{if(!event)return;const record=()=>{state.listened??={};state.listened[key]??=[];if(!state.listened[key].includes(index))state.listened[key].push(index);render()};if(person.events){record();runEvent(event)}else commandSpeak(event.lines,record)}}});
- }else if(commandSelection==='investigate')entries=commandInvestigations();
- else if(commandSelection==='search')entries=commandPeople().map(p=>({label:p.name,run:()=>searchPerson(p)}));
- else if(commandSelection==='show')entries=state.inventory.map(item=>({label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>chooseItemToShow(item)}));
- else if(commandSelection==='showRecipient')entries=(room().occupants||[]).filter(p=>p.name!=='サイジ'&&p.id!=='saiji').map(p=>({label:p.name,run:()=>showItemToPerson(state.showingItem,p)}));
- else if(commandSelection==='move')entries=Object.entries(DATA.rooms).filter(([id])=>id!==state.room).map(([id,r])=>({label:SCENARIO.commandLabels?.rooms?.[id]||r.name,run:()=>{commandSelection=null;moveTo(id)}}));
- if(commandSelection==='investigate'){const order=['desk','shelf','window','prepDoor','floor','notice','door'];entries.sort((a,b)=>(order.indexOf(a.id)<0?99:order.indexOf(a.id))-(order.indexOf(b.id)<0?99:order.indexOf(b.id)))}
- const key=JSON.stringify([state.room,commandSelection,entries.map(e=>[e.id||e.listenKey||'',e.label,e.listenIndex])]);
+ const scope=state.room+':'+commandSelection,available=commandEntries(commandSelection,state.room);
+ const additions=new Map(available.filter(entry=>!entry.base).map(entry=>[entry.key,entry]));
+ const entries=[...available.filter(entry=>entry.base),...(state.commandOrder[scope]||[])
+  .filter(id=>state.mode!=='dialogue'||state.commandSeen[scope]?.includes(id))
+  .map(id=>additions.get(id)).filter(Boolean)];
+ const key=JSON.stringify([scope,entries.map(entry=>[entry.key,entry.label,entry.listenIndex])]);
  const unchanged=key===commandListKey;
  if(unchanged&&typeof decorateMangaCommands==='function'){
   if(state.mode==='dialogue')$('commandDetail').classList.remove('list-enter');
-  decorateMangaCommands(false);return;
+  markNewCommandPapers(box,scope,entries,false);decorateMangaCommands(false);return;
  }
  const selectedKey=box.querySelector?.('.paper-selected')?.dataset.entryKey,context=JSON.stringify([state.room,commandSelection]),enter=context!==commandListContext;
  commandListKey=key;commandListContext=context;box.replaceChildren();box.classList.toggle('many-targets',entries.length>5);
  if(!entries.length){commandSelection=null;commandListKey=null;commandListContext=null;showWindow('commandDetail',false);return}
- for(const entry of entries){const b=document.createElement('button');b.type='button';b.textContent=entry.label;b.dataset.entryKey=JSON.stringify([entry.id||entry.listenKey||'',entry.label]);if(b.dataset.entryKey===selectedKey)b.classList.add('paper-selected');if(entry.id){b.dataset.target=entry.id;b.dataset.itemLabel=entry.label;}if(entry.listenKey){b.dataset.listenKey=entry.listenKey;b.dataset.listenIndex=entry.listenIndex;}b.onclick=()=>{if(state.mode==='exploration')entry.run()};box.appendChild(b)}
- const back=document.createElement('button');back.type='button';back.className='command-back';back.textContent='もどる';back.onclick=()=>{commandSelection=null;renderCommands();$('commandRoots').querySelector('button')?.focus()};box.appendChild(back);$('commandDetail').style.setProperty?.('--command-count',entries.length+1);if(typeof decorateMangaCommands==='function'){decorateMangaCommands(enter);return}if(window.innerHeight){const available=window.innerHeight-$('commandDetail').getBoundingClientRect().top-90;const row=Math.max(20,Math.min(42,available/(entries.length+1)));$('commandDetail').style.setProperty('--command-row',row+'px');$('commandDetail').style.setProperty('--command-font',Math.min(17,row*.53,$('commandDetail').getBoundingClientRect().width/15)+'px')}
+ for(const entry of entries){const b=document.createElement('button');b.type='button';b.textContent=entry.label;b.dataset.entryKey=entry.key;if(b.dataset.entryKey===selectedKey)b.classList.add('paper-selected');if(entry.id){b.dataset.target=entry.id;b.dataset.itemLabel=entry.label;}if(entry.listenKey){b.dataset.listenKey=entry.listenKey;b.dataset.listenIndex=entry.listenIndex;}b.onclick=()=>{if(state.mode==='exploration')entry.run()};box.appendChild(b)}
+ const back=document.createElement('button');back.type='button';back.className='command-back';back.textContent='もどる';back.onclick=()=>{commandSelection=null;renderCommands();$('commandRoots').querySelector('button')?.focus()};box.appendChild(back);$('commandDetail').style.setProperty?.('--command-count',entries.length+1);markNewCommandPapers(box,scope,entries,enter);if(typeof decorateMangaCommands==='function'){decorateMangaCommands(enter);return}if(window.innerHeight){const available=window.innerHeight-$('commandDetail').getBoundingClientRect().top-90;const row=Math.max(20,Math.min(42,available/(entries.length+1)));$('commandDetail').style.setProperty('--command-row',row+'px');$('commandDetail').style.setProperty('--command-font',Math.min(17,row*.53,$('commandDetail').getBoundingClientRect().width/15)+'px')}
 }
 for(const [kind,label] of [['move','移動'],['listen','聞く'],['investigate','調べる'],['search','探す'],['show','見せる'],['chat','会話']]){
  const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.command=kind;b.setAttribute('aria-controls','commandDetail');b.onclick=event=>chooseCommand(kind,!event||event.detail===0);$('commandRoots').appendChild(b);

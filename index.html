@@ -348,8 +348,8 @@ function ensureRightActor(id){
  $('characterStage').appendChild(card);setCharacterImage(id,'通常');
 }
 function syncRoomCharacters(){
- if(typeof renderManga!=='function')return;
- const occupants=room().occupants||[];
+ if(typeof renderManga!=='function'||state.mode==='dialogue')return;
+ const occupants=roomOccupants();
  for(const {id} of RIGHT_ACTORS){
   if(id==='saiji')continue;
   const present=occupants.some(person=>person.id===id);
@@ -388,7 +388,7 @@ function drawScene(roomId){
  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#808080';ctx.fillRect(0,0,canvas.width,canvas.height);
 }
 
-const state={mode:'exploration',room:SCENARIO.initial.room,flags:{...SCENARIO.initial.flags},inventory:[],visits:{[SCENARIO.initial.room]:1},completedEvents:{},examined:{},listened:{},selected:null,dialogue:[],lineIndex:0,afterDialogue:null,deductionStep:0,errors:0};
+const state={mode:'exploration',room:SCENARIO.initial.room,flags:{...SCENARIO.initial.flags},inventory:[],visits:{[SCENARIO.initial.room]:1},completedEvents:{},examined:{},listened:{},commandOrder:{},commandSeen:{},selected:null,dialogue:[],lineIndex:0,afterDialogue:null,deductionStep:0,errors:0};
 const $=id=>document.getElementById(id), room=()=>DATA.rooms[state.room];
 const textSettings={speeds:[60,26,13,0],labels:['おそい','ふつう','はやい','一瞬'],index:1,auto:false,sound:true,se:true};let typingTimer=null,autoTimer=null,typingDone=false,displayedChars=0,dialogueGeneration=0;
 function setSpeaker(name){
@@ -547,6 +547,7 @@ function selectSaveSlot(action,slot){
 function restoreSave(saved){if(typeof resetNotebookUI==='function')resetNotebookUI();panelRevision++;
  let checked;try{checked=Saves.validate(saved)}catch(e){saveMessage(e.message);return}
  if(typeof resetPresentation==='function')resetPresentation();if(typeof deductionActive!=='undefined'){deductionActive=false;deductionTransitionGeneration++;$('deductionStage').classList.add('hidden')}
+ if(typeof commandListKey!=='undefined'){commandListKey=null;commandListContext=null}
  // 検証を完了してから置換。入室イベントや訪問回数更新は呼び出さない。
  $('opening').classList.add('hidden');
  closeDialogueLayer();choicesPending=false;typingDone=false;displayedChars=0;

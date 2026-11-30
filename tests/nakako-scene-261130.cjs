@@ -86,7 +86,7 @@ async function dialogue(page, lines, capture = () => null, record = false) {
 const scenario = require('../data/scenario.json');
 const corridor = scenario.rooms.corridor;
 const person = corridor.occupants[0];
-const listenEvent = id => person.events.find(event => event.id === 'nakako-' + id);
+const listenEvent = id => [person,...scenario.rooms.classroom.occupants].flatMap(occupant=>occupant.events).find(event => event.id === 'nakako-' + id);
 const mark = page => entry(page, nakako).getAttribute('data-examined');
 const set = (page, flags) => page.evaluate(flags => { Object.assign(state.flags, flags); render(); }, flags);
 
@@ -104,7 +104,7 @@ async function checkCommands(page) {
  await drain(page);
  const search = scenario.commands.people.find(person => person.name === nakako);
  await select(page, 'search', nakako);
- await dialogue(page, search.searchLines.elsewhere);
+ await dialogue(page, search.searchLines.elsewhere.corridor);
  await firstEntry(page, false);
  await select(page, 'search', nakako);
  await dialogue(page, search.searchLines.here);
@@ -117,6 +117,7 @@ async function checkCommands(page) {
   [4, 'duty', {dutyChecked:true}], [5, 'solved', {okaboChecked:true}],
  ]) {
   await set(page, flags);
+  if(id==='duty')await select(page,'move','美術準備室');
   await command(page, 'listen');
   assert.equal(await mark(page), null, id);
   await entry(page, nakako).click();
@@ -147,7 +148,6 @@ async function checkCommands(page) {
  await set(page, {okaboChecked:true});
  await show(okaboBook, 1, '03-show-okabo-open', '激怒');
 
- await select(page, 'move', '美術準備室');
  await page.evaluate(() => startDeduction());
  for (let i = 0; i < 4; i++) {
   await page.waitForFunction(() => state.mode === 'deduction');
@@ -167,7 +167,6 @@ async function checkCommands(page) {
  await drain(page);
  await page.locator('#panel.ending-card').getByRole('button', {name:'調査にもどる'}).click();
  assert.equal(await page.evaluate(() => state.mode), 'exploration');
- await select(page, 'move', '旧校舎廊下');
  const received = () => page.evaluate(() => state.notebook.received.filter(id => id === 'mail-nakako-02').length);
  assert.equal(await received(), 0);
  await command(page, 'listen');

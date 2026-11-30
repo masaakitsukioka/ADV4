@@ -109,11 +109,9 @@ async function checkScene(page) {
 
  await select(page,'investigate','当番表');await drain(page);
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),true);
- await root(page,'investigate');await listShot(page,'09-list-corridor',['掲示板','当番表','扉']);
+ await root(page,'investigate');await listShot(page,'09-list-corridor',['掲示板','扉','当番表']);
  await root(page,'search');await listShot(page,'10-list-search',['ナカコ','オカボー','犯人']);
  await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケブ']);
- await entry(page,'ナカコのスケブ').click();
- await listShot(page,'12-list-recipient',['ナカコ']);
 
  const legacy=await page.evaluate(()=>{
   const record=Saves.snapshot(state,textSettings);
@@ -132,11 +130,13 @@ async function checkScene(page) {
  await root(page,'investigate');
  assert.equal(await entry(page,'当番表').getAttribute('data-examined'),'true');
  await select(page,'move','美術準備室');
- await checkCast(page,regular);
- assert.equal(await page.locator('#nakakoCard').evaluate(el=>getComputedStyle(el).visibility),'hidden');
+ await checkCast(page,all);
+ await root(page,'show');
+ await entry(page,'ナカコのスケブ').click();
+ await listShot(page,'12-list-recipient',['ナカコ']);
  await select(page,'investigate','作品棚');await drain(page);
  await root(page,'investigate');
- await listShot(page,'08-list-prep',['机','配置図','作品棚','窓','ドア','床','ナカコのスケブ','オカボーのスケブ']);
+ await listShot(page,'08-list-prep',['机','作品棚','窓','ドア','床','配置図','ナカコのスケブ','オカボーのスケブ']);
  await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケブ','オカボーのスケブ']);
 
  await select(page,'investigate','オカボーのスケブ');await drain(page);

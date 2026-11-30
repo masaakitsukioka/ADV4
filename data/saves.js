@@ -10,6 +10,7 @@
   'corridor:notice:クロ研の当番表':'当番表',
  };
  const fail=()=>{throw new Error('保存データの形式が正しくないか、このシナリオに対応していません。')};
+ const commandLists=new Set(['move','listen','investigate','search','show','showRecipient']);
  function create(scenario,storageProvider){
   const flagTypes=new Map(Object.entries(scenario.initial.flags).map(([k,v])=>[k,typeof v]));
   const items=new Set(), events=new Set();
@@ -21,6 +22,18 @@
    Object.values(value).forEach(collect);
   }
   collect(scenario);
+  function validateCommandHistory(value){
+   const history={};
+   if(value===undefined)return history;
+   if(!object(value))fail();
+   for(const [scope,keys] of Object.entries(value)){
+    const [room,kind,...rest]=scope.split(':');
+    if(rest.length||!own(scenario.rooms,room)||!commandLists.has(kind)||!Array.isArray(keys)||
+       keys.some(key=>typeof key!=='string'||!key)||new Set(keys).size!==keys.length)fail();
+    history[scope]=[...keys];
+   }
+   return history;
+  }
   function validate(data){
    if(!object(data)||data.format!==FORMAT||data.scenarioId!==scenario.meta.id||
       data.saveRevision!==scenario.meta.saveRevision||typeof data.savedAt!=='string'||
@@ -29,6 +42,8 @@
    if(!object(p)||typeof p.room!=='string'||!own(scenario.rooms,p.room)||!object(p.flags)||!object(p.visits)||
       !object(p.completedEvents)||!Array.isArray(p.inventory)||!object(settings))fail();
    const flags={...scenario.initial.flags},visits={},completedEvents={},examined={},listened={};
+   const commandOrder=validateCommandHistory(p.commandOrder),commandSeen=validateCommandHistory(p.commandSeen);
+   for(const [scope,keys] of Object.entries(commandSeen))if(keys.some(key=>!commandOrder[scope]?.includes(key)))fail();
    if(p.examined!==undefined&&!object(p.examined))fail();
    if(p.listened!==undefined&&!object(p.listened))fail();
    const discoveryFlags=new Set(scenario.commands?.discoveryFlags||[]);
@@ -66,19 +81,26 @@
     const person=(scenario.rooms[parts[0]].occupants||[]).find(x=>(x.id||x.name)===parts[1]);if(!person)fail();
     const events=person.events||[{lines:person.lines}];
     if(value===true){const event=global.SaikachiEvents.select(events,{...selectionState,room:parts[0]});if(event)listened[key]=[events.indexOf(event)];}
-    else {if(!Array.isArray(value)||value.some(i=>!Number.isInteger(i)||i<0||i>=events.length)||new Set(value).size!==value.length)fail();listened[key]=[...value];}
+    else {
+     const oldCorridor=p.commandOrder===undefined&&key==='corridor:nakako'&&events[0]?.id==='nakako-layout';
+     const limit=oldCorridor?7:events.length;
+     if(!Array.isArray(value)||value.some(i=>!Number.isInteger(i)||i<0||i>=limit)||new Set(value).size!==value.length)fail();
+     // Earlier corridor saves recorded all seven replies in one list.
+     const indices=oldCorridor?value.filter(i=>i>=4).map(i=>i-4):value;
+     if(!oldCorridor||indices.length)listened[key]=[...indices];
+    }
    }
    if(p.inventory.some(i=>typeof i!=='string'||!items.has(i))||new Set(p.inventory).size!==p.inventory.length)fail();
    if(!Number.isInteger(settings.textSpeed)||settings.textSpeed<0||settings.textSpeed>3||typeof settings.auto!=='boolean'||(settings.sound!==undefined&&typeof settings.sound!=='boolean')||(settings.se!==undefined&&typeof settings.se!=='boolean'))fail();
    return {format:FORMAT,scenarioId:data.scenarioId,saveRevision:data.saveRevision,savedAt:data.savedAt,
-    progress:{room:p.room,flags,inventory:[...p.inventory],visits,completedEvents,examined,listened,notebook:global.SaikachiNotebook.validate(p.notebook,scenario)},
+    progress:{room:p.room,flags,inventory:[...p.inventory],visits,completedEvents,examined,listened,commandOrder,commandSeen,notebook:global.SaikachiNotebook.validate(p.notebook,scenario)},
     settings:{textSpeed:settings.textSpeed,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false}};
   }
   function snapshot(state,settings){
    if(!['exploration','menu'].includes(state.mode))throw new Error('会話や推理を終えてから保存してください。');
    return validate({format:FORMAT,scenarioId:scenario.meta.id,saveRevision:scenario.meta.saveRevision,
     savedAt:new Date().toISOString(),progress:{room:state.room,flags:state.flags,inventory:state.inventory,
-     visits:state.visits,completedEvents:state.completedEvents,examined:state.examined||{},listened:state.listened||{},notebook:state.notebook},settings:{textSpeed:settings.index,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false}});
+     visits:state.visits,completedEvents:state.completedEvents,examined:state.examined||{},listened:state.listened||{},commandOrder:state.commandOrder||{},commandSeen:state.commandSeen||{},notebook:state.notebook},settings:{textSpeed:settings.index,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false}});
   }
   function key(slot){if(!Number.isInteger(slot)||slot<1||slot>3)throw new Error('保存枠が正しくありません。');return PREFIX+scenario.meta.id+'.'+slot;}
   function raw(slot){
