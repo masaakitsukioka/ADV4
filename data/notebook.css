@@ -306,3 +306,5 @@
 #notebook #notebookStage #nbBook .nb-group-pager{position:absolute;right:45px;bottom:8px;display:flex;align-items:center;gap:12px;z-index:8;pointer-events:auto;font:700 max(22px,calc(12.5px / var(--nb-scale))) var(--sans)}
 #notebook #notebookStage #nbBook .nb-page-button{min-width:calc(37px / var(--nb-scale));min-height:calc(37px / var(--nb-scale));padding:4px 12px;background:#f2d74e;text-align:center}
 #notebook #notebookStage #nbBook .nb-page-button:disabled{opacity:.5;cursor:default}
+
+#notebook.nb-direct-mail #nbTabs{visibility:hidden}

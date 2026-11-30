@@ -69,7 +69,7 @@ function beginMangaDeduction(){
  const reduced=presentationReduced();deduceStage.classList.add('deduce-intro');
  const activate=()=>{if(token!==deduceVisualGeneration)return;deduceStage.classList.add('deduce-active');if(tone.dataset.status==='ready')setSceneBackground(state.room);scheduleDeduceMarks()};
  const build=()=>{if(token!==deduceVisualGeneration)return;buildDeduction();state.mode='deduction-transition';for(const b of $('panelBody').querySelectorAll('button'))b.disabled=true};
- const ready=()=>{if(token!==deduceVisualGeneration)return;state.mode='deduction';for(const b of $('panelBody').querySelectorAll('button'))b.disabled=false;deduceStage.classList.remove('deduce-intro');clearDeductionTransition();scheduleDeduceMarks()};
+ const ready=()=>{if(token!==deduceVisualGeneration)return;state.mode='deduction';if(!reduced&&questions[state.deductionStep].lead)displayLine();for(const b of $('panelBody').querySelectorAll('button'))b.disabled=false;deduceStage.classList.remove('deduce-intro');clearDeductionTransition();scheduleDeduceMarks()};
  if(reduced){activate();build();ready();return}setTimeout(activate,550);setTimeout(build,2850);setTimeout(ready,4000);
 }
 function nextMangaQuestion(after){

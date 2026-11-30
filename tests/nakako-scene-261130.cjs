@@ -164,22 +164,19 @@ async function checkCommands(page) {
  }
  await page.locator('.answer-confirm').click();
  await page.waitForFunction(() => state.mode === 'dialogue');
+ for(const [speaker,,tag] of await page.evaluate(()=>state.dialogue)){
+  if(speaker===nakako)seen.add(tag);
+ }
  await drain(page);
  await page.locator('#panel.ending-card').getByRole('button', {name:'調査にもどる'}).click();
  assert.equal(await page.evaluate(() => state.mode), 'exploration');
  const received = () => page.evaluate(() => state.notebook.received.filter(id => id === 'mail-nakako-02').length);
- assert.equal(await received(), 0);
+ assert.equal(await received(), 1);
  await command(page, 'listen');
  assert.equal(await mark(page), null);
  await entry(page, nakako).click();
- await dialogue(page, listenEvent('after-1').lines, tag => ({
-  '通常':'02-listen-6-after', '笑顔':'04-promise',
- })[tag]);
- assert.equal(await page.evaluate(() => state.flags.nakakoPromised), true);
- assert.equal(await received(), 1);
- assert.equal(await mark(page), null, 'short follow-up is still unread');
- await entry(page, nakako).click();
- await dialogue(page, listenEvent('after-2').lines);
+ await dialogue(page, listenEvent('after-2').lines, ()=>'02-listen-6-after');
+ assert.equal(await page.evaluate(() => state.flags.nakakoPromised), false);
  assert.equal(await mark(page), 'true');
  assert.equal(await received(), 1);
  await show(okaboBook, 0, '03-show-okabo-after', '思案');

@@ -108,7 +108,7 @@ function decorateMangaCommands(enter=false){
   b.style.setProperty('--paper-turn',[-3,2,4,-4,2,-2,3,0][i%8]+'deg');
   b.style.setProperty('--paper-shift',[15,25,0,22,7,18,0,12][i%8]+'px');
   if(b.tagName!=='BUTTON')continue;
-  const done=!!((b.dataset.target&&hasSeenInvestigation(b.dataset.target,b.dataset.itemLabel))||(b.dataset.listenKey&&state.listened?.[b.dataset.listenKey]?.includes(Number(b.dataset.listenIndex))));
+  const done=!!((b.dataset.target&&hasSeenInvestigation(b.dataset.target))||(b.dataset.listenKey&&state.listened?.[b.dataset.listenKey]?.includes(Number(b.dataset.listenIndex))));
   const existing=b.querySelector('.examined-check');
   if(!done&&existing){existing.remove();delete b.dataset.examined}
   if(done&&!existing){const mark=document.createElement('img');mark.src='assets/ui/manga/check-'+(i%2?'a':'b')+'.png';mark.alt='調べた';mark.className='examined-check';b.appendChild(mark);b.dataset.examined='true'}

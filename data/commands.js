@@ -28,14 +28,14 @@ function commandInvestigations(roomId){
  const current=DATA.rooms[roomId], progress={...state,room:roomId};
  const entries=current.targets.slice().sort((a,b)=>
   (investigationOrder.indexOf(a.id)<0?99:investigationOrder.indexOf(a.id))-(investigationOrder.indexOf(b.id)<0?99:investigationOrder.indexOf(b.id))
- ).map(target=>({key:commandEntryKey('target',target.id),base:true,id:target.id,label:target.name,run:()=>examine(target.id,target.name)}));
+ ).map(target=>({key:commandEntryKey('target',target.id),base:true,id:target.id,label:target.name,run:()=>examine(target.id)}));
  for(const extra of SCENARIO.commands.investigations){
   if(extra.room===roomId&&Events.matches(extra.when,progress))entries.push({
-   key:commandEntryKey('extra',extra.target,extra.label),id:extra.target,label:extra.label,run:()=>examine(extra.target,extra.label)
+   key:commandEntryKey('extra',extra.target,extra.label),id:extra.target,label:extra.label,run:()=>examine(extra.target)
   });
  }
  for(const item of state.inventory.filter(item=>SCENARIO.items[item]?.room===roomId))entries.push({
-  key:commandEntryKey('item',item),label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>inspectItem(item)
+  key:commandEntryKey('item',item),id:'item:'+item,label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>inspectItem(item)
  });
  return entries;
 }
@@ -93,13 +93,17 @@ function markNewCommandPapers(box,scope,entries,enter){
   const key=button.dataset.entryKey;
   if(!keys.has(key)||seen.includes(key)||button.classList.contains('new-command-paper'))continue;
   if(reduced||typeof decorateMangaCommands!=='function'){seen.push(key);continue}
-  button.style.setProperty('--new-paper-delay',((enter?(entries.length+1)*80+160:0)+150)+'ms');
+  button.style.setProperty('--regular-papers-duration',(enter?(entries.length+1)*80+160:0)+'ms');
   button.classList.add('new-command-paper');
+  const effects=document.createElement('span');
+  effects.className='new-command-effects';effects.setAttribute('aria-hidden','true');
+  button.appendChild(effects);
   button.onanimationstart=event=>{
    if(event.animationName==='newCommandPaper'&&state.mode==='exploration'&&!seen.includes(key))seen.push(key);
   };
   button.onanimationend=event=>{
-   if(event.animationName!=='newCommandPaper')return;
+   if(event.animationName!=='newCommandMarker')return;
+   effects.remove();
    button.classList.add('new-command-settled');
    button.classList.remove('new-command-paper');
    if(typeof updateCommandArrow==='function')updateCommandArrow();
@@ -142,7 +146,7 @@ function searchPerson(person){
   }
  }
  const lines=person.name==='犯人'?
-  (state.flags.deductionDone?[['ハルキ','オカボーに話を聞きたいけど、ここにはいないな。','通常'],['サイジ','ナカコに伝える前に、本人に声をかけよう。','通常']]:[['ハルキ','スケッチを破った人を探したいけど、誰なのかまだ確かめられていない。','困惑'],['サイジ','まずは残された手がかりを調べよう。','通常']]):
+  (state.flags.deductionDone?[['ハルキ','オカボーに話を聞きたいけど、ここにはいないな。','通常'],['サイジ','ナカコに謝れるように、先に本人に声をかけてやろう。','通常']]:[['ハルキ','スケッチを破った人を探したいけど、誰なのかまだ確かめられていない。','困惑'],['サイジ','まずは残された手がかりを調べよう。','通常']]):
   [['ハルキ',person.name+'を探してみたけど、ここにはいないみたいだ。','通常'],['サイジ','今はこの場所の手がかりを確かめよう。','通常']];
  commandSpeak(lines);
 }

@@ -95,7 +95,7 @@ async function checkScene(page) {
  await shot(page,'04-corridor-exploration');
 
  await select(page,'investigate','掲示板');
- assert.equal((await page.locator('#line').innerText()).replace(/\n/g,''),'クロ研の当番表が書いてある。');
+ assert.equal((await page.locator('#line').innerText()).replace(/\n/g,''),'掲示板に、クロ研の当番表が貼ってある。');
  await drain(page);
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),false);
  await root(page,'listen');
@@ -115,19 +115,21 @@ async function checkScene(page) {
 
  const legacy=await page.evaluate(()=>{
   const record=Saves.snapshot(state,textSettings);
-  delete record.progress.flags.okaboWordHeard;
-  record.progress.examined['classroom:desk:モチーフの配置図']=record.progress.examined['classroom:desk:配置図'];
-  record.progress.examined['corridor:notice:クロ研の当番表']=record.progress.examined['corridor:notice:当番表'];
-  delete record.progress.examined['classroom:desk:配置図'];
-  delete record.progress.examined['corridor:notice:当番表'];
+  delete record.progress.flags.okaboWordHeard;delete record.progress.recordRevision;
+  record.progress.examined['classroom:desk:モチーフの配置図']=record.progress.examined['classroom:desk'];
+  record.progress.examined['corridor:notice:クロ研の当番表']=record.progress.examined['corridor:dutyRoster'];
+  delete record.progress.examined['classroom:desk'];
+  delete record.progress.examined['corridor:dutyRoster'];delete record.progress.examined['corridor:notice'];
   restoreSave(record);
   const migrated=Saves.validate(record).progress;
   record.progress.flags.dutyChecked=false;
   return {heard:migrated.flags.okaboWordHeard, early:Saves.validate(record).progress.flags.okaboWordHeard,
-   desk:state.examined['classroom:desk:配置図'], notice:state.examined['corridor:notice:当番表']};
+   desk:state.examined['classroom:desk'], notice:state.examined['corridor:dutyRoster']};
  });
- assert.deepEqual(legacy,{heard:true,early:false,desk:[0],notice:[0]});
+ assert.deepEqual(legacy,{heard:true,early:false,desk:[1,0],notice:[0]});
  await root(page,'investigate');
+ assert.equal(await entry(page,'当番表').getAttribute('data-examined'),null);
+ await entry(page,'当番表').click();await drain(page);
  assert.equal(await entry(page,'当番表').getAttribute('data-examined'),'true');
  await select(page,'move','美術準備室');
  await checkCast(page,all);

@@ -32,12 +32,12 @@ click('机');end();click('調べる');assert(allButtons().some(b=>b.textContent=
 check('!state.flags.layoutChecked');click('作品棚');end();check('state.inventory.length===1');
 click('調べる');click('作品棚');end();check('state.inventory.length===1');
 click('調べる');click('配置図');end();check('state.flags.layoutChecked && state.flags.personOkabo');
-click('移動');click('旧校舎廊下');end();check('commandSelection==="investigate"');
+click('移動');click('旧校舎廊下');end();check('commandSelection===null');
 click('調べる');assert(!allButtons().some(b=>b.textContent.includes('スケッチブック')));
-click('掲示板');assert.equal(elements.line.textContent,'クロ研の当番表が書いてある。');end();check('!state.flags.dutyChecked');
+click('掲示板');assert.equal(elements.line.textContent,'掲示板に、クロ研の当番表が貼ってある。');end();check('!state.flags.dutyChecked');
 click('聞く');click('ナカコ');end();check('state.flags.okaboWordHeard');
 click('調べる');click('当番表');end();check('state.flags.dutyChecked');
-click('移動');click('美術準備室');check('commandSelection==="investigate"');
+click('移動');click('美術準備室');check('commandSelection===null');
 click('調べる');click('作品棚');end();check('state.inventory.length===2');
 run('Saves.write(2,Saves.snapshot(state,textSettings))');
 const beforeChat=run('JSON.stringify({inventory:state.inventory,room:state.room,layoutChecked:state.flags.layoutChecked})');
@@ -64,7 +64,7 @@ run('closePanel();textSettings.index=3;textSettings.auto=true;Saves.write(3,Save
 for(const slot of [1,2,3]){
  const expected=JSON.parse(run(`JSON.stringify(Saves.read(${slot}))`));run('showTitle()');click('途中から');
  const b=elements.panelBody.children.find(b=>b.textContent.startsWith('記録'+slot+'：'));assert(b);b.onclick();click('再開する');
- assert.deepEqual(JSON.parse(run('JSON.stringify({room:state.room,flags:state.flags,inventory:state.inventory,visits:state.visits,completedEvents:state.completedEvents,examined:state.examined,listened:state.listened,commandOrder:state.commandOrder,commandSeen:state.commandSeen,notebook:state.notebook})')),expected.progress);
+ assert.deepEqual(JSON.parse(run('JSON.stringify({recordRevision:state.recordRevision,room:state.room,flags:state.flags,inventory:state.inventory,visits:state.visits,completedEvents:state.completedEvents,examined:state.examined,listened:state.listened,commandOrder:state.commandOrder,commandSeen:state.commandSeen,notebook:state.notebook})')),expected.progress);
  assert.deepEqual(JSON.parse(run('JSON.stringify({textSpeed:textSettings.index,auto:textSettings.auto,sound:textSettings.sound,se:textSettings.se})')),expected.settings);
 }
 const storageBefore=Array.from(storage.entries());begin();assert.deepEqual(Array.from(storage.entries()),storageBefore);

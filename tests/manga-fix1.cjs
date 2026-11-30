@@ -11,10 +11,9 @@ require('./browser-harness.cjs')(async(page,assert)=>{
  }
  await page.evaluate(()=>{chooseCommand('move');moveTo('corridor');for(let i=0;i<200&&state.mode==='dialogue';i++)advance()});
  await page.waitForFunction(()=>$('scene').dataset.lightingStatus==='ready');
- for(const id of ['notice','door'])assert(await page.locator(`[data-target="${id}"]`).isVisible());
- assert.equal(await page.evaluate(()=>commandSelection),'investigate');assert(await page.locator('#mangaArrow').isVisible());
+ for(const id of ['notice','door'])assert(await page.locator(`[data-target="${id}"]`).isHidden());
+ assert.equal(await page.evaluate(()=>commandSelection),null);assert(await page.locator('#mangaArrow').isHidden());
  await page.screenshot({path:path.join(output,'corridor-on-arrival.png')});
- await page.evaluate(()=>{commandSelection=null;renderCommands()});assert(await page.locator('#mangaArrow').isHidden());assert.equal(await page.locator('#commandRoots .on').count(),0);
  await page.locator('[data-command="investigate"]').click();
  for(const id of ['notice','door'])assert(await page.locator(`[data-target="${id}"]`).isVisible());
  await page.screenshot({path:path.join(output,'corridor-investigate.png')});
@@ -27,7 +26,9 @@ require('./browser-harness.cjs')(async(page,assert)=>{
  await page.evaluate(()=>{choicesPending=false;closeDialogueLayer();state.mode='exploration';state.flags.okaboChecked=true;startDeduction()});
  for(let q=0;q<5;q++){
   await page.evaluate(q=>{state.deductionStep=q;buildDeduction()},q);
-  const original=await page.evaluate(()=>questions[state.deductionStep].lead||questions[state.deductionStep].q),text=[];
+  const original=await page.evaluate(()=>questions[state.deductionStep].lead||''),text=[];
+  assert.equal((await page.locator('#panelTitle .deduce-question-strip').allTextContents()).join(''),await page.evaluate(()=>questions[state.deductionStep].q));
+  if(!original)assert(await page.locator('#dialogue').isHidden());
   const count=await page.evaluate(()=>state.dialogue.length);
   for(let i=0;i<count;i++){
    const displayed=await page.evaluate(i=>{state.lineIndex=i;displayLine();return $('line').textContent},i);text.push(displayed);
@@ -39,10 +40,10 @@ require('./browser-harness.cjs')(async(page,assert)=>{
   await page.screenshot({path:path.join(output,`deduction-q${q+1}.png`)});
  }
  // Prove the audit catches the exact two failure classes that escaped the old audit.
- await page.evaluate(()=>$('messageBody').style.width='100px');let bad=await page.evaluate(MEASURE);assert(bad.dialogue.some(x=>x.includes('細い列')),'narrow-column fault must fail');
+ await page.evaluate(()=>{deductionMessage(questions[0].lead);$('messageBody').style.width='100px'});let bad=await page.evaluate(MEASURE);assert(bad.dialogue.some(x=>x.includes('細い列')),'narrow-column fault must fail');
  await page.evaluate(()=>{$('messageBody').style.width='';$('messageBody').style.height='10px';$('messageBody').style.overflow='hidden'});bad=await page.evaluate(MEASURE);assert(bad.dialogue.length,'clipped-text fault must fail');
  await page.evaluate(()=>{$('messageBody').style.height='';$('messageBody').style.overflow=''});
- await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{textSettings.index=1;deductionMessage(questions[0].lead);$('dialogue').tabIndex=-1;$('dialogue').focus()});assert.equal(await page.evaluate(()=>typingDone),false);await page.keyboard.press('Enter');assert(await page.locator('#nextMark').evaluate(e=>e.classList.contains('ready')&&getComputedStyle(e).display==='inline-block'));assert.equal(await page.evaluate(()=>$('line').textContent.replace(/\n/g,'')),await page.evaluate(()=>questions[0].lead.replace(/\n/g,'')));
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{textSettings.index=1;deductionMessage(questions[0].lead);$('dialogue').tabIndex=-1;$('dialogue').focus()});assert.equal(await page.evaluate(()=>typingDone),false);await page.keyboard.press('Enter');assert(await page.locator('#nextMark').evaluate(e=>e.classList.contains('ready')&&getComputedStyle(e).display!=='none'));assert.equal(await page.evaluate(()=>$('line').textContent.replace(/\n/g,'')),await page.evaluate(()=>questions[0].lead.replace(/\n/g,'')));
  fs.writeFileSync(path.join(output,'checks.json'),JSON.stringify(metrics,null,2));
  console.log('PASS: six enlarged command rows have operable letter centres; corridor targets on arrival/click; no orphan arrow; paper choices; all five deduction leads readable; audit rejects narrow/clipped text');
 },{viewport:{width:1920,height:1080}}).catch(e=>{console.error(e);process.exitCode=1});

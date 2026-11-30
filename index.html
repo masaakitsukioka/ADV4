@@ -391,25 +391,48 @@ function drawScene(roomId){
 const state={mode:'exploration',room:SCENARIO.initial.room,flags:{...SCENARIO.initial.flags},inventory:[],visits:{[SCENARIO.initial.room]:1},completedEvents:{},examined:{},listened:{},commandOrder:{},commandSeen:{},selected:null,dialogue:[],lineIndex:0,afterDialogue:null,deductionStep:0,errors:0};
 const $=id=>document.getElementById(id), room=()=>DATA.rooms[state.room];
 const textSettings={speeds:[60,26,13,0],labels:['おそい','ふつう','はやい','一瞬'],index:1,auto:false,sound:true,se:true};let typingTimer=null,autoTimer=null,typingDone=false,displayedChars=0,dialogueGeneration=0;
+const speakerImages=new Map([
+ ['ハルキ','assets/ui/name-haruki.png'],
+ ['サイジ','assets/ui/name-saiji.png'],
+ ['ナカコ','assets/ui/name-nakako.png'],
+]);
 function setSpeaker(name){
  const box=$('speaker');box.replaceChildren();box.setAttribute('aria-label',name);
- if(name==='ハルキ'||name==='サイジ'){const img=document.createElement('img');img.src='assets/ui/name-'+(name==='ハルキ'?'haruki':'saiji')+'.png';img.alt=name;box.appendChild(img)}else box.textContent=name;
+ const path=speakerImages.get(name);
+ if(path){const img=document.createElement('img');img.src=path;img.alt=name;box.appendChild(img)}else box.textContent=name;
  box.classList.toggle('empty',!name);
 }
+const forbiddenLineStart='、。，．）」』】〉》！？ー〜…・ゃゅょっぁぃぅぇぉャュョッァィゥェォ';
+const forbiddenLineEnd='（「『【〈《';
+const hangingPunctuation='、。」』';
 function splitMessageText(text,width,fontSize,measure){
- const max=width>0?width:600;const pages=[];let current='',lineWidth=0,rows=1;
- for(const char of Array.from(text)){
-  const size=char==='\n'?max:measure?measure(char):fontSize;
-  if(char==='\n'||lineWidth+size>max){if(rows===3){pages.push(current);current='';rows=1}else{current+='\n';rows++}lineWidth=0;if(char==='\n')continue}
-  current+=char;lineWidth+=size;
+ const max=width>0?width:600,rows=[];
+ for(const paragraph of text.split('\n')){
+  const tokens=paragraph.match(/……|――|./gu)||[];
+  const sizes=tokens.map(token=>Array.from(token).reduce((sum,char)=>sum+(measure?measure(char):fontSize),0));
+  const canBreak=index=>index===tokens.length||
+   (!forbiddenLineEnd.includes(tokens[index-1].at(-1))&&!forbiddenLineStart.includes(tokens[index][0]));
+  if(!tokens.length){rows.push('');continue}
+  for(let start=0;start<tokens.length;){
+   let end=start,total=0;
+   while(end<tokens.length&&total+sizes[end]<=max)total+=sizes[end++];
+   end=Math.max(start+1,end);
+   if(end<tokens.length&&tokens[end].length===1&&hangingPunctuation.includes(tokens[end])&&canBreak(end+1))end++;
+   while(end>start+1&&!canBreak(end))end--;
+   while(!canBreak(end))end++;
+   rows.push(tokens.slice(start,end).join(''));
+   start=end;
+  }
  }
- if(current)pages.push(current);return pages.length?pages:[''];
+ const pages=[];
+ for(let i=0;i<rows.length;i+=3)pages.push(rows.slice(i,i+3).join('\n'));
+ return pages;
 }
 function paginateDialogue(lines){
  if(typeof getComputedStyle!=='function')return lines;
  const line=$('line');line.style.fontSize='';
  const desired=parseFloat(getComputedStyle(line).fontSize)||20;
- if(['mangaStage','monoLayer'].includes($('dialogue').parentElement?.id)){const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),style=getComputedStyle(line);ctx.font=style.fontWeight+' '+desired+'px '+style.fontFamily;return lines.flatMap(v=>splitMessageText(String(v[1]),($('messageBody').clientWidth-47),desired,c=>ctx.measureText(c).width+(parseFloat(style.letterSpacing)||0)).map((t,i)=>[v[0],t,v[2]||'通常',i===0?v[3]:undefined]));}
+ if(['mangaStage','monoLayer'].includes($('dialogue').parentElement?.id)){const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),style=getComputedStyle(line);ctx.font=style.fontWeight+' '+desired+'px '+style.fontFamily;return lines.flatMap(v=>splitMessageText(String(v[1]),($('messageBody').clientWidth-40),desired,c=>ctx.measureText(c).width+(parseFloat(style.letterSpacing)||0)).map((t,i)=>[v[0],t,v[2]||'通常',i===0?v[3]:undefined]));}
  // Gridの実寸を先に確定する。3行の高さは本文領域そのものから求める。
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const pages=lines.flatMap(v=>{
@@ -477,7 +500,7 @@ function advance(){
  cancelTextTimers();state.lineIndex++;
  if(state.lineIndex<state.dialogue.length){displayLine();return}
  const next=state.afterDialogue;state.afterDialogue=null;
- const finish=()=>{state.mode='exploration';if(next)next();else render();};
+ const finish=()=>{resetCharacterExpressions();state.mode='exploration';if(next)next();else render();};
  if(state.pendingDeduction||deductionActive){finish();return}
  state.mode='dialogue-out';moveOutDialogue(finish);
 }
@@ -495,16 +518,28 @@ function runEvent(event){
  if(lines&&lines.length)say(lines,finish);else finish();
  return true;
 }
-function investigationKey(id,label){return state.room+':'+id+':'+(label||(room().targets.find(t=>t.id===id)?.name||id))}
-function hasSeenInvestigation(id,label){const events=SCENARIO.investigations[id]||[],event=Events.select(events,state),seen=state.examined?.[investigationKey(id,label)];return !!event&&Array.isArray(seen)&&seen.includes(events.indexOf(event))}
-function examine(id,label){
- if(state.mode!=='exploration')return;
- const events=SCENARIO.investigations[id]||[],event=Events.select(events,state);if(event){state.examined??={};const key=investigationKey(id,label);state.examined[key]??=[];const index=events.indexOf(event);if(!state.examined[key].includes(index))state.examined[key].push(index);runEvent(event)}
+function inspectionEvents(id){
+ return id.startsWith('item:')?SCENARIO.items[id.slice(5)]?.events||[]:SCENARIO.investigations[id]||[];
+}
+function inspectionKey(id){return state.room+':'+id}
+function hasSeenInvestigation(id){
+ const events=inspectionEvents(id),event=Events.select(events,state);
+ return !!event&&!!state.examined[inspectionKey(id)]?.includes(events.indexOf(event));
+}
+function runInspection(id){
+ const events=inspectionEvents(id),event=Events.select(events,state);
+ if(!event)return;
+ const seen=state.examined[inspectionKey(id)]??=[],index=events.indexOf(event);
+ if(!seen.includes(index))seen.push(index);
+ runEvent(event);
+}
+function examine(id){
+ if(state.mode==='exploration')runInspection(id);
 }
 function moveTo(id){
  if(!DATA.rooms[id])return;
- const changed=Events.enter(id,state);if(changed&&textSettings.se)playSE('steps');if(typeof commandSelection!=='undefined')commandSelection=changed?'investigate':commandSelection;if(changed)resetCharacterExpressions();closePanel();
- if(changed)$('commandChildren').querySelector?.('button')?.focus?.({preventScroll:true});
+ const changed=Events.enter(id,state);if(changed&&textSettings.se)playSE('steps');if(typeof commandSelection!=='undefined')commandSelection=changed?null:commandSelection;if(changed)resetCharacterExpressions();closePanel();
+ if(changed)$('commandRoots').querySelector?.('[data-command=move]')?.focus?.({preventScroll:true});
  if(changed)runEvent(Events.select(DATA.rooms[id].onEnter||[],state));
 }
 let panelRevision=0;
@@ -562,8 +597,12 @@ function restoreSave(saved){if(typeof resetNotebookUI==='function')resetNotebook
 let choicesPending=false;
 
 function resetCharacterExpressions(){
+ $('characterStage').classList.remove('has-speaker');
  if(typeof stopTalking==='function')stopTalking();
- for(const id of existingCharacterIds()){$(id+'Emotion').textContent='通常';setCharacterImage(id,'通常')}
+ for(const id of existingCharacterIds()){
+  $(id+'Emotion').textContent='通常';
+  if($(id+'Art').dataset.request!==ASSETS.characters[id]?.normal)setCharacterImage(id,'通常');
+ }
 }
 function updateCharacterCards(speaker,emotion){
  $('characterStage').classList.toggle('has-speaker',!!speaker);

@@ -46,10 +46,8 @@ async function waitForNewPaper(page,label){
   if(!animation)throw Error('missing new paper animation');
   await animation.finished;
  });
- await button.evaluate(el=>new Promise(resolve=>{
-  if(el.classList.contains('new-command-settled'))resolve();
-  else el.addEventListener('animationend',resolve,{once:true});
- }));
+ await page.waitForFunction(label=>[...$('commandChildren').children].some(el=>
+  el.textContent===label&&el.classList.contains('new-command-settled')),label);
 }
 async function checkSearch(page,expected){
  await select(page,'search','ナカコ');
@@ -94,7 +92,8 @@ async function checkScene(page){
  assert.equal(await entry(page,'ナカコ').getAttribute('data-examined'),'true');
  saves.corridor=await snapshot(page);
 
- await select(page,'investigate','掲示板');
+ await select(page,'investigate','掲示板');await drain(page);
+ await select(page,'investigate','当番表');
  assert.deepEqual(await cast(page),fullCast);
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),true);
  while(await page.evaluate(()=>state.lineIndex<state.dialogue.length-1))await next(page);
@@ -112,7 +111,7 @@ async function checkScene(page){
 
  const migrated=await page.evaluate(()=>{
   const old=Saves.snapshot(state,textSettings);
-  delete old.progress.commandOrder;delete old.progress.commandSeen;
+  delete old.progress.recordRevision;delete old.progress.commandOrder;delete old.progress.commandSeen;
   old.progress.listened={'corridor:nakako':[6,5,4,3]};
   old.progress.room='classroom';
   restoreSave(old);
@@ -187,7 +186,8 @@ async function main(){
     await waitForNewPaper(page,'ナカコ');
    });
    await record(browser,'03-nakako-leaves-corridor',saves.corridor,async page=>{
-    await select(page,'investigate','掲示板');
+    await select(page,'investigate','掲示板');await drain(page);
+ await select(page,'investigate','当番表');
     while(await page.evaluate(()=>state.mode==='dialogue')){
      await page.waitForTimeout(850);await next(page);
     }

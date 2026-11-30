@@ -6,7 +6,7 @@ const NOTEBOOK_PHS=Object.freeze({body:'assets/ui/phs-silver.svg',strap:'assets/
 let notebookOpen=false,notebookSection='memo',notebookSpecial=null,notebookSelection=1,notebookReturnFocus=null,notebookSlot=1,notebookRecordAction='save';
 let mailQueue=[],mailToastTimer=null,mailToastActive=false,mailSelected=0,mailCurrent=null;
 const notebookSections=[['items','もちもの'],['memo','メモ'],['relations','相関図'],['mail','ＰＨＳ'],['save','記録']];
-const memoEntries=[['sketchFound','ナカコのスケッチブック','先週のクロ研で描いた1ページが破かれている。','作品棚を調べよう。'],['layoutChecked','モチーフの配置図','ナカコとオカボーは同じ果物を描いた。','机の配置図を確認しよう。'],['dutyChecked','クロ研の当番表','その日の当番はオカボー。スケッチブックとモチーフを管理する係だ。','旧校舎廊下の掲示板を確認しよう。'],['okaboChecked','オカボーのスケッチブック','完成作には落書きがある。今週の描き途中の絵には落書きがない。','準備室の作品棚と手に入れた持ち物を調べよう。'],['deductionDone','解決','オカボーが自分の絵と間違ってナカコの絵に落書きし、そのページを破いて隠した。','']];
+const memoEntries=[['sketchFound','ナカコのスケッチブック','先週のクロ研で描いた1ページが破かれている。','作品棚を調べよう。'],['layoutChecked','モチーフの配置図','ナカコとオカボーは同じ果物を描いた。','机の配置図を確認しよう。'],['dutyChecked','クロ研の当番表','その日の当番はオカボー。スケッチブックとモチーフを管理する係だ。','旧校舎廊下で、掲示板の当番表を確認しよう。'],['okaboChecked','オカボーのスケッチブック','完成作には落書きがある。今週の描き途中の絵には落書きがない。','準備室の作品棚と手に入れた持ち物を調べよう。'],['deductionDone','解決','オカボーが自分の絵と間違ってナカコの絵に落書きし、そのページを破いて隠した。','']];
 function nbElement(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function nbButton(text,fn,cls){const wrap=/(^| )btn( |$)|soft-control/.test(cls||''),b=nbElement('button',wrap?undefined:text,wrap?'nb-control':cls);if(wrap)b.appendChild(nbElement('span',text,cls.includes('soft-control')?'soft-label':cls));b.type='button';b.onclick=fn;return b}
 function nbAt(e,left,top,parent=$('nbView')){e.style.position='absolute';if(left!==null)e.style.left=left+'px';if(top!==null)e.style.top=top+'px';parent.appendChild(e);return e}
@@ -20,7 +20,7 @@ function initNotebook(){
  $('game').appendChild(overlay);$('nbClose').onclick=closeNotebook;
  overlay.querySelectorAll('#nbBook .page .head,#nbBook svg.dirt').forEach(e=>e.setAttribute('aria-hidden','true'));
  notebookSections.forEach(([key,label],i)=>{const b=nbButton(label,()=>{selectNotebook(key);if(key==='mail'&&mailCurrent)chooseNotebookMail(mailCurrent)},'tab t'+(i+1));b.dataset.section=key;$('nbTabs').appendChild(b)});
- const toast=nbButton('',()=>openPHS(),'hidden');toast.id='mailToast';toast.setAttribute('aria-label','PHS 着信。未読メールを読む');toast.innerHTML='<strong id="mailToastText">PHS 着信</strong><small>P で読む</small>';$('game').appendChild(toast);
+ const toast=nbButton('',()=>openPHS(true),'hidden');toast.id='mailToast';toast.setAttribute('aria-label','PHS 着信。未読メールを読む');toast.innerHTML='<strong id="mailToastText">PHS 着信</strong><small>P で読む</small>';$('game').appendChild(toast);
  fitNotebook();window.addEventListener('resize',fitNotebook);window.visualViewport?.addEventListener('resize',fitNotebook);window.visualViewport?.addEventListener('scroll',fitNotebook);window.addEventListener('orientationchange',fitNotebook);
 }
 function syncNotebook(){
@@ -32,13 +32,14 @@ function flushMailNotification(){
  $('mailToast').classList.toggle('hidden',!visible);mailToastActive=visible;if(visible)$('mailToastText').textContent='PHS 着信 '+count;
 }
 function resetNotebookUI(){if(notebookOpen)detachNotebook();mailQueue=[];clearTimeout(mailToastTimer);mailToastActive=false;$('mailToast')?.classList.add('hidden');mailCurrent=null;mailSelected=0;notebookSection='memo'}
-function openNotebook(){
+function openNotebook(section='memo',directMail=false){
  if(deductionActive||!['exploration','menu'].includes(state.mode))return;
  if(notebookOpen)return;
  notebookReturnFocus=document.activeElement;syncNotebook();notebookOpen=true;notebookSpecial=null;$('game').classList.add('notebook-visible');state.mode='menu';closeDialogueLayer();showWindow('panel',false);
- $('nbContent').appendChild($('panel'));$('notebook').classList.remove('hidden');render();fitNotebook();updateNotebookHeader();selectNotebook('memo');$('nbTabs').querySelector('[aria-current="page"]')?.focus();
+ $('nbContent').appendChild($('panel'));$('notebook').classList.remove('hidden');render();fitNotebook();updateNotebookHeader();$('notebook').classList.toggle('nb-direct-mail',directMail);selectNotebook(section);
+ if(!directMail)$('nbTabs').querySelector('[aria-current="page"]')?.focus();
 }
-function detachNotebook(){notebookOpen=false;notebookSpecial=null;$('game').classList.remove('notebook-visible');$('game').appendChild($('panel'));$('panel').classList.add('hidden');$('notebook').classList.add('hidden');$('notebook').classList.remove('nb-mail-dialogue')}
+function detachNotebook(){notebookOpen=false;notebookSpecial=null;$('game').classList.remove('notebook-visible');$('game').appendChild($('panel'));$('panel').classList.add('hidden');$('notebook').classList.add('hidden');$('notebook').classList.remove('nb-mail-dialogue','nb-direct-mail')}
 function closeNotebook(){if(!notebookOpen)return;detachNotebook();state.mode='exploration';render();notebookReturnFocus?.focus()}
 function updateNotebookHeader(){const c=calendar(),date=c.date.split('-').map(Number);$('nbHeaderDate').textContent='Date　'+date.join(' . ')}
 function notebookStatus(key){if(key==='items')return String(state.inventory.length);if(key==='memo')return memoEntries.some(([f])=>state.flags[f]&&!state.notebook.seenMemo.includes(f))?'new':'';if(key==='relations')return Notebook.tokens(state.notebook).some(t=>!state.notebook.seenRelations.includes(t))?'new':'';if(key==='mail')return String(Notebook.unread(state).length);return ''}
@@ -152,19 +153,28 @@ function drawNotebookLargeEdges(chart,nodes,edges){
  }
 }
 function receivedMails(){return (SCENARIO.mails||[]).filter(m=>state.notebook.received.includes(m.id))}
-function chooseNotebookMail(id,react=true){
- const mail=receivedMails().find(m=>m.id===id);if(!mail)return;const unread=!state.notebook.read.includes(id);Notebook.read(state,id);mailCurrent=id;showNotebookMail(id);$('nbView').querySelector('[data-mail-id="'+id+'"]')?.focus({preventScroll:true});updateNotebookNav();flushMailNotification();
- if(react&&mail.lines?.length){say(mail.lines,()=>{state.mode='menu';render();showNotebookMail(id)});$('notebook').classList.add('nb-mail-dialogue')}
+function chooseNotebookMail(id){
+ if(!receivedMails().some(mail=>mail.id===id))return;
+ Notebook.read(state,id);mailCurrent=id;showNotebookMail(id);
+ $('nbView').querySelector('[data-mail-id="'+id+'"]')?.focus({preventScroll:true});
+ flushMailNotification();
 }
 function openNotebookMail(id){chooseNotebookMail(id)}
-function openPHS(){if(deductionActive||!['exploration','menu'].includes(state.mode))return;if(!notebookOpen)openNotebook();const id=Notebook.unread(state)[0]||mailCurrent||receivedMails()[0]?.id;selectNotebook('mail');if(id)chooseNotebookMail(id)}
+function openPHS(direct=false){
+ if(deductionActive||!['exploration','menu'].includes(state.mode))return;
+ const id=Notebook.unread(state)[0]||mailCurrent||receivedMails()[0]?.id;
+ if(!notebookOpen)openNotebook('mail',direct);
+ else selectNotebook('mail');
+ if(id)chooseNotebookMail(id);
+ else $('nbClose').focus({preventScroll:true});
+}
 function stepNotebookMail(step){const mails=receivedMails();if(!mails.length)return;const index=Math.max(0,mails.findIndex(m=>m.id===mailCurrent));chooseNotebookMail(mails[(index+step+mails.length)%mails.length].id)}
 function showNotebookMail(id=null){
  $('notebook').classList.remove('nb-mail-dialogue');notebookSection='mail';notebookSpecial='mail';const mails=receivedMails();mailCurrent=id||mailCurrent||Notebook.unread(state)[0]||mails[0]?.id||null;const mail=mails.find(m=>m.id===mailCurrent)||mails[0];if(mail)mailCurrent=mail.id;mailSelected=Math.max(0,mails.findIndex(m=>m.id===mailCurrent));startNotebookView('phs','メール（PHS）','');$('nbView').querySelector('.ttl').remove();$('nbView').querySelector('.uline').remove();
  const lcd=nbAt(nbElement('section',undefined,'lcd nb-lcd enlarged'),58,132);lcd.setAttribute('aria-label','受信一覧と本文');const bar=nbElement('div',undefined,'bar');bar.appendChild(nbElement('span','▂▄▆ 受信BOX'));const status=nbElement('span',(mailSelected+1)+'/'+mails.length+' '),bars=nbElement('span',undefined,'nb-signal-bars');bars.setAttribute('aria-hidden','true');status.appendChild(bars);bar.appendChild(status);lcd.appendChild(bar);
  const list=nbElement('div',undefined,'list nb-mail-list');if(!mails.length)list.appendChild(nbElement('p','ﾒｰﾙ ﾊ ｱﾘﾏｾﾝ'));mails.forEach((m,i)=>{const b=nbButton('',()=>chooseNotebookMail(m.id),'row nb-mail-row'+(m.id===mailCurrent?' sel selected':''));b.dataset.mailId=m.id;b.onfocus=()=>{mailSelected=i};b.appendChild(nbElement('span',state.notebook.read.includes(m.id)?'':'●'));b.appendChild(nbElement('span',m.from));b.appendChild(nbElement('span',m.date+' '+m.time,'u'));list.appendChild(b)});lcd.appendChild(list);
  const body=nbElement('div',undefined,'body');body.appendChild(nbElement('div',mail?'ﾌﾛﾑ: '+mail.from+'　'+mail.date+' '+mail.time:'','from nb-mail-from'));body.appendChild(nbElement('div',mail?.body||'受信したメールがここに表示される。','msg nb-mail-body'));body.appendChild(nbElement('div',mail?Array.from(mail.body).length+'/20ﾓｼﾞ':'','cnt nb-mail-count'));lcd.appendChild(body);
- const soft=nbElement('div',undefined,'soft nb-soft');const prev=nbButton('ﾏｴ',()=>stepNotebookMail(-1),'soft-control'),next=nbButton('ﾂｷﾞ',()=>stepNotebookMail(1),'soft-control');prev.classList.add('nb-prev');next.classList.add('nb-next');soft.appendChild(prev);soft.appendChild(nbButton('ﾄｼﾞﾙ',()=>selectNotebook('memo'),'soft-control'));soft.appendChild(next);lcd.appendChild(soft);
+ const soft=nbElement('div',undefined,'soft nb-soft');const prev=nbButton('ﾏｴ',()=>stepNotebookMail(-1),'soft-control'),next=nbButton('ﾂｷﾞ',()=>stepNotebookMail(1),'soft-control');prev.classList.add('nb-prev');next.classList.add('nb-next');soft.appendChild(prev);soft.appendChild(nbButton('ﾄｼﾞﾙ',()=>$('notebook').classList.contains('nb-direct-mail')?closeNotebook():selectNotebook('memo'),'soft-control'));soft.appendChild(next);lcd.appendChild(soft);
  const phone=nbAt(nbElement('div',undefined,'phone nb-phone'),1190,118);phone.setAttribute('aria-hidden','true');phone.inert=true;for(const [key,cls] of [['body','body'],['strap','strap']]){const img=nbElement('img',undefined,cls);img.src=NOTEBOOK_PHS[key];img.alt='';phone.appendChild(img)}phone.appendChild(nbElement('div','ﾒｰﾙ\nﾐﾄﾞｸ '+Notebook.unread(state).length+'\n▼','scr'));
  nbAt(nbElement('div',mail?'差出人：'+mail.from+'\n'+mail.date+'　'+mail.time:'まだ受信していない。','reply'),890,300);
  const hint=nbAt(nbElement('div','↑↓ 選ぶと本文が切り替わる\n◀ ▶・[ ] 前後　Esc ノートへ\nP または「PHS 着信」で未読へ','keyhint'),880,720);renderNotebookDoodles('mail');updateNotebookNav();
@@ -187,11 +197,12 @@ document.addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='p'&&!deductionActive&&['exploration','menu'].includes(state.mode)){e.preventDefault();e.stopImmediatePropagation();openPHS();return}
  if(!notebookOpen||state.mode==='dialogue')return;
  if(e.key==='Escape'&&closeRelationLegend()){e.preventDefault();e.stopImmediatePropagation();return}
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&$('notebook').classList.contains('nb-direct-mail')){e.preventDefault();e.stopImmediatePropagation();stepNotebookMail(e.key==='ArrowLeft'?-1:1);return}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&document.activeElement?.matches('.nb-group-tab')){e.preventDefault();e.stopImmediatePropagation();stepRelationGroup(e.key==='ArrowRight'?1:-1);return}
  const buttons=()=>[...$('notebook').querySelectorAll('button')].filter(b=>!b.disabled&&!b.closest('[inert]')&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden');
  if(e.key==='Tab'){const list=buttons(),i=list.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();list.at(-1)?.focus()}else if(!e.shiftKey&&i===list.length-1){e.preventDefault();list[0]?.focus()}return}
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Escape','Enter','[',']'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();
- if(e.key==='Escape'){if(notebookSection==='mail'){selectNotebook('memo');$('nbTabs').querySelector('[aria-current="page"]')?.focus()}else closeNotebook();return}
+ if(e.key==='Escape'){if(notebookSection==='mail'&&!$('notebook').classList.contains('nb-direct-mail')){selectNotebook('memo');$('nbTabs').querySelector('[aria-current="page"]')?.focus()}else closeNotebook();return}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const index=Math.max(0,notebookSections.findIndex(s=>s[0]===notebookSection)),next=(index+(e.key==='ArrowRight'?1:-1)+5)%5;selectNotebook(notebookSections[next][0]);if(notebookSection==='mail'&&mailCurrent)chooseNotebookMail(mailCurrent);$('nbTabs').querySelector('[aria-current="page"]')?.focus();return}
  if(notebookSection==='mail'&&['ArrowUp','ArrowDown','[',']'].includes(e.key)){stepNotebookMail(e.key==='ArrowUp'||e.key==='['?-1:1);return}
  if(e.key==='Enter'){document.activeElement?.click();return}
