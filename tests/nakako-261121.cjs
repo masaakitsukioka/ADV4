@@ -30,7 +30,7 @@ const {chromium}=require('playwright'),assert=require('assert');
   await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);advance()});assert.equal(await page.evaluate(()=>rightActor),'saiji');
   await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);lastPortraitDay=-1;renderManga()});assert.equal(await page.evaluate(()=>rightActor),'saiji');
   await page.evaluate(()=>{state.mode='exploration';const saved=Saves.snapshot(state,textSettings);say([['ナカコ','仮の台詞','通常']]);restoreSave(saved)});assert.equal(await page.evaluate(()=>rightActor),'saiji');
-  await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);moveTo(state.room==='classroom'?'corridor':'classroom')});assert.equal(await page.evaluate(()=>rightActor),'saiji');
+  await page.evaluate(()=>{if(state.room==='classroom')state.completedEvents['corridor-first']=true;say([['ナカコ','仮の台詞','通常']]);moveTo(state.room==='classroom'?'corridor':'classroom')});assert.equal(await page.evaluate(()=>rightActor),'saiji');
   assert.deepEqual(errors,[]);await page.close();
  }
  await browser.close();console.log('PASS: right actor, expressions, wet animation, reduced motion, conversation and room resets');

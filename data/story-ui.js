@@ -45,7 +45,7 @@ function advanceOpening(){
  if(openingIndex<SCENARIO.opening.length-1){openingPage(openingIndex+1);return}
  state.mode='opening-transition';$('opening').classList.add('dissolve');
  const generation=++openingGeneration;
- const finish=()=>{if(generation!==openingGeneration)return;$('opening').classList.add('hidden');$('opening').classList.remove('dissolve');state.flags.introSeen=true;say(SCENARIO.intro)};
+ const finish=()=>{if(generation!==openingGeneration)return;$('opening').classList.add('hidden');$('opening').classList.remove('dissolve');state.flags.introSeen=true;SCENARIO.opening.forEach(learnCommandNames);say(SCENARIO.intro)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,600);
 }
 $('openingSynopsis').onclick=advanceOpening;
@@ -164,7 +164,15 @@ function buildDeduction(){
 }
 function showEnding(){
  $('game').classList.add('ending-screen');deductionActive=false;state.mode='ending-out';
- moveOutDialogue(()=>{$('deductionStage').classList.add('hidden');panel('消えたスケッチ — 終わり',[['タイトルへ',showTitle]]);note('試作版をプレイしていただき、ありがとうございました。');if(typeof presentMangaEnding==='function')presentMangaEnding()});
+ moveOutDialogue(()=>{
+  $('deductionStage').classList.add('hidden');
+  panel('消えたスケッチ — 終わり',[['タイトルへ',showTitle],['調査にもどる',()=>{
+   $('game').classList.remove('ending-screen');
+   resetPresentation();resetCharacterExpressions();closePanel();
+  }]]);
+  note('試作版をプレイしていただき、ありがとうございました。');
+  if(typeof presentMangaEnding==='function')presentMangaEnding();
+ });
 }
 function finishStartup(){const start=()=>{if(!startupFromDeductionRecovery())showTitle();$('opening').style.visibility='';$('loadingNotice').hidden=true};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}
 if(typeof document.fonts?.load==='function'){

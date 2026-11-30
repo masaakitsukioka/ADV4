@@ -150,7 +150,7 @@
 #game #mangaStage #panel.ending-card{position:absolute;inset:auto;width:740px;max-height:none;height:auto;padding:32px;border:2px solid #141414;background:#fff!important;box-shadow:7px 8px #14141430;z-index:14;color:#141414;text-align:center;font:26px var(--font-body)}
 #game #mangaStage #panel.ending-card .close{display:none}
 #game #mangaStage #panel.ending-card h2{font:700 38px/1.4 var(--font-head);margin:0 0 24px;padding:0 0 20px;border-bottom:2px solid #141414}
-#game #mangaStage #panel.ending-card button{display:block;min-height:max(60px,calc(37px / var(--manga-scale)));margin:18px auto;padding:12px 24px;font:700 max(26px,calc(13px / var(--manga-scale))) var(--font-body);color:#fff;background:#141414}
+#game #mangaStage #panel.ending-card button{display:inline-block;min-height:max(60px,calc(37px / var(--manga-scale)));margin:18px 8px;padding:12px 24px;font:700 max(26px,calc(13px / var(--manga-scale))) var(--font-body);color:#fff;background:#141414}
 #game #mangaStage #panel.ending-card p{font-size:max(24px,calc(12.5px / var(--manga-scale)))}
 
 /* The question controls must remain above the dialogue hit area on very short screens. */

@@ -42,6 +42,11 @@ function chooseItemToShow(item){
 }
 function commandSpeak(lines,after=null){choicesPending=false;say(lines,after)}
 function searchPerson(person){
+ if(person.room&&person.searchLines){
+  const location=state.room===person.room?'here':'elsewhere';
+  commandSpeak(person.searchLines[location]);
+  return;
+ }
  const lines=person.name==='犯人'?
   (state.flags.deductionDone?[['ハルキ','オカボーに話を聞きたいけど、ここにはいないな。','通常'],['サイジ','ナカコに伝える前に、本人に声をかけよう。','通常']]:[['ハルキ','スケッチを破った人を探したいけど、誰なのかまだ確かめられていない。','困惑'],['サイジ','まずは残された手がかりを調べよう。','通常']]):
   [['ハルキ',person.name+'を探してみたけど、ここにはいないみたいだ。','通常'],['サイジ','今はこの場所の手がかりを確かめよう。','通常']];
@@ -79,7 +84,7 @@ function renderCommands(){
  else if(commandSelection==='showRecipient')entries=(room().occupants||[]).filter(p=>p.name!=='サイジ'&&p.id!=='saiji').map(p=>({label:p.name,run:()=>showItemToPerson(state.showingItem,p)}));
  else if(commandSelection==='move')entries=Object.entries(DATA.rooms).filter(([id])=>id!==state.room).map(([id,r])=>({label:r.name,run:()=>{commandSelection=null;moveTo(id)}}));
  if(commandSelection==='investigate'){const order=['desk','shelf','window','prepDoor','floor','notice','door'];entries.sort((a,b)=>(order.indexOf(a.id)<0?99:order.indexOf(a.id))-(order.indexOf(b.id)<0?99:order.indexOf(b.id)))}
- const key=JSON.stringify([state.room,commandSelection,entries.map(e=>[e.id||e.listenKey||'',e.label])]);
+ const key=JSON.stringify([state.room,commandSelection,entries.map(e=>[e.id||e.listenKey||'',e.label,e.listenIndex])]);
  const unchanged=key===commandListKey;
  if(unchanged&&typeof decorateMangaCommands==='function'){
   if(state.mode==='dialogue')$('commandDetail').classList.remove('list-enter');

@@ -28,7 +28,7 @@
    if(p.examined!==undefined&&!object(p.examined))fail();
    if(p.listened!==undefined&&!object(p.listened))fail();
    const discoveryFlags=new Set(scenario.commands?.discoveryFlags||[]);
-   for(const key of Object.keys(scenario.initial.flags))if(!own(p.flags,key)&&!discoveryFlags.has(key))fail();
+   for(const key of Object.keys(scenario.initial.flags))if(!own(p.flags,key)&&!discoveryFlags.has(key)&&key!=='nakakoPromised')fail();
    const legacyDiscoveries={layoutSeen:!!p.flags.layoutChecked,noticeSeen:!!p.flags.dutyChecked,personNakako:!!p.flags.introSeen,personOkabo:!!(p.flags.layoutChecked||p.flags.dutyChecked||p.flags.okaboChecked),personCulprit:!!p.flags.introSeen};
    for(const key of discoveryFlags)if(!own(p.flags,key))flags[key]=legacyDiscoveries[key]||false;
    for(const [k,v] of Object.entries(p.flags)){
