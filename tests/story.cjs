@@ -27,21 +27,23 @@ assert.equal(elements.commandRoots.children[0].textContent,'移動');
 assert.equal(elements.targets.children.length,0);
 run('Saves.write(1,Saves.snapshot(state,textSettings))');
 click('聞く');assert.equal(elements.line.textContent,'ここには誰もいない。');end();
-click('調べる');assert(!allButtons().some(b=>b.textContent==='モチーフの配置図'));
-click('机');end();click('調べる');assert(allButtons().some(b=>b.textContent==='モチーフの配置図'));
+click('調べる');assert(!allButtons().some(b=>b.textContent==='配置図'));
+click('机');end();click('調べる');assert(allButtons().some(b=>b.textContent==='配置図'));
 check('!state.flags.layoutChecked');click('作品棚');end();check('state.inventory.length===1');
 click('調べる');click('作品棚');end();check('state.inventory.length===1');
-click('調べる');click('モチーフの配置図');end();check('state.flags.layoutChecked && state.flags.personOkabo');
+click('調べる');click('配置図');end();check('state.flags.layoutChecked && state.flags.personOkabo');
 click('移動');click('旧校舎廊下');end();check('commandSelection==="investigate"');
 click('調べる');assert(!allButtons().some(b=>b.textContent.includes('スケッチブック')));
-click('掲示板');end();check('state.flags.dutyChecked');
+click('掲示板');assert.equal(elements.line.textContent,'クロ研の当番表が書いてある。');end();check('!state.flags.dutyChecked');
+click('聞く');click('ナカコ');end();check('state.flags.okaboWordHeard');
+click('調べる');click('当番表');end();check('state.flags.dutyChecked');
 click('移動');click('美術準備室');check('commandSelection==="investigate"');
 click('調べる');click('作品棚');end();check('state.inventory.length===2');
 run('Saves.write(2,Saves.snapshot(state,textSettings))');
 const beforeChat=run('JSON.stringify({inventory:state.inventory,room:state.room,layoutChecked:state.flags.layoutChecked})');
 const chats=new Set();for(let i=0;i<10;i++){click('会話');check('state.mode==="dialogue"');chats.add(run('lastConversationId'));if(i===9)assert(run('!SCENARIO.commands.conversations.find(t=>t.id===lastConversationId).eventRelated'));end()}
 assert(chats.size>1);assert.equal(run('JSON.stringify({inventory:state.inventory,room:state.room,layoutChecked:state.flags.layoutChecked})'),beforeChat);
-click('調べる');click('オカボーのスケッチブック');end();
+click('調べる');click('オカボーのスケブ');end();
 check('state.mode==="deduction" && deductionActive');
 assert(!elements.characterStage.classList.contains('hidden'));assert(!elements.dialogue.classList.contains('hidden'));
 assert(!allButtons().some(b=>b.textContent==='調査にもどる'));
@@ -87,9 +89,9 @@ const cases=new Set();for(let i=0;i<caseCount;i++){click('会話');const id=run(
 const dailyIds=new Set();for(let i=0;i<10;i++){click('会話');assert(run('!SCENARIO.commands.conversations.find(t=>t.id===lastConversationId).eventRelated'));dailyIds.add(run('lastConversationId'));end()}
 assert.equal(dailyIds.size,10);
 run('const chatRecord=Saves.snapshot(state,textSettings);restoreSave(chatRecord)');check('commandConversations().filter(t=>t.eventRelated&&!state.flags[t.seenFlag]).length===0');
-click('見せる');click('オカボーのスケッチブック');assert.equal(elements.itemGraphic.dataset.item,'okabo-closed');assert(elements.line.textContent.includes('見せる相手がいない'));assert(!elements.characterStage.classList.contains('hidden'));end();check('!state.flags.okaboChecked');
+click('見せる');click('オカボーのスケブ');assert.equal(elements.itemGraphic.dataset.item,'okabo-closed');assert(elements.line.textContent.includes('見せる相手がいない'));assert(!elements.characterStage.classList.contains('hidden'));end();check('!state.flags.okaboChecked');
 run('SCENARIO.rooms.classroom.occupants=[{id:"saiji",name:"サイジ"},{id:"member",name:"部員"}]');
-click('見せる');click('ナカコのスケッチブック');assert(!elements.commandChildren.children.some(b=>b.textContent==='サイジ'));click('部員');assert.equal(elements.itemGraphic.dataset.item,'nakako-torn');end();run('delete SCENARIO.rooms.classroom.occupants');
+click('見せる');click('ナカコのスケブ');assert(!elements.commandChildren.children.some(b=>b.textContent==='サイジ'));click('部員');assert.equal(elements.itemGraphic.dataset.item,'nakako-torn');end();run('delete SCENARIO.rooms.classroom.occupants');
 run('inspectItem("オカボーのスケッチブック")');assert.equal(elements.line.textContent,'なんだこれ！？');assert.equal(elements.itemGraphic.dataset.item,'okabo-graffiti');end();
 assert(!elements.itemGraphic.classList.contains('window-out'));
 // FIX2: only writing disappears; completion is synchronous and actors stay.

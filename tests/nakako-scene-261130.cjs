@@ -53,13 +53,12 @@ async function dialogue(page, lines, capture = () => null, record = false) {
   return result;
  }, []);
  assert.deepEqual(joined(actual), joined(lines));
- const swaps = [await page.evaluate(() => rightActor)];
  const captured = new Set();
  for (const [speaker, , tag] of actual) {
-  const actor = await page.evaluate(() => rightActor);
-  if (actor !== swaps.at(-1)) swaps.push(actor);
+  const cast = await page.evaluate(() => visibleCharacterIds());
+  assert(cast.includes('saiji'));
   if (speaker === nakako) {
-   assert.equal(actor, 'nakako');
+   assert(cast.includes('nakako'));
    const mood = expressions[tag];
    assert(mood, tag);
    await page.waitForFunction(mood => $('nakakoArt').dataset.shown?.endsWith('nakako_' + mood + '.png'), mood);
@@ -70,7 +69,6 @@ async function dialogue(page, lines, capture = () => null, record = false) {
     captured.add(file);
    }
   }
-  if (speaker === 'サイジ') assert.equal(actor, 'saiji');
   const animation = (record && tag === '怒り') ? 'brow' : tag === '泣きそう' ? 'wet' : null;
   if (speaker === nakako && animation) {
    await page.waitForFunction(animation => {
@@ -82,8 +80,7 @@ async function dialogue(page, lines, capture = () => null, record = false) {
   await page.evaluate(() => advance());
  }
  await page.waitForFunction(() => state.mode === 'exploration');
- assert.equal(await page.evaluate(() => rightActor), 'saiji');
- return swaps;
+ assert(await page.evaluate(() => visibleCharacterIds().includes('saiji')));
 }
 
 const scenario = require('../data/scenario.json');
@@ -96,9 +93,9 @@ const set = (page, flags) => page.evaluate(flags => { Object.assign(state.flags,
 async function firstEntry(page, record) {
  if (record) await page.waitForTimeout(600);
  await select(page, 'move', '旧校舎廊下');
- const swaps = await dialogue(page, corridor.onEnter[0].lines,
+ await dialogue(page, corridor.onEnter[0].lines,
   tag => record ? '01-first-' + expressions[tag] : null, record);
- assert.deepEqual(swaps, ['saiji', 'nakako', 'saiji', 'nakako']);
+ assert.deepEqual(await page.evaluate(()=>visibleCharacterIds()), ['haruki','saiji','nakako']);
  assert(await page.evaluate(() => state.completedEvents['corridor-first']));
 }
 async function checkCommands(page) {
@@ -139,7 +136,7 @@ async function checkCommands(page) {
   render();
  }, [nakakoBook, okaboBook]);
  const show = async (item, variant, file, expression) => {
-  await select(page, 'show', item);
+  await select(page, 'show', scenario.commandLabels.items[item]);
   await entry(page, nakako).click();
   await dialogue(page, person.showItems[item][variant].lines, tag => tag === expression ? file : null);
  };
@@ -222,7 +219,7 @@ async function run() {
   await start(page);
   await checkCommands(page);
   assert.deepEqual(errors, []);
-  console.log('PASS: first meeting, right actor, search, six listening stages, checkmarks, all show variants, deduction return, promise mail, ten emotions and legacy save.');
+  console.log('PASS: first meeting, persistent room cast, search, six listening stages, checkmarks, all show variants, deduction return, promise mail, ten emotions and legacy save.');
  } finally {
   await browser.close();
  }

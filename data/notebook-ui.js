@@ -6,7 +6,7 @@ const NOTEBOOK_PHS=Object.freeze({body:'assets/ui/phs-silver.svg',strap:'assets/
 let notebookOpen=false,notebookSection='memo',notebookSpecial=null,notebookSelection=1,notebookReturnFocus=null,notebookSlot=1,notebookRecordAction='save';
 let mailQueue=[],mailToastTimer=null,mailToastActive=false,mailSelected=0,mailCurrent=null;
 const notebookSections=[['items','もちもの'],['memo','メモ'],['relations','相関図'],['mail','ＰＨＳ'],['save','記録']];
-const memoEntries=[['sketchFound','ナカコのスケッチブック','先週のクロ研で描いた1ページが破かれている。','作品棚を調べよう。'],['layoutChecked','モチーフの配置図','ナカコとオカボーは同じ果物を描いた。「創造の後には破壊がセット」とオカボーは話していた。','机の配置図を確認しよう。'],['dutyChecked','クロ研の当番表','その日の当番はオカボー。スケッチブックとモチーフを管理する係だ。','旧校舎廊下の掲示板を確認しよう。'],['okaboChecked','オカボーのスケッチブック','完成作には落書きがある。今週の描き途中の絵には落書きがない。','準備室の作品棚と手に入れた持ち物を調べよう。'],['deductionDone','解決','オカボーが自分の絵と間違ってナカコの絵に落書きし、そのページを破いて隠した。','']];
+const memoEntries=[['sketchFound','ナカコのスケッチブック','先週のクロ研で描いた1ページが破かれている。','作品棚を調べよう。'],['layoutChecked','モチーフの配置図','ナカコとオカボーは同じ果物を描いた。','机の配置図を確認しよう。'],['dutyChecked','クロ研の当番表','その日の当番はオカボー。スケッチブックとモチーフを管理する係だ。','旧校舎廊下の掲示板を確認しよう。'],['okaboChecked','オカボーのスケッチブック','完成作には落書きがある。今週の描き途中の絵には落書きがない。','準備室の作品棚と手に入れた持ち物を調べよう。'],['deductionDone','解決','オカボーが自分の絵と間違ってナカコの絵に落書きし、そのページを破いて隠した。','']];
 function nbElement(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function nbButton(text,fn,cls){const wrap=/(^| )btn( |$)|soft-control/.test(cls||''),b=nbElement('button',wrap?undefined:text,wrap?'nb-control':cls);if(wrap)b.appendChild(nbElement('span',text,cls.includes('soft-control')?'soft-label':cls));b.type='button';b.onclick=fn;return b}
 function nbAt(e,left,top,parent=$('nbView')){e.style.position='absolute';if(left!==null)e.style.left=left+'px';if(top!==null)e.style.top=top+'px';parent.appendChild(e);return e}
@@ -72,14 +72,14 @@ function notebookInventory(){
 }
 function notebookMemo(){
  const unseen=new Set(state.notebook.seenMemo);startNotebookView('memo','ちょうさメモ',dayLabel()+'　'+calendar().label+'　'+room().name);
- let top=224;for(const [flag,title,text] of memoEntries){if(!state.flags[flag])continue;const m=nbAt(nbButton('',()=>{panel(title,[['メモにもどる',()=>selectNotebook('memo')]]);note(text)},'memo nb-memo'),60,top);m.dataset.memo=flag;m.setAttribute('aria-label',title+'の全文を読む');m.appendChild(nbElement('b','■ '+title));if(!unseen.has(flag))m.appendChild(nbElement('span','NEW','newmark'));
-  if(flag==='layoutChecked'){const line=nbElement('p');line.append('ナカコとオカボーは');const mark=nbElement('span','同じ果物','pen');mark.style.cssText='font-weight:700;border-bottom:3px solid #24407a';line.appendChild(mark);line.append('を描いた。');m.appendChild(line);m.appendChild(nbElement('p','「創造の後には破壊がセット」とオカボー。'))}
+ let top=224;for(const [flag,title,text] of memoEntries){if(!state.flags[flag])continue;const m=nbAt(nbButton('',()=>{panel(title,[['メモにもどる',()=>selectNotebook('memo')]]);note(text+(flag==='layoutChecked'&&state.flags.okaboWordHeard?'「創造の後には破壊がセット」とオカボーは話していた。':''))},'memo nb-memo'),60,top);m.dataset.memo=flag;m.setAttribute('aria-label',title+'の全文を読む');m.appendChild(nbElement('b','■ '+title));if(!unseen.has(flag))m.appendChild(nbElement('span','NEW','newmark'));
+  if(flag==='layoutChecked'){const line=nbElement('p');line.append('ナカコとオカボーは');const mark=nbElement('span','同じ果物','pen');mark.style.cssText='font-weight:700;border-bottom:3px solid #24407a';line.appendChild(mark);line.append('を描いた。');m.appendChild(line);if(state.flags.okaboWordHeard)m.appendChild(nbElement('p','「創造の後には破壊がセット」とオカボー。'))}
   else if(flag==='dutyChecked'){const line=nbElement('p');line.append('その日の当番は');const mark=nbElement('span','オカボー','redpen');mark.style.fontWeight='900';line.appendChild(mark);line.append('。');m.appendChild(line)}
   else m.appendChild(nbElement('p',text));top+=flag==='layoutChecked'?144:108}
  const list=nbElement('div',undefined,'nb-memo-list');list.id='nbMemoList';for(const memo of [...$('nbView').querySelectorAll('.nb-memo')])list.appendChild(memo);$('nbView').appendChild(list);
  if(top===224)nbAt(nbElement('div','まだ記録はない。まずは作品棚を調べよう。','memo'),60,224);
  const q=state.flags.deductionDone?'解決　破られたページの真相がわかった':'？　誰が、なぜページを破いたのか';nbAt(nbElement('div',q,'q'),880,170);
- const next=memoEntries.find(([flag])=>!state.flags[flag]&&flag!=='deductionDone');nbAt(nbElement('div',next?'→ 次：'+next[3]:'→ 手がかりをノートで読み返そう','next'),880,290);
+ const next=memoEntries.find(([flag])=>!state.flags[flag]&&flag!=='deductionDone');nbAt(nbElement('div',next?'→ 次：'+(next[0]==='dutyChecked'&&!state.flags.okaboWordHeard?'旧校舎廊下でナカコに話を聞こう。':next[3]):'→ 手がかりをノートで読み返そう','next'),880,290);
 
  if(state.flags.okaboChecked&&!state.flags.deductionDone)nbAt(nbButton('推理を再開する',()=>{closeNotebook();startDeduction()},'btn'),880,740);
  if(state.flags.deductionDone)nbAt(nbButton('エンディングを読み返す',()=>{closeNotebook();say(SCENARIO.ending,showEnding)},'btn'),880,740);

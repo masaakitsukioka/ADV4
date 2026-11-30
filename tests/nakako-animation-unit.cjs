@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 let now=0,next=0,reduced=false;const timers=new Map(),seen=[],nodes={};
 function node(id){return nodes[id]||(nodes[id]={dataset:{},textContent:'怒り',classList:{hidden:true,add(k){if(k==='hidden')this.hidden=true},remove(k){if(k==='hidden')this.hidden=false},contains(k){return k==='hidden'&&this.hidden}}})}
-const ctx={setCharacterImage(){},setTimeout(fn,delay){const id=++next;timers.set(id,{fn,time:now+delay});return id},clearTimeout(id){timers.delete(id)},matchMedia:()=>({matches:reduced}),$:node,ASSETS:{browFrames:{nakako:{angry:[null,'brow1','brow2']}},wetFrames:{nakako:{teary:[null,'wet1','wet2']}}},rightActor:'nakako',Math:Object.create(Math)};ctx.Math.random=()=>0;
+const ctx={setCharacterImage(){},setTimeout(fn,delay){const id=++next;timers.set(id,{fn,time:now+delay});return id},clearTimeout(id){timers.delete(id)},matchMedia:()=>({matches:reduced}),$:node,ASSETS:{browFrames:{nakako:{angry:[null,'brow1','brow2']}},wetFrames:{nakako:{teary:[null,'wet1','wet2']}}},visibleCharacterIds:()=>['haruki','saiji','nakako'],Math:Object.create(Math)};ctx.Math.random=()=>0;
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('data/presentation.js','utf8'),ctx);
 ctx.displayPortraitFrame=(id,paths,frame,valid)=>{if(valid()){seen.push([node(id+'Talk').dataset.animation,frame]);node(id+'Talk').classList.remove('hidden')}};
 function run(s){return vm.runInContext(s,ctx)}

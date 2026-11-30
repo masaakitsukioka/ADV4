@@ -10,7 +10,7 @@ function commandInvestigations(){
  for(const extra of SCENARIO.commands.investigations){
   if(extra.room===state.room&&Events.matches(extra.when,state))entries.push({id:extra.target,label:extra.label,run:()=>examine(extra.target,extra.label)});
  }
- for(const item of state.inventory.filter(item=>SCENARIO.items[item]?.room===state.room))entries.push({label:item,run:()=>inspectItem(item)});
+ for(const item of state.inventory.filter(item=>SCENARIO.items[item]?.room===state.room))entries.push({label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>inspectItem(item)});
  return entries;
 }
 function commandPeople(){return SCENARIO.commands.people.filter(p=>state.flags[p.flag])}
@@ -80,9 +80,9 @@ function renderCommands(){
   entries=occupants.map(person=>{const key=state.room+':'+(person.id||person.name),events=person.events||[{lines:person.lines}],event=Events.select(events,state),index=events.indexOf(event);return{label:person.name,listenKey:key,listenIndex:index,run:()=>{if(!event)return;const record=()=>{state.listened??={};state.listened[key]??=[];if(!state.listened[key].includes(index))state.listened[key].push(index);render()};if(person.events){record();runEvent(event)}else commandSpeak(event.lines,record)}}});
  }else if(commandSelection==='investigate')entries=commandInvestigations();
  else if(commandSelection==='search')entries=commandPeople().map(p=>({label:p.name,run:()=>searchPerson(p)}));
- else if(commandSelection==='show')entries=state.inventory.map(item=>({label:item,run:()=>chooseItemToShow(item)}));
+ else if(commandSelection==='show')entries=state.inventory.map(item=>({label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>chooseItemToShow(item)}));
  else if(commandSelection==='showRecipient')entries=(room().occupants||[]).filter(p=>p.name!=='サイジ'&&p.id!=='saiji').map(p=>({label:p.name,run:()=>showItemToPerson(state.showingItem,p)}));
- else if(commandSelection==='move')entries=Object.entries(DATA.rooms).filter(([id])=>id!==state.room).map(([id,r])=>({label:r.name,run:()=>{commandSelection=null;moveTo(id)}}));
+ else if(commandSelection==='move')entries=Object.entries(DATA.rooms).filter(([id])=>id!==state.room).map(([id,r])=>({label:SCENARIO.commandLabels?.rooms?.[id]||r.name,run:()=>{commandSelection=null;moveTo(id)}}));
  if(commandSelection==='investigate'){const order=['desk','shelf','window','prepDoor','floor','notice','door'];entries.sort((a,b)=>(order.indexOf(a.id)<0?99:order.indexOf(a.id))-(order.indexOf(b.id)<0?99:order.indexOf(b.id)))}
  const key=JSON.stringify([state.room,commandSelection,entries.map(e=>[e.id||e.listenKey||'',e.label,e.listenIndex])]);
  const unchanged=key===commandListKey;

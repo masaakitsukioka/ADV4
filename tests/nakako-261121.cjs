@@ -4,10 +4,14 @@ const {chromium}=require('playwright'),assert=require('assert');
  for(const reducedMotion of ['no-preference','reduce']){
   const page=await browser.newPage({viewport:{width:1280,height:720},reducedMotion});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.ADV_URL||'http://127.0.0.1:8799/');await page.evaluate(()=>{textSettings.index=3;startNewGame();for(let i=0;i<3;i++)advanceOpening();for(let i=0;i<300&&state.mode==='dialogue';i++)advance()});await page.waitForFunction(()=>['dialogue','exploration','dialogue-out'].includes(state.mode));await page.evaluate(()=>{for(let i=0;i<300&&state.mode==='dialogue';i++)advance()});await page.waitForFunction(()=>state.mode==='exploration');
-  await page.evaluate(()=>say([['ナカコ','仮の台詞','通常']]));await page.waitForTimeout(400);
-  assert.equal(await page.evaluate(()=>rightActor),'nakako');assert.equal(await page.evaluate(()=>getComputedStyle($('nakakoCard')).display!=='none'),true);assert.equal(await page.evaluate(()=>getComputedStyle($('saijiCard')).display),'none');
-  await page.evaluate(()=>say([['ハルキ','仮の台詞','通常']]));assert.equal(await page.evaluate(()=>rightActor),'nakako');
-  await page.evaluate(()=>say([['','地の文','通常']]));assert.equal(await page.evaluate(()=>rightActor),'nakako');
+  const cast=()=>page.evaluate(()=>visibleCharacterIds());
+  assert.deepEqual(await cast(), ['haruki','saiji']);
+  await page.evaluate(()=>{moveTo('corridor');for(let i=0;i<300&&state.mode==='dialogue';i++)advance()});
+  assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
+  for(const speaker of ['ナカコ','ハルキ','']){
+   await page.evaluate(speaker=>say([[speaker,'仮の台詞','通常']]),speaker);
+   assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
+  }
   const moods={'通常':'normal','驚き':'surprised','思案':'thinking','困惑':'thinking','確信':'confident','納得':'confident','自信':'confident','笑顔':'smile','怒り':'angry','落ち込み':'down','悲しみ':'down','呆れ':'annoyed','激怒':'rage','泣きそう':'teary','涙':'teary','未知':'normal'};
   for(const [tag,key] of Object.entries(moods)){
    await page.evaluate(tag=>say([['ナカコ','仮の台詞',tag]]),tag);
@@ -26,12 +30,15 @@ const {chromium}=require('playwright'),assert=require('assert');
   await page.waitForTimeout(6500);
   const brows=await page.evaluate(()=>{clearInterval(browSample);return [...brows]});
   if(reducedMotion==='reduce'){assert.deepEqual(brows,[]);assert.equal(await page.evaluate(()=>browTimer),null)}else assert(brows.includes('1')&&brows.includes('2'),JSON.stringify(brows));
-  await page.evaluate(()=>say([['サイジ','仮の台詞','通常']]));assert.equal(await page.evaluate(()=>rightActor),'saiji');
-  await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);advance()});assert.equal(await page.evaluate(()=>rightActor),'saiji');
-  await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);lastPortraitDay=-1;renderManga()});assert.equal(await page.evaluate(()=>rightActor),'saiji');
-  await page.evaluate(()=>{state.mode='exploration';const saved=Saves.snapshot(state,textSettings);say([['ナカコ','仮の台詞','通常']]);restoreSave(saved)});assert.equal(await page.evaluate(()=>rightActor),'saiji');
-  await page.evaluate(()=>{if(state.room==='classroom')state.completedEvents['corridor-first']=true;say([['ナカコ','仮の台詞','通常']]);moveTo(state.room==='classroom'?'corridor':'classroom')});assert.equal(await page.evaluate(()=>rightActor),'saiji');
+  await page.evaluate(()=>say([['サイジ','仮の台詞','通常']]));
+  assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
+  await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);advance()});
+  assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
+  await page.evaluate(()=>{const saved=Saves.snapshot(state,textSettings);moveTo('classroom');restoreSave(saved)});
+  assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
+  await page.evaluate(()=>moveTo('classroom'));
+  assert.deepEqual(await cast(), ['haruki','saiji']);
   assert.deepEqual(errors,[]);await page.close();
  }
- await browser.close();console.log('PASS: right actor, expressions, wet animation, reduced motion, conversation and room resets');
+ await browser.close();console.log('PASS: persistent room cast, expressions, wet animation, reduced motion, conversation and save restore');
 })().catch(e=>{console.error(e);process.exitCode=1});

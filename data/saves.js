@@ -5,6 +5,10 @@
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  const object=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
  const safe=k=>!['__proto__','prototype','constructor'].includes(k);
+ const examinationAliases={
+  'classroom:desk:モチーフの配置図':'配置図',
+  'corridor:notice:クロ研の当番表':'当番表',
+ };
  const fail=()=>{throw new Error('保存データの形式が正しくないか、このシナリオに対応していません。')};
  function create(scenario,storageProvider){
   const flagTypes=new Map(Object.entries(scenario.initial.flags).map(([k,v])=>[k,typeof v]));
@@ -28,7 +32,8 @@
    if(p.examined!==undefined&&!object(p.examined))fail();
    if(p.listened!==undefined&&!object(p.listened))fail();
    const discoveryFlags=new Set(scenario.commands?.discoveryFlags||[]);
-   for(const key of Object.keys(scenario.initial.flags))if(!own(p.flags,key)&&!discoveryFlags.has(key)&&key!=='nakakoPromised')fail();
+   for(const key of Object.keys(scenario.initial.flags))if(!own(p.flags,key)&&!discoveryFlags.has(key)&&key!=='nakakoPromised'&&key!=='okaboWordHeard')fail();
+   if(!own(p.flags,'okaboWordHeard')&&flagTypes.has('okaboWordHeard'))flags.okaboWordHeard=p.flags.layoutChecked===true&&p.flags.dutyChecked===true;
    const legacyDiscoveries={layoutSeen:!!p.flags.layoutChecked,noticeSeen:!!p.flags.dutyChecked,personNakako:!!p.flags.introSeen,personOkabo:!!(p.flags.layoutChecked||p.flags.dutyChecked||p.flags.okaboChecked),personCulprit:!!p.flags.introSeen};
    for(const key of discoveryFlags)if(!own(p.flags,key))flags[key]=legacyDiscoveries[key]||false;
    for(const [k,v] of Object.entries(p.flags)){
@@ -47,12 +52,14 @@
    const selectionState={room:p.room,flags,visits,completedEvents,inventory:p.inventory};
    for(const [key,value] of Object.entries(p.examined||{})){
     const parts=key.split(':');if(!safe(key)||parts.length<2||parts.length>3||!own(scenario.rooms,parts[0])||!own(scenario.investigations,parts[1]))fail();
-    const [roomId,target,label]=parts,room=scenario.rooms[roomId],base=(room.targets||[]).find(t=>t.id===target);
+    const [roomId,target,storedLabel]=parts;
+    const label=own(examinationAliases,key)?examinationAliases[key]:storedLabel;
+    const room=scenario.rooms[roomId],base=(room.targets||[]).find(t=>t.id===target);
     const extra=(scenario.commands?.investigations||[]).find(x=>x.room===roomId&&x.target===target&&x.label===label);
     if(!base||(!label&&value!==true)||(label&&label!==base.name&&!extra))fail();
     const events=scenario.investigations[target],newKey=roomId+':'+target+':'+(label||base.name);
-    if(value===true){const event=global.SaikachiEvents.select(events,{...selectionState,room:roomId});if(event)examined[newKey]=[events.indexOf(event)];}
-    else {if(!Array.isArray(value)||value.some(i=>!Number.isInteger(i)||i<0||i>=events.length)||new Set(value).size!==value.length)fail();examined[newKey]=[...value];}
+    if(value===true){const event=global.SaikachiEvents.select(events,{...selectionState,room:roomId});if(event)examined[newKey]=[...new Set([...(examined[newKey]||[]),events.indexOf(event)])];}
+    else {if(!Array.isArray(value)||value.some(i=>!Number.isInteger(i)||i<0||i>=events.length)||new Set(value).size!==value.length)fail();examined[newKey]=[...new Set([...(examined[newKey]||[]),...value])];}
    }
    for(const [key,value] of Object.entries(p.listened||{})){
     const parts=key.split(':');if(!safe(key)||parts.length!==2||!own(scenario.rooms,parts[0]))fail();

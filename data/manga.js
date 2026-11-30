@@ -38,7 +38,6 @@ function fitManga(){
  renderManga();fitCrowdedCommands();if(typeof positionDeductionPanel==='function')positionDeductionPanel();if(typeof scheduleDeduceMarks==='function')scheduleDeduceMarks();
 }
 
-let lastPortraitDay=null;
 function renderManga(){
  const deducing=typeof deductionActive!=='undefined'&&deductionActive;
  const mailDialogue=typeof notebookOpen!=='undefined'&&notebookOpen&&state.mode==='dialogue';
@@ -48,7 +47,6 @@ function renderManga(){
  if(deducing&&$('panel').parentElement!==content)content.appendChild($('panel'));
  else if(!deducing&&mangaStage.contains($('panel')))$('game').appendChild($('panel'));
  const c=typeof calendar==='function'?calendar():{label:'放課後'},label=c.label;
- if(lastPortraitDay!==null&&c.day!==lastPortraitDay)resetRightCharacter();lastPortraitDay=c.day;
  const key=({'朝':'asa','昼':'hiru','放課後':'houkago','夕':'houkago','夜':'yoru'})[label]||'hiru';
  $('timeCircle').src='assets/ui/manga/time-circle-'+key+'.png';$('timeCircle').alt=label;
  $('timeCircle').style.left=`calc(${({asa:1348,hiru:1420,houkago:1492,yoru:1564})[key]}px + var(--extra-x))`;
@@ -88,13 +86,13 @@ function decorateMangaChoices(){
 function fitCrowdedCommands(){
  const box=$('commandChildren'),detail=$('commandDetail');if(!box||!detail)return;
  box.classList.remove('fit-crowded','fit-compact');box.style.removeProperty('--many-row-max');
- for(const b of box.children){b.classList.remove('fit-wide','fit-wider');b.style.removeProperty('translate')}
- const fitRight=()=>{const edge=mangaStage.getBoundingClientRect().right,scale=parseFloat(mangaStage.style.getPropertyValue('--manga-scale'))||1;for(const b of box.children){const excess=b.getBoundingClientRect().right-edge;if(excess>0)b.style.translate=(-(excess+1)/scale)+'px 0'}updateCommandArrow()};
+ for(const b of box.children)b.style.removeProperty('translate');
+ const fitRight=()=>{const edge=detail.getBoundingClientRect().right,scale=parseFloat(mangaStage.style.getPropertyValue('--manga-scale'))||1;for(const b of box.children){const excess=b.getBoundingClientRect().right-edge;if(excess>0)b.style.translate=(-excess/scale)+'px 0'}updateCommandArrow()};
  if(!matchMedia('(orientation: landscape)').matches||detail.classList.contains('hidden'))return;
  if(!box.classList.contains('many-targets')){fitRight();return}
  const bottom=()=>detail.offsetTop+box.offsetTop+box.offsetHeight-(box.classList.contains('fit-crowded')?8:0);
  if(bottom()<=1078+parseFloat(mangaStage.style.getPropertyValue('--extra-y'))){fitRight();return}
- box.classList.add('fit-crowded');for(const b of box.children){if(b.classList.contains('command-back'))continue;const length=Array.from(b.dataset.itemLabel||b.textContent).length;if(length>=11)b.classList.add('fit-wider');else if(length>=8)b.classList.add('fit-wide')}
+ box.classList.add('fit-crowded');
  if(bottom()>1078+parseFloat(mangaStage.style.getPropertyValue('--extra-y'))){box.classList.add('fit-compact');for(let height=140;height>=45;height-=2){box.style.setProperty('--many-row-max',height+'px');if(bottom()<=1078+parseFloat(mangaStage.style.getPropertyValue('--extra-y')))break}}
  fitRight();
 }

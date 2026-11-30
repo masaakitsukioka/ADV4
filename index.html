@@ -334,30 +334,35 @@ ASSETS.blinkFrames.nakako=Object.fromEntries(NAKAKO_EXPRESSIONS.map(key=>[key,[n
 ASSETS.browFrames={nakako:{angry:[null,'assets/characters/blink/nakako-angry-brow-1.png','assets/characters/blink/nakako-angry-brow-2.png']}};
 ASSETS.wetFrames={nakako:{teary:[null,'assets/characters/blink/nakako-teary-wet-1.png','assets/characters/blink/nakako-teary-wet-2.png']}};
 ASSETS.emotionOverrides.nakako={'通常':'normal','驚き':'surprised','思案':'thinking','困惑':'thinking','確信':'confident','納得':'confident','自信':'confident','笑顔':'smile','怒り':'angry','落ち込み':'down','悲しみ':'down','呆れ':'annoyed','激怒':'rage','泣きそう':'teary','涙':'teary'};
-let rightActor='saiji',rightSwapTimer=null;
-function visibleCharacterIds(){return ['haruki',rightActor]}
+const presentRoomActors=new Set();
+function visibleCharacterIds(){return ['haruki','saiji',...presentRoomActors]}
 function existingCharacterIds(){return ['haruki',...RIGHT_ACTORS.map(actor=>actor.id)].filter(id=>!!$(id+'Card'))}
 function ensureRightActor(id){
  if($(id+'Card'))return;
  const actor=RIGHT_ACTORS.find(entry=>entry.id===id),card=$('saijiCard').cloneNode(true);
  card.id=id+'Card';for(const node of card.querySelectorAll('[id]'))node.id=node.id.replace(/^saiji/,id);
- card.className='character-card right-offstage';card.querySelector('.character-name').textContent=actor.name;
+ card.className='character-card room-occupant';card.querySelector('.character-name').textContent=actor.name;
  const art=card.querySelector('img');art.removeAttribute('src');art.alt=actor.name;art.style.display='none';delete art.dataset.shown;delete art.dataset.request;
  const canvas=card.querySelector('canvas');canvas.width=canvas.height=1;canvas.classList.add('hidden');
  card.querySelector('.asset-fallback').textContent=actor.name;card.querySelector('.emotion').textContent='通常';
  $('characterStage').appendChild(card);setCharacterImage(id,'通常');
 }
-function switchRightActor(id,instant=false){
- if(id===rightActor)return;ensureRightActor(id);clearTimeout(rightSwapTimer);
- const old=rightActor;rightActor=id;
- for(const actor of RIGHT_ACTORS){const card=$(actor.id+'Card');if(!card)continue;card.classList.remove('right-enter','right-exit');card.classList.toggle('right-offstage',actor.id!==old&&actor.id!==id)}
- const before=$(old+'Card'),after=$(id+'Card');after.classList.remove('right-offstage');
- if(typeof clearBlink==='function'){clearBlink(old);hidePortraitFrame(old)}
- if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){before.classList.add('right-offstage');return}
- before.classList.add('right-exit');after.classList.add('right-enter');
- rightSwapTimer=setTimeout(()=>{before.classList.add('right-offstage');before.classList.remove('right-exit');after.classList.remove('right-enter')},240);
+function syncRoomCharacters(){
+ if(typeof renderManga!=='function')return;
+ const occupants=room().occupants||[];
+ for(const {id} of RIGHT_ACTORS){
+  if(id==='saiji')continue;
+  const present=occupants.some(person=>person.id===id);
+  if(present===presentRoomActors.has(id))continue;
+  if(present){
+   ensureRightActor(id);presentRoomActors.add(id);
+   const card=$(id+'Card');card.getBoundingClientRect();card.classList.add('in-room');
+  }else{
+   presentRoomActors.delete(id);$(id+'Card').classList.remove('in-room');
+   clearBlink(id);hidePortraitFrame(id);
+  }
+ }
 }
-function resetRightCharacter(){switchRightActor('saiji',true)}
 function characterExpression(id,emotion){const key=ASSETS.emotionOverrides[id]?.[emotion]||(id==='nakako'?'normal':ASSETS.emotionMap[emotion])||'normal';return ASSETS.characters[id]?.[key]?key:'normal'}
 function prunePortraitImages(id,key){const keep=new Set([ASSETS.characters[id]?.[key],...(ASSETS.mouthFrames[id]?.[key]||[]),...(ASSETS.blinkFrames[id]?.[key]||[]),...(ASSETS.wetFrames?.[id]?.[key]||[]),...(ASSETS.browFrames?.[id]?.[key]||[])]);for(const path of imageCache.keys())if((path.startsWith('assets/characters/'+id+'_')||path.startsWith('assets/characters/talk/'+id+'-')||path.startsWith('assets/characters/blink/'+id+'-'))&&!keep.has(path))imageCache.delete(path)}
 function setCharacterImage(id,emotion,bounce=false){const key=characterExpression(id,emotion),path=ASSETS.characters[id]?.[key];const img=$(id+'Art');if(!img)return;prunePortraitImages(id,key);img.style.display='none';$(id+'Fallback').style.display='';loadImage(path).then(im=>{if(img.dataset.request!==path)return;if(im){const changed=img.dataset.shown!==path;img.src=path;img.dataset.shown=path;img.style.display='block';$(id+'Fallback').style.display='none';if(changed&&bounce&&typeof bounceCharacter==='function')bounceCharacter(id)}});img.dataset.request=path}
@@ -404,7 +409,7 @@ function paginateDialogue(lines){
  if(typeof getComputedStyle!=='function')return lines;
  const line=$('line');line.style.fontSize='';
  const desired=parseFloat(getComputedStyle(line).fontSize)||20;
- if(['mangaStage','monoLayer'].includes($('dialogue').parentElement?.id)){const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),style=getComputedStyle(line);ctx.font=style.fontWeight+' '+desired+'px '+style.fontFamily;return lines.flatMap(v=>splitMessageText(String(v[1]),(typeof innerWidth!=='undefined'&&innerWidth<=700&&innerHeight>innerWidth?670:850),desired,c=>ctx.measureText(c).width+(parseFloat(style.letterSpacing)||0)).map((t,i)=>[v[0],t,v[2]||'通常',i===0?v[3]:undefined]));}
+ if(['mangaStage','monoLayer'].includes($('dialogue').parentElement?.id)){const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),style=getComputedStyle(line);ctx.font=style.fontWeight+' '+desired+'px '+style.fontFamily;return lines.flatMap(v=>splitMessageText(String(v[1]),($('messageBody').clientWidth-47),desired,c=>ctx.measureText(c).width+(parseFloat(style.letterSpacing)||0)).map((t,i)=>[v[0],t,v[2]||'通常',i===0?v[3]:undefined]));}
  // Gridの実寸を先に確定する。3行の高さは本文領域そのものから求める。
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const pages=lines.flatMap(v=>{
@@ -434,6 +439,7 @@ function playSE(kind){if(!textSettings.se||!typingAudio||typingAudio.state!=='ru
 document.addEventListener('pointerdown',unlockTypingAudio,{once:true});document.addEventListener('keydown',unlockTypingAudio,{once:true});
 function cancelTextTimers(){clearTimeout(typingTimer);clearTimeout(autoTimer);typingTimer=null;autoTimer=null}
 function closeDialogueLayer(){
+ $('characterStage').classList.remove('has-speaker');
  if(typeof stopTalking==='function')stopTalking();if(typeof hideItemGraphic==='function')hideItemGraphic();
  $('dialogue').classList.remove('narration');dialogueGeneration++;cancelTextTimers();
  $('characterStage').classList.remove('hidden');$('dialogue').classList.remove('open');$('dialogue').classList.add('hidden');
@@ -452,7 +458,7 @@ function render(){
  const explore=state.mode==='exploration';
  for(const id of ['menu']){$(id).classList.toggle('hidden',!(explore||state.mode==='dialogue'||(typeof deductionActive!=='undefined'&&deductionActive)));$(id).disabled=!explore;$(id).title=explore?'':'会話が終わると操作できます'}
  $('game').classList.toggle('deduction-layout',typeof deductionActive!=='undefined'&&deductionActive);
- if(typeof renderManga==='function')renderManga();if(typeof renderCommands==='function')renderCommands();if(typeof deductionActive!=='undefined'&&deductionActive&&$('panelBody').querySelectorAll){for(const b of $('panelBody').querySelectorAll('button'))b.disabled=state.mode!=='deduction'}
+ syncRoomCharacters();if(typeof renderManga==='function')renderManga();if(typeof renderCommands==='function')renderCommands();if(typeof deductionActive!=='undefined'&&deductionActive&&$('panelBody').querySelectorAll){for(const b of $('panelBody').querySelectorAll('button'))b.disabled=state.mode!=='deduction'}
 }
 function showActions(id){
  const a=$('actions');a.replaceChildren();const b=document.querySelector('[data-id="'+id+'"]');
@@ -462,7 +468,7 @@ function showActions(id){
  a.style.top=Math.max(8,Math.min(r.bottom-g.top+8,g.height-a.offsetHeight-8))+'px';
 }
 function say(lines,after=null){if(state.mode==='dialogue-out'&&typeof presentationGeneration!=='undefined'){presentationGeneration++;$('dialogue').classList.remove('leaving');$('characterStage').classList.remove('leaving')}if(typeof hideItemGraphic==='function')hideItemGraphic();state.itemPresentation=null;cancelTextTimers();state.mode='dialogue';state.dialogue=lines;if(typeof learnCommandNames==='function')for(const v of lines)learnCommandNames(String(v[1]));state.lineIndex=0;state.afterDialogue=after;state.selected=null;if(!(typeof deductionActive!=='undefined'&&deductionActive))showWindow('panel',false);$('actions').classList.add('hidden');$('dialogue').classList.remove('hidden');$('portraitRail').classList.remove('hidden');$('characterStage').classList.remove('hidden');$('textControls').classList.remove('hidden');const generation=++dialogueGeneration;requestAnimationFrame(()=>{if(generation===dialogueGeneration&&state.mode==='dialogue'){$('dialogue').classList.add('open');$('characterStage').classList.add('open')}});$('dialogue').classList.toggle('narration',!lines[0]?.[0]);state.dialogue=paginateDialogue(lines);displayLine();render();$('dialogue').tabIndex=-1;$('dialogue').focus?.({preventScroll:true})}
-function displayLine(){cancelTextTimers();const v=state.dialogue[state.lineIndex];if(!v)return;const speaker=v[0],full=String(v[1]);$('dialogue').classList.toggle('more-message',state.mode==='deduction'&&state.lineIndex<state.dialogue.length-1);setSpeaker(speaker);if(typeof learnCommandNames==='function')learnCommandNames(full);$('characterStage').classList.remove('hidden');$('dialogue').classList.toggle('narration',!speaker);$('line').textContent='';$('line').scrollTop=0;$('nextMark').classList.remove('ready');$('dialogueChoices').replaceChildren();$('harukiFace').classList.toggle('active',speaker==='ハルキ');$('saijiFace').classList.toggle('active',speaker==='サイジ');if(speaker)updateCharacterCards(speaker,v[2]||'通常');typingDone=false;displayedChars=0;const chars=Array.from(full);const speed=textSettings.speeds[textSettings.index];function tick(){if(!['dialogue','deduction'].includes(state.mode))return;displayedChars=Math.min(chars.length,displayedChars+1);$('line').textContent=chars.slice(0,displayedChars).join('');playTypingSound(speaker,chars[displayedChars-1]);if(displayedChars<chars.length){typingTimer=setTimeout(tick,speed)}else{typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();scheduleAuto()}}if(speed===0){$('line').textContent=full;displayedChars=chars.length;typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();scheduleAuto()}else tick();if(typeof presentDialogueLine==='function')presentDialogueLine(v)}
+function displayLine(){cancelTextTimers();const v=state.dialogue[state.lineIndex];if(!v)return;const speaker=v[0],full=String(v[1]);$('dialogue').classList.toggle('more-message',state.mode==='deduction'&&state.lineIndex<state.dialogue.length-1);setSpeaker(speaker);if(typeof learnCommandNames==='function')learnCommandNames(full);$('characterStage').classList.remove('hidden');$('dialogue').classList.toggle('narration',!speaker);$('line').textContent='';$('line').scrollTop=0;$('nextMark').classList.remove('ready');$('dialogueChoices').replaceChildren();$('harukiFace').classList.toggle('active',speaker==='ハルキ');$('saijiFace').classList.toggle('active',speaker==='サイジ');updateCharacterCards(speaker,v[2]||'通常');typingDone=false;displayedChars=0;const chars=Array.from(full);const speed=textSettings.speeds[textSettings.index];function tick(){if(!['dialogue','deduction'].includes(state.mode))return;displayedChars=Math.min(chars.length,displayedChars+1);$('line').textContent=chars.slice(0,displayedChars).join('');playTypingSound(speaker,chars[displayedChars-1]);if(displayedChars<chars.length){typingTimer=setTimeout(tick,speed)}else{typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();scheduleAuto()}}if(speed===0){$('line').textContent=full;displayedChars=chars.length;typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();scheduleAuto()}else tick();if(typeof presentDialogueLine==='function')presentDialogueLine(v)}
 function onLineCompleted(){if(typeof finishTalking==='function')finishTalking()}
 function advance(){
  if(state.mode==='deduction'){if(!typingDone){cancelTextTimers();$('line').textContent=state.dialogue[state.lineIndex][1];typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();return}if(state.lineIndex<state.dialogue.length-1){state.lineIndex++;displayLine()}return}
@@ -471,7 +477,7 @@ function advance(){
  cancelTextTimers();state.lineIndex++;
  if(state.lineIndex<state.dialogue.length){displayLine();return}
  const next=state.afterDialogue;state.afterDialogue=null;
- const finish=()=>{state.mode='exploration';if(next)next();else render();if(state.mode==='exploration'&&!deductionActive){resetRightCharacter();render()}};
+ const finish=()=>{state.mode='exploration';if(next)next();else render();};
  if(state.pendingDeduction||deductionActive){finish();return}
  state.mode='dialogue-out';moveOutDialogue(finish);
 }
@@ -540,7 +546,7 @@ function selectSaveSlot(action,slot){
 }
 function restoreSave(saved){if(typeof resetNotebookUI==='function')resetNotebookUI();panelRevision++;
  let checked;try{checked=Saves.validate(saved)}catch(e){saveMessage(e.message);return}
- if(typeof resetPresentation==='function')resetPresentation();resetRightCharacter();if(typeof deductionActive!=='undefined'){deductionActive=false;deductionTransitionGeneration++;$('deductionStage').classList.add('hidden')}
+ if(typeof resetPresentation==='function')resetPresentation();if(typeof deductionActive!=='undefined'){deductionActive=false;deductionTransitionGeneration++;$('deductionStage').classList.add('hidden')}
  // 検証を完了してから置換。入室イベントや訪問回数更新は呼び出さない。
  $('opening').classList.add('hidden');
  closeDialogueLayer();choicesPending=false;typingDone=false;displayedChars=0;
@@ -555,11 +561,11 @@ function restoreSave(saved){if(typeof resetNotebookUI==='function')resetNotebook
 let choicesPending=false;
 
 function resetCharacterExpressions(){
- if(typeof stopTalking==='function')stopTalking();resetRightCharacter();
- for(const id of ['haruki','saiji']){$(id+'Emotion').textContent='通常';setCharacterImage(id,'通常')}
+ if(typeof stopTalking==='function')stopTalking();
+ for(const id of existingCharacterIds()){$(id+'Emotion').textContent='通常';setCharacterImage(id,'通常')}
 }
 function updateCharacterCards(speaker,emotion){
- const actor=RIGHT_ACTORS.find(entry=>entry.name===speaker);if(actor)switchRightActor(actor.id);
+ $('characterStage').classList.toggle('has-speaker',!!speaker);
  for(const [name,id] of [['ハルキ','haruki'],...RIGHT_ACTORS.map(actor=>[actor.name,actor.id])]){
   if(!$(id+'Card'))continue;$(id+'Card').classList.toggle('active',name===speaker);
   if(name!==speaker)continue;

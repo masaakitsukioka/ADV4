@@ -85,8 +85,8 @@ function memo(){
  panel('ちょうさメモ',[['もどる',menu]]);
  const entries=[
   [state.flags.sketchFound,'ナカコのスケッチブック：先週のクロ研で描いた1ページが破かれている。','作品棚を調べよう。'],
-  [state.flags.layoutChecked,'配置図：ナカコとオカボーは同じ果物を描いた。オカボーは「創造の後には破壊がセット」と話していた。','机の配置図を確認しよう。'],
-  [state.flags.dutyChecked,'当番表：その日の当番はオカボー。スケッチブックの出し入れとモチーフを管理する係だ。','旧校舎廊下の掲示板を確認しよう。'],
+  [state.flags.layoutChecked,'配置図：ナカコとオカボーは同じ果物を描いた。'+(state.flags.okaboWordHeard?'オカボーは「創造の後には破壊がセット」と話していた。':''),'机の配置図を確認しよう。'],
+  [state.flags.dutyChecked,'当番表：その日の当番はオカボー。スケッチブックの出し入れとモチーフを管理する係だ。',state.flags.okaboWordHeard?'旧校舎廊下の掲示板を確認しよう。':'旧校舎廊下でナカコに話を聞こう。'],
   [state.flags.okaboChecked,'オカボーのスケッチブック：完成作には落書き。今週の描き途中の絵には落書きがない。','準備室の作品棚と、手に入れた持ち物を調べよう。']
  ];
  let nextShown=false;

@@ -25,7 +25,7 @@ let browTimer=null,browGeneration=0;
 function stopBrow(){browGeneration++;clearTimeout(browTimer);browTimer=null}
 function startBrow(id){
  stopBrow();if(presentationReduced())return;const generation=browGeneration,token=portraitTokens.get(id);
- const valid=()=>generation===browGeneration&&portraitTokens.get(id)===token&&rightActor===id&&!presentationReduced();
+ const valid=()=>generation===browGeneration&&portraitTokens.get(id)===token&&visibleCharacterIds().includes(id)&&!presentationReduced();
  function wait(){browTimer=setTimeout(()=>{let step=0;function tick(){
   if(!valid())return;const canvas=$(id+'Talk');
   if(!canvas.classList.contains('hidden')&&canvas.dataset.animation!=='brow'){wait();return}
@@ -35,7 +35,7 @@ function startBrow(id){
 }
 let wetTimer=null,wetGeneration=0;
 function stopWet(){wetGeneration++;clearTimeout(wetTimer);wetTimer=null}
-function startWet(id){stopWet();if(presentationReduced())return;const generation=wetGeneration,token=portraitTokens.get(id);let frame=1;const valid=()=>generation===wetGeneration&&portraitTokens.get(id)===token&&rightActor===id;function tick(){if(!valid())return;$(id+'Talk').dataset.animation='wet';displayPortraitFrame(id,ASSETS.wetFrames[id].teary,frame,valid);frame=frame===1?2:1;wetTimer=setTimeout(tick,250)}wetTimer=setTimeout(tick,250)}
+function startWet(id){stopWet();if(presentationReduced())return;const generation=wetGeneration,token=portraitTokens.get(id);let frame=1;const valid=()=>generation===wetGeneration&&portraitTokens.get(id)===token&&visibleCharacterIds().includes(id);function tick(){if(!valid())return;$(id+'Talk').dataset.animation='wet';displayPortraitFrame(id,ASSETS.wetFrames[id].teary,frame,valid);frame=frame===1?2:1;wetTimer=setTimeout(tick,250)}wetTimer=setTimeout(tick,250)}
 function hidePortraitFrame(id){$(id+'Talk').classList.add('hidden');$(id+'Talk').dataset.frame='0';$(id+'Card').classList.remove('animating')}
 function clearBlink(id){if(id==='nakako'){stopWet();stopBrow()}clearTimeout(blinkTimers.get(id));blinkTimers.delete(id);portraitTokens.set(id,(portraitTokens.get(id)||0)+1)}
 function stopTalking(){
@@ -68,7 +68,7 @@ function scheduleBlink(id){
  const start=()=>{if(!valid())return;
   const card=$(id+'Card'),style=getComputedStyle(card);
   if($('characterStage').classList.contains('hidden')||style.visibility==='hidden'||style.display==='none'){scheduleBlink(id);return}
-  const now=performance.now(),other=id==='haruki'?rightActor:'haruki',until=blinkReservations.get(other)||0;
+  const now=performance.now(),until=Math.max(0,...visibleCharacterIds().filter(actor=>actor!==id).map(actor=>blinkReservations.get(actor)||0));
   if(now<until){blinkTimers.set(id,setTimeout(start,until-now+1));return}
   if(id==='nakako'){stopBrow();hidePortraitFrame(id)}
   const twice=Math.random()<.15;
@@ -104,7 +104,8 @@ function finishTalking(){
 function startTalking(name,emotion,text){
  stopTalking();const speaker=name==='ハルキ'?'haruki':RIGHT_ACTORS.find(actor=>actor.name===name)?.id;
  for(const id of visibleCharacterIds())if(id!==speaker)scheduleBlink(id);
- if(!speaker||typingDone){if(speaker)scheduleBlink(speaker);return}
+ if(!visibleCharacterIds().includes(speaker))return;
+ if(typingDone){scheduleBlink(speaker);return}
  const key=characterExpression(speaker,emotion),frames=ASSETS.mouthFrames?.[speaker]?.[key],generation=talkGeneration;let step=0;
  function tick(){if(generation!==talkGeneration)return;if(typingDone){finishTalking();return}
   $(speaker+'Talk').dataset.animation='talk';displayPortraitFrame(speaker,frames,[0,1,2,1][step++%4],()=>generation===talkGeneration);
