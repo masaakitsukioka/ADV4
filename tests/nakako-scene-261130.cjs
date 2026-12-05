@@ -134,7 +134,7 @@ async function checkCommands(page) {
   render();
  }, [nakakoBook, okaboBook]);
  const show = async (item, variant, file, expression) => {
-  await select(page, 'show', scenario.commandLabels.items[item]);
+  await select(page, 'show', scenario.commandLabels.items[item].replace('\n',''));
   await entry(page, nakako).click();await waitCommandMotion(page);
   await dialogue(page, person.showItems[item][variant].lines, tag => tag === expression ? file : null);
  };

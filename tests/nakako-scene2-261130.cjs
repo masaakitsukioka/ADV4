@@ -57,12 +57,12 @@ async function listShot(page, file, expected) {
   const edge=$('commandDetail').getBoundingClientRect().right;
   return [...$('commandChildren').querySelectorAll('button')].map(button=>{
    const style=getComputedStyle(button), ink=button.querySelector('.command-ink');
-   return {text:button.getAttribute('aria-label'),lines:ink?Number(getComputedStyle(ink).flexWrap==='nowrap'):1,nowrap:style.whiteSpace,
+   return {text:button.getAttribute('aria-label'),lines:ink?(ink.querySelectorAll('.command-row').length||1):1,nowrap:style.whiteSpace,
     height:button.offsetHeight,right:button.getBoundingClientRect().right,edge};
   });
  });
  assert.deepEqual(data.map(row=>row.text),[...expected,'戻る']);
- assert(data.every(row=>row.lines===1&&row.nowrap==='nowrap'&&row.height<=62&&row.right<=row.edge+1),JSON.stringify(data));
+ assert(data.every(row=>row.lines===(row.text.endsWith('スケッチブック')?2:1)&&row.nowrap==='nowrap'&&(row.lines===2?row.height>=80:row.height<=62)&&row.right<=row.edge+1),JSON.stringify(data));
  await shot(page,file);
 }
 
@@ -109,7 +109,7 @@ async function checkScene(page) {
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),true);
  await root(page,'investigate');await listShot(page,'09-list-corridor',['掲示板','扉','当番表']);
  await root(page,'search');await listShot(page,'10-list-search',['ナカコ','オカボー','犯人']);
- await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケブ']);
+ await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック']);
 
  const legacy=await page.evaluate(()=>{
   const record=Saves.snapshot(state,textSettings);
@@ -132,14 +132,14 @@ async function checkScene(page) {
  await select(page,'move','美術準備室');
  await checkCast(page,all);
  await root(page,'show');
- await entry(page,'ナカコのスケブ').click();await waitCommandMotion(page);
+ await entry(page,'ナカコのスケッチブック').click();await waitCommandMotion(page);
  await listShot(page,'12-list-recipient',['ナカコ']);
  await select(page,'investigate','作品棚');await drain(page);
  await root(page,'investigate');
- await listShot(page,'08-list-prep',['机','作品棚','窓','ドア','床','配置図','ナカコのスケブ','オカボーのスケブ']);
- await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケブ','オカボーのスケブ']);
+ await listShot(page,'08-list-prep',['机','作品棚','窓','ドア','床','配置図','ナカコのスケッチブック','オカボーのスケッチブック']);
+ await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック','オカボーのスケッチブック']);
 
- await select(page,'investigate','オカボーのスケブ');await drain(page);
+ await select(page,'investigate','オカボーのスケッチブック');await drain(page);
  for(let i=0;i<4;i++){
   await page.waitForFunction(()=>state.mode==='deduction');
   const answer=await page.evaluate(()=>questions[state.deductionStep].correct);
@@ -217,7 +217,7 @@ async function main() {
   assert.deepEqual(errors,[]);
   await page.close();
   if(out)await recordScene(browser);
-  console.log('PASS: clue prerequisite and old checkmarks, room cast, speaker lighting, eight single-line list rows and ending pagination');
+  console.log('PASS: clue prerequisite and old checkmarks, room cast, speaker lighting, eight list items and ending pagination');
  }finally{await browser.close()}
 }
 main().catch(error=>{console.error(error);process.exitCode=1});

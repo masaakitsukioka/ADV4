@@ -43,7 +43,7 @@ run('Saves.write(2,Saves.snapshot(state,textSettings))');
 const beforeChat=run('JSON.stringify({inventory:state.inventory,room:state.room,layoutChecked:state.flags.layoutChecked})');
 const chats=new Set();for(let i=0;i<10;i++){click('会話');check('state.mode==="dialogue"');chats.add(run('lastConversationId'));if(i===9)assert(run('!SCENARIO.commands.conversations.find(t=>t.id===lastConversationId).eventRelated'));end()}
 assert(chats.size>1);assert.equal(run('JSON.stringify({inventory:state.inventory,room:state.room,layoutChecked:state.flags.layoutChecked})'),beforeChat);
-click('調べる');click('オカボーのスケブ');end();
+click('調べる');click('オカボーの\nスケッチブック');end();
 check('state.mode==="deduction" && deductionActive');
 assert(!elements.characterStage.classList.contains('hidden'));assert(!elements.dialogue.classList.contains('hidden'));
 assert(!allButtons().some(b=>b.textContent==='調査にもどる'));
@@ -89,10 +89,10 @@ const cases=new Set();for(let i=0;i<caseCount;i++){click('会話');const id=run(
 const dailyIds=new Set();for(let i=0;i<10;i++){click('会話');assert(run('!SCENARIO.commands.conversations.find(t=>t.id===lastConversationId).eventRelated'));dailyIds.add(run('lastConversationId'));end()}
 assert.equal(dailyIds.size,10);
 run('const chatRecord=Saves.snapshot(state,textSettings);restoreSave(chatRecord)');check('commandConversations().filter(t=>t.eventRelated&&!state.flags[t.seenFlag]).length===0');
-click('移動');click('旧校舎廊下');click('見せる');click('オカボーのスケブ');assert.equal(elements.itemGraphic.dataset.item,'okabo-closed');assert(elements.line.textContent.includes('見せる相手がいない'));assert(!elements.characterStage.classList.contains('hidden'));end();check('!state.flags.okaboChecked');
+click('移動');click('旧校舎廊下');click('見せる');click('オカボーの\nスケッチブック');assert.equal(elements.itemGraphic.dataset.item,'okabo-closed');assert(elements.line.textContent.includes('見せる相手がいない'));assert(!elements.characterStage.classList.contains('hidden'));end();check('!state.flags.okaboChecked');
 click('移動');click('美術準備室');
 run('const originalClassroomOccupants=SCENARIO.rooms.classroom.occupants;SCENARIO.rooms.classroom.occupants=[{id:"saiji",name:"サイジ"},{id:"member",name:"部員"}]');
-click('見せる');click('ナカコのスケブ');assert(!elements.commandChildren.children.some(b=>b.textContent==='サイジ'));click('部員');assert.equal(elements.itemGraphic.dataset.item,'nakako-torn');end();run('SCENARIO.rooms.classroom.occupants=originalClassroomOccupants');
+click('見せる');click('ナカコの\nスケッチブック');assert(!elements.commandChildren.children.some(b=>b.textContent==='サイジ'));click('部員');assert.equal(elements.itemGraphic.dataset.item,'nakako-torn');end();run('SCENARIO.rooms.classroom.occupants=originalClassroomOccupants');
 run('inspectItem("オカボーのスケッチブック")');assert.equal(elements.line.textContent,'なんだこれ！？');assert.equal(elements.itemGraphic.dataset.item,'okabo-graffiti');end();
 assert(!elements.itemGraphic.classList.contains('window-out'));
 // FIX2: only writing disappears; completion is synchronous and actors stay.

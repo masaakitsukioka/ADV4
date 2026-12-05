@@ -101,8 +101,8 @@ async function checkScene(page){
  await clickInspect(page,'配置図');
  assert.equal(await entry(page,'机').getAttribute('data-examined'),'true');
  assert.equal(await entry(page,'配置図').getAttribute('data-examined'),'true');
- await clickInspect(page,'ナカコのスケブ');
- assert.equal(await entry(page,'ナカコのスケブ').getAttribute('data-examined'),'true');
+ await clickInspect(page,'ナカコのスケッチブック');
+ assert.equal(await entry(page,'ナカコのスケッチブック').getAttribute('data-examined'),'true');
 
  saves.mail=await snapshot(page);
  await page.locator('#mailToast').click();
@@ -162,7 +162,7 @@ async function checkScene(page){
 
  await move(page,'美術準備室');
  for(const name of ['窓','ドア','床','作品棚'])await clickInspect(page,name);
- await select(page,'investigate','オカボーのスケブ');await drain(page);
+ await select(page,'investigate','オカボーのスケッチブック');await drain(page);
  for(let i=0;i<4;i++){
   await page.waitForFunction(()=>state.mode==='deduction');
   const title=await page.locator('#panelTitle .deduce-question-strip').allTextContents();
@@ -227,8 +227,8 @@ async function checkScene(page){
  assert(await normalCast(page));
  assert(await page.evaluate(()=>state.notebook.received.includes('mail-nakako-02')));
  await command(page,'investigate');
- assert.equal(await entry(page,'オカボーのスケブ').getAttribute('data-examined'),null);
- await clickInspect(page,'オカボーのスケブ');
+ assert.equal(await entry(page,'オカボーのスケッチブック').getAttribute('data-examined'),null);
+ await clickInspect(page,'オカボーのスケッチブック');
  await clickInspect(page,'作品棚');
  const marks=await page.locator('#commandChildren button:not(.command-back)').evaluateAll(nodes=>nodes.map(el=>[el.textContent,el.dataset.examined]));
  assert(marks.every(([,mark])=>mark==='true'),JSON.stringify(marks));

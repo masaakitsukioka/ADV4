@@ -77,8 +77,8 @@ async function checkScene(page){
 
  await page.emulateMedia({reducedMotion:'reduce'});
  await select(page,'investigate','作品棚');await drain(page);
- assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケブ','戻る']);
- const reduced=await entry(page,'ナカコのスケブ').evaluate(el=>({
+ assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケッチブック','戻る']);
+ const reduced=await entry(page,'ナカコのスケッチブック').evaluate(el=>({
   animations:el.getAnimations().filter(a=>a.playState==='running').length,pending:el.classList.contains('new-command-paper'),
   seen:state.commandSeen['classroom:investigate'].includes(el.dataset.entryKey),
  }));
@@ -103,7 +103,7 @@ async function checkScene(page){
  assert.equal(await page.locator('#nakakoCard').evaluate(el=>getComputedStyle(el).visibility),'hidden');
  await root(page,'listen');
  assert.equal((await page.locator('#line').innerText()).replace(/\s/g,''),'ここには誰もいない。');await drain(page);
- await select(page,'show','ナカコのスケブ');
+ await select(page,'show','ナカコのスケッチブック');
  assert.equal((await page.locator('#line').innerText()).replace(/\s/g,''),'ここには見せる相手がいない。');await drain(page);
  await checkSearch(page,nakako.searchLines.elsewhere.classroom);
  saves.departure=await snapshot(page);
@@ -132,11 +132,11 @@ async function checkScene(page){
  assert.equal(await entry(page,'ナカコ').getAttribute('data-examined'),null);
  await entry(page,'ナカコ').click();await waitCommandMotion(page);await drain(page);
  assert.equal(await entry(page,'ナカコ').getAttribute('data-examined'),'true');
- await select(page,'show','ナカコのスケブ');
+ await select(page,'show','ナカコのスケッチブック');
  assert.deepEqual(await labels(page),['ナカコ','戻る']);
  await entry(page,'ナカコ').click();await waitCommandMotion(page);await drain(page);
  await select(page,'investigate','作品棚');await drain(page);
- assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケブ','オカボーのスケブ','戻る']);
+ assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケッチブック','オカボーのスケッチブック','戻る']);
  return saves;
 }
 async function record(browser,file,saved,play){
