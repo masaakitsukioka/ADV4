@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コマンドの動き 試作</title>
+<style>
+@font-face{font-family:'ADV Gothic';src:url('fonts/NotoSansJP-Bold.woff') format('woff');font-weight:700 900}
+@font-face{font-family:'ADV Mincho';src:url('fonts/NotoSerifJP-Bold.woff') format('woff');font-weight:400 900}
+:root{--font-head:'ADV Mincho','ADV Gothic',serif;--font-body:'ADV Gothic',sans-serif;--ink:#141414;--blue:#3e6ea8;--bg:#2b2b2b}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:#f6f3ea}
+#bg,#koma{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;user-select:none}
+#koma{z-index:2}
+#cmd{position:absolute;inset:0;z-index:1}
+/* 見出し */
+.head{position:absolute;left:1484px;top:79px;white-space:nowrap;line-height:1}
+.head .ht{display:inline-flex;align-items:center;position:relative}
+.back{position:absolute;display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap;line-height:1;transform-origin:0 50%;transition:transform .14s cubic-bezier(.3,1.6,.5,1)}
+.back .arr{width:26px;height:20px;flex:none;overflow:visible}
+.back.on{transform:scale(1.15)}
+/* 見出しと戻る：青インクのゴム印（作者採用 2026-12-05）。切り抜き文字のコマンドと素材を変えて見分ける */
+.v-a .head .ht,.v-a .back{color:#2c5d9f;border:3px solid #2c5d9f;font:900 24px var(--font-head);letter-spacing:.16em;padding:3px 7px 4px 11px;filter:url(#ink);mix-blend-mode:multiply}
+.v-a .head .ht{transform:rotate(-3deg)}
+.v-a .back{font-size:21px;border-width:2.5px;border-radius:9px;padding:3px 10px 4px 8px;rotate:2deg}
+.v-a .back .arr{stroke:#2c5d9f;stroke-width:3}
+
+/* コマンド（基本・サブ共通。切り抜き文字） */
+.c{position:absolute;display:flex;align-items:center;gap:4px;height:62px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);transform-origin:0% 50%;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.c:focus{outline:none}
+.c .in{display:flex;align-items:center;gap:4px;transform-origin:0% 50%;transition:transform .14s cubic-bezier(.3,1.6,.5,1)}
+.c.on .in{transform:scale(1.28)}
+.c b{display:grid;place-items:center;background:#fdfcf8;box-shadow:3px 3px #0000002a;line-height:1;font-style:normal}
+.s1{font:900 46px/1 var(--font-head);padding:5px 7px}
+.s2{font:900 30px/1 var(--font-body);padding:5px;background:#141414!important;color:#fff}
+.s3{font:700 31px/1 var(--font-body);padding:4px 5px}
+.s4{font:900 42px/1 var(--font-head);padding:5px;background:#141414!important;color:#fff}
+/* サブコマンドは1文字目を少しだけ小さく（6文字まで1行に収めるため） */
+.sub .s1{font-size:40px}.sub .s4{font-size:37px}.sub .s3{font-size:29px}.sub .s2{font-size:27px}
+.c .chk{position:absolute;width:56px;height:49px;right:-30px;top:-14px;pointer-events:none}
+/* 会話の紙に出す仮の文 */
+#msg{position:absolute;left:398px;top:880px;width:742px;font:900 31px/1.75 var(--font-head);color:var(--ink);letter-spacing:.06em;z-index:3;opacity:0;transition:opacity .2s}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+/* 操作パネル（画面の外） */
+#ui{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;font:13px/1.4 system-ui,sans-serif;color:#ddd;z-index:9}
+#ui button{font:13px system-ui,sans-serif;padding:6px 10px;border-radius:6px;border:1px solid #666;background:#3a3a3a;color:#eee;cursor:pointer}
+#ui label{display:flex;gap:4px;align-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.8 1.95" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8" result="w"/><feDisplacementMap in="t" in2="w" scale="2.2"/></filter><filter id="pencil-unused"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<div id="wrap"><div id="stage" class="v-a">
+  <img id="bg" src="bg.jpg" alt="">
+  <div id="cmd"></div>
+  <img id="koma" src="bg.jpg" alt="">
+  <div id="msg"></div>
+  <div id="flash"></div>
+</div></div>
+<div id="ui">
+  <button id="replay">自動で再生</button>
+  <label><input type="checkbox" id="slow"> ゆっくり（4倍）</label>
+  <span>クリック／↑↓・Enter・Esc で操作できます</span>
+</div>
+<script>
+(()=>{
+const stage=document.getElementById('stage'),cmd=document.getElementById('cmd'),koma=document.getElementById('koma'),msg=document.getElementById('msg'),flash=document.getElementById('flash');
+/* 画面に合わせて縮める */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`;stage.style.margin=`${(1080*s-1080)/2}px ${(1920*s-1920)/2}px`}
+addEventListener('resize',fit);fit();
+/* コマ（#scene：left62 top73 1398×718、0.9°回転）の形で背景を切り抜き、コマンドの手前に重ねる */
+{const cx=761,cy=432,hw=699,hh=359,a=.9*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const p=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([x,y])=>`${(cx+x*c-y*s).toFixed(1)}px ${(cy+x*s+y*c).toFixed(1)}px`);
+ koma.style.clipPath=`polygon(${p.join(',')})`}
+
+/* ゲームと同じ切り抜き文字の作り方 */
+const BASE_STYLES=[['s1','s2'],['s4','s3'],['s4','s3','s1'],['s1','s2'],['s1','s2','s3'],['s3','s1']];
+const TF=['rotate(-5deg) scale(.78,1)','rotate(4deg) translateY(-6px)','rotate(3deg) scale(1.12,.74)','rotate(-6deg) translateY(4px)'];
+const BASE_X=[24,36,18,34,26,42],ZONE_X=1462,TOP=142,STEP=74;
+function cutout(el,text,styles,i){const inn=document.createElement('span');inn.className='in';[...text].forEach((ch,j)=>{const b=document.createElement('b');b.className=styles[j]||'s3';b.textContent=ch;b.style.transform=TF[(i+j)%TF.length];inn.append(b)});el.append(inn)}
+/* サブコマンド：1文字目は明朝の大きい字（白地と黒地を交互）、2文字目以降はゴシック。3文字以上は2文字目を黒地に */
+function subStyles(text,i){return [...text].map((_,j)=>j===0?(i%2?'s4':'s1'):(j===1&&text.length>=3?'s2':'s3'))}
+
+const COMMANDS=[
+ {name:'移動',subs:['廊下','図案室'],kind:'move'},
+ {name:'聞く',subs:['ナカコ']},
+ {name:'調べる',subs:['机','作品棚','窓','ドア','床']},
+ {name:'探す',subs:['足もと','棚の裏']},
+ {name:'見せる',subs:['スケッチ帳','配置図','当番表']},
+ {name:'会話',subs:null}
+];
+const done=new Set(['作品棚']);
+let mode='base',focusIdx=2,busy=false,openCmd=null;
+let head,baseEls=[],subEls=[],backEl=null;
+const K=()=>document.getElementById('slow').checked?4:1;
+const anim=(el,frames,opt)=>el.animate(frames,{...opt,duration:opt.duration*K(),delay:(opt.delay||0)*K(),fill:'both'}).finished;
+
+function build(){
+ cmd.replaceChildren();
+ head=document.createElement('div');head.className='head';head.innerHTML='<span class="ht">捜査</span>';cmd.append(head);
+ baseEls=COMMANDS.map((c,i)=>{const b=document.createElement('button');b.className='c base';b.style.left=(ZONE_X+BASE_X[i])+'px';b.style.top=(TOP+i*STEP)+'px';
+  cutout(b,c.name,BASE_STYLES[i],i);b.onclick=()=>chooseBase(i);b.onmouseenter=()=>{if(mode==='base'&&!busy)setFocus(i)};cmd.append(b);return b});
+ setFocus(focusIdx);
+}
+function setFocus(i){const list=mode==='base'?baseEls:[...subEls,backEl];focusIdx=Math.max(0,Math.min(list.length-1,i));list.forEach((el,j)=>el.classList.toggle('on',j===focusIdx))}
+
+/* 基本コマンドを左へ（コマの後ろへ）。1つずつずらし、少し右へためてから加速して入る */
+function baseOut(){return Promise.all(baseEls.map((el,i)=>anim(el,[
+  {transform:'translateX(0) rotate(0deg)',offset:0,easing:'cubic-bezier(.3,0,.5,1)'},
+  {transform:'translateX(14px) rotate(1.5deg)',offset:.22,easing:'cubic-bezier(.6,0,.85,.45)'},
+  {transform:'translateX(-620px) rotate(-5deg)',offset:1}],{duration:460,delay:i*42})))}
+/* 基本コマンドをコマの後ろから元の位置へ。少し行き過ぎて戻る */
+function baseIn(delay=0){baseEls.forEach(el=>el.classList.remove('on'));return Promise.all(baseEls.map((el,i)=>anim(el,[
+  {transform:'translateX(-620px) rotate(-5deg)',offset:0,easing:'cubic-bezier(.15,.75,.35,1)'},
+  {transform:'translateX(12px) rotate(1deg)',offset:.72,easing:'cubic-bezier(.4,0,.4,1)'},
+  {transform:'translateX(0) rotate(0deg)',offset:1}],{duration:560,delay:delay+i*48})))}
+function headSwap(text,delay){return anim(head,[{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(-24px)'}],{duration:160,delay}).then(()=>{head.firstChild.textContent=text;return anim(head,[{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'translateX(0)'}],{duration:220})})}
+
+function makeSubs(c){
+ const n=c.subs.length,step=n>6?Math.min(STEP,470/(n-1)):STEP,jit=[10,24,4,18,12,28,8,20];
+ subEls=c.subs.map((t,i)=>{const b=document.createElement('button');b.className='c sub';b.style.left=(ZONE_X+20+jit[i%8])+'px';b.style.top=(TOP+20+i*step)+'px';
+  cutout(b,t,subStyles(t,i),i+1);if(done.has(t)){const k=document.createElement('img');k.src='check-a.png';k.className='chk';k.alt='調べた';b.append(k)}
+  b.onclick=()=>chooseSub(i);b.onmouseenter=()=>{if(mode==='sub'&&!busy)setFocus(i)};b.style.transform='translateX(560px)';cmd.append(b);return b});
+ backEl=document.createElement('button');backEl.className='back';backEl.innerHTML='<svg class="arr" viewBox="0 0 26 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 C3 3 2 6 2 8.5 C2 11 3.5 13 7 13 H23"/><path d="M18 8 L23.5 13 L18 18"/></svg><span>戻る</span>';backEl.setAttribute('aria-label','戻る');backEl.style.left=(ZONE_X+34)+'px';backEl.style.top=(TOP+20+n*step+16)+'px';
+ backEl.onclick=()=>closeSubs(null);backEl.onmouseenter=()=>{if(mode==='sub'&&!busy)setFocus(n)};backEl.style.transform='translateX(560px)';cmd.append(backEl);
+}
+/* サブコマンドを右端から1つずつ。少し行き過ぎて止まる */
+function subsIn(delay){return Promise.all([...subEls,backEl].map((el,i)=>anim(el,[
+  {transform:'translateX(560px) rotate(6deg)',offset:0,easing:'cubic-bezier(.12,.8,.32,1)'},
+  {transform:'translateX(-12px) rotate(-1deg)',offset:.7,easing:'cubic-bezier(.4,0,.4,1)'},
+  {transform:'translateX(0) rotate(0deg)',offset:1}],{duration:540,delay:delay+i*55})))}
+/* サブコマンドを右端へ。少し左へためてから加速して消える */
+function subsOut(){return Promise.all([...subEls,backEl].map((el,i)=>anim(el,[
+  {transform:'translateX(0) rotate(0deg)',offset:0,easing:'cubic-bezier(.3,0,.5,1)'},
+  {transform:'translateX(-12px) rotate(-1deg)',offset:.2,easing:'cubic-bezier(.6,0,.85,.45)'},
+  {transform:'translateX(600px) rotate(7deg)',offset:1}],{duration:420,delay:i*38})))}
+
+function say(t){msg.textContent=t;msg.style.opacity=1;clearTimeout(say.t);say.t=setTimeout(()=>msg.style.opacity=0,1500*K())}
+
+async function chooseBase(i){
+ if(busy||mode!=='base')return;setFocus(i);const c=COMMANDS[i];
+ if(!c.subs){say('会話を始めた。');return}
+ busy=true;openCmd=c;mode='sub';makeSubs(c);
+ const out=baseOut();headSwap(c.name,60);await subsIn(160);await out;
+ focusIdx=0;setFocus(0);busy=false;
+}
+function chooseSub(i){closeSubs(i)}
+async function closeSubs(i){
+ if(busy||mode!=='sub')return;busy=true;
+ if(i!=null){setFocus(i);await new Promise(r=>setTimeout(r,180*K()))}
+ const t=i!=null?openCmd.subs[i]:null;
+ const out=subsOut();headSwap('捜査',80);
+ if(t&&openCmd.kind==='move'){await out;say(t+'へ向かった。');await anim(flash,[{opacity:0},{opacity:.85},{opacity:0}],{duration:520})}
+ else if(t){done.add(t);say(openCmd.name==='聞く'?t+'に聞いた。':openCmd.name==='見せる'?t+'を見せた。':t+'を調べた。')}
+ await baseIn(t&&openCmd.kind==='move'?0:200);await out;
+ subEls.forEach(e=>e.remove());backEl.remove();subEls=[];backEl=null;
+ mode='base';focusIdx=COMMANDS.indexOf(openCmd);if(t&&openCmd.kind==='move')focusIdx=0;setFocus(focusIdx);busy=false;
+}
+addEventListener('keydown',e=>{
+ if(busy)return;const list=mode==='base'?baseEls:[...subEls,backEl];
+ if(e.key==='ArrowDown'){setFocus((focusIdx+1)%list.length);e.preventDefault()}
+ else if(e.key==='ArrowUp'){setFocus((focusIdx-1+list.length)%list.length);e.preventDefault()}
+ else if(e.key==='Enter'||e.key===' '){mode==='base'?chooseBase(focusIdx):(focusIdx===subEls.length?closeSubs(null):closeSubs(focusIdx));e.preventDefault()}
+ else if(e.key==='Escape'&&mode==='sub'){closeSubs(null)}
+});
+/* 自動再生：調べる→机、移動→廊下 */
+const wait=ms=>new Promise(r=>setTimeout(r,ms*K()));
+async function auto(){
+ if(busy)return;if(mode==='sub')await closeSubs(null);
+ await wait(500);setFocus(2);await wait(400);await chooseBase(2);await wait(700);setFocus(1);await wait(500);setFocus(0);await wait(500);await closeSubs(0);
+ await wait(1200);setFocus(0);await wait(400);await chooseBase(0);await wait(700);await closeSubs(0);
+}
+document.getElementById('replay').onclick=auto;
+window.__demo={auto,chooseBase,closeSubs,state:()=>({mode,busy})};
+document.fonts.ready.then(build);
+})();
+</script>
+</body>
+</html>

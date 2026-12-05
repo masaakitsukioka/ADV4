@@ -1,0 +1,1631 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "motion": {
+      "base": [
+        {
+          "id": "command-motion-baseOut",
+          "start": 2782.9620000011346,
+          "duration": 460,
+          "delay": 0,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": 2782.9620000011346,
+          "duration": 460,
+          "delay": 42,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": 2782.9620000011346,
+          "duration": 460,
+          "delay": 84,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": 2782.9620000011346,
+          "duration": 460,
+          "delay": 126,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": 2782.9620000011346,
+          "duration": 460,
+          "delay": 168,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": 2782.9620000011346,
+          "duration": 460,
+          "delay": 210,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        }
+      ],
+      "sub": [
+        {
+          "id": "command-motion-subsIn",
+          "start": 2782.9620000011346,
+          "duration": 540,
+          "delay": 160,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": 2782.9620000011346,
+          "duration": 540,
+          "delay": 215,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": 2782.9620000011346,
+          "duration": 540,
+          "delay": 270,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": 2782.9620000011346,
+          "duration": 540,
+          "delay": 325,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": 2782.9620000011346,
+          "duration": 540,
+          "delay": 380,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": 2782.9620000011346,
+          "duration": 540,
+          "delay": 435,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        }
+      ],
+      "z": [
+        "1",
+        "2"
+      ]
+    },
+    "closing": [
+      [
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 200
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 248
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 296
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 344
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 392
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 440
+        }
+      ],
+      [
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 0
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 38
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 76
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 114
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 152
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 190
+        }
+      ]
+    ],
+    "bounds": [
+      {
+        "left": 1492,
+        "right": 1546,
+        "height": 62,
+        "label": "机",
+        "top": 0
+      },
+      {
+        "left": 1506,
+        "right": 1637,
+        "height": 62,
+        "label": "作品棚",
+        "top": 74
+      },
+      {
+        "left": 1486,
+        "right": 1540,
+        "height": 62,
+        "label": "窓",
+        "top": 148
+      },
+      {
+        "left": 1500,
+        "right": 1590,
+        "height": 62,
+        "label": "ドア",
+        "top": 222
+      },
+      {
+        "left": 1494,
+        "right": 1548,
+        "height": 62,
+        "label": "床",
+        "top": 296
+      },
+      {
+        "left": 1495.2845458984375,
+        "right": 1597.388427734375,
+        "height": 41,
+        "label": "戻る",
+        "top": 386
+      }
+    ],
+    "crowded": {
+      "scroll": true,
+      "rows": [
+        {
+          "top": 0,
+          "height": 62,
+          "chars": 1,
+          "text": "机",
+          "width": 54,
+          "right": 1546
+        },
+        {
+          "top": 67,
+          "height": 62,
+          "chars": 3,
+          "text": "作品棚",
+          "width": 131,
+          "right": 1637
+        },
+        {
+          "top": 134,
+          "height": 62,
+          "chars": 1,
+          "text": "窓",
+          "width": 54,
+          "right": 1540
+        },
+        {
+          "top": 201,
+          "height": 62,
+          "chars": 2,
+          "text": "ドア",
+          "width": 90,
+          "right": 1590
+        },
+        {
+          "top": 269,
+          "height": 62,
+          "chars": 1,
+          "text": "床",
+          "width": 54,
+          "right": 1548
+        },
+        {
+          "top": 336,
+          "height": 62,
+          "chars": 3,
+          "text": "配置図",
+          "width": 131,
+          "right": 1641
+        },
+        {
+          "top": 403,
+          "height": 62,
+          "chars": 3,
+          "text": "整理票",
+          "width": 138,
+          "right": 1628
+        },
+        {
+          "top": 470,
+          "height": 62,
+          "chars": 11,
+          "text": "ナカコのスケッチブック",
+          "width": 285.9375,
+          "right": 1787.9375
+        }
+      ],
+      "back": 553
+    },
+    "reduced": [
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "motion": {
+      "base": [
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 0,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 42,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 84,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 126,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 168,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 210,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        }
+      ],
+      "sub": [
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 160,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 215,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 270,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 325,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 380,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 435,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        }
+      ],
+      "z": [
+        "1",
+        "2"
+      ]
+    },
+    "closing": [
+      [
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 200
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 248
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 296
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 344
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 392
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 440
+        }
+      ],
+      [
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 0
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 38
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 76
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 114
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 152
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 190
+        }
+      ]
+    ],
+    "bounds": [
+      {
+        "left": 1492.0000305175781,
+        "right": 1546.0001220703125,
+        "height": 62,
+        "label": "机",
+        "top": 0
+      },
+      {
+        "left": 1506,
+        "right": 1637.0000610351562,
+        "height": 62,
+        "label": "作品棚",
+        "top": 74
+      },
+      {
+        "left": 1486.0000305175781,
+        "right": 1540.0001220703125,
+        "height": 62,
+        "label": "窓",
+        "top": 148
+      },
+      {
+        "left": 1500,
+        "right": 1590,
+        "height": 62,
+        "label": "ドア",
+        "top": 222
+      },
+      {
+        "left": 1494,
+        "right": 1548,
+        "height": 62,
+        "label": "床",
+        "top": 296
+      },
+      {
+        "left": 1495.2845764160156,
+        "right": 1597.3884887695312,
+        "height": 41,
+        "label": "戻る",
+        "top": 386
+      }
+    ],
+    "crowded": {
+      "scroll": true,
+      "rows": [
+        {
+          "top": 0,
+          "height": 62,
+          "chars": 1,
+          "text": "机",
+          "width": 36.00006103515625,
+          "right": 1030.666748046875
+        },
+        {
+          "top": 67,
+          "height": 62,
+          "chars": 3,
+          "text": "作品棚",
+          "width": 87.3333740234375,
+          "right": 1091.3333740234375
+        },
+        {
+          "top": 134,
+          "height": 62,
+          "chars": 1,
+          "text": "窓",
+          "width": 36.00006103515625,
+          "right": 1026.666748046875
+        },
+        {
+          "top": 201,
+          "height": 62,
+          "chars": 2,
+          "text": "ドア",
+          "width": 60,
+          "right": 1060
+        },
+        {
+          "top": 269,
+          "height": 62,
+          "chars": 1,
+          "text": "床",
+          "width": 36,
+          "right": 1032
+        },
+        {
+          "top": 336,
+          "height": 62,
+          "chars": 3,
+          "text": "配置図",
+          "width": 87.33331298828125,
+          "right": 1094
+        },
+        {
+          "top": 403,
+          "height": 62,
+          "chars": 3,
+          "text": "整理票",
+          "width": 92,
+          "right": 1085.3333740234375
+        },
+        {
+          "top": 470,
+          "height": 62,
+          "chars": 11,
+          "text": "ナカコのスケッチブック",
+          "width": 190.625,
+          "right": 1191.9583740234375
+        }
+      ],
+      "back": 553
+    },
+    "reduced": [
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 852,
+    "height": 340,
+    "motion": {
+      "base": [
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 0,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 42,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 84,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 126,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 168,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-baseOut",
+          "start": null,
+          "duration": 460,
+          "delay": 210,
+          "frames": [
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.3, 0, 0.5, 1)"
+            },
+            {
+              "transform": "translateX(14px) rotate(1.5deg)",
+              "offset": 0.22,
+              "easing": "cubic-bezier(0.6, 0, 0.85, 0.45)"
+            },
+            {
+              "transform": "translateX(-620px) rotate(-5deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        }
+      ],
+      "sub": [
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 160,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 215,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 270,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 325,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 380,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "command-motion-subsIn",
+          "start": null,
+          "duration": 540,
+          "delay": 435,
+          "frames": [
+            {
+              "transform": "translateX(560px) rotate(6deg)",
+              "offset": 0,
+              "easing": "cubic-bezier(0.12, 0.8, 0.32, 1)"
+            },
+            {
+              "transform": "translateX(-12px) rotate(-1deg)",
+              "offset": 0.7,
+              "easing": "cubic-bezier(0.4, 0, 0.4, 1)"
+            },
+            {
+              "transform": "translateX(0px) rotate(0deg)",
+              "offset": 1,
+              "easing": "linear"
+            }
+          ]
+        }
+      ],
+      "z": [
+        "1",
+        "2"
+      ]
+    },
+    "closing": [
+      [
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 200
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 248
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 296
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 344
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 392
+        },
+        {
+          "id": "command-motion-baseIn",
+          "duration": 560,
+          "delay": 440
+        }
+      ],
+      [
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 0
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 38
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 76
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 114
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 152
+        },
+        {
+          "id": "command-motion-subsOut",
+          "duration": 420,
+          "delay": 190
+        }
+      ]
+    ],
+    "bounds": [
+      {
+        "left": 1491.9907513786761,
+        "right": 1545.9907513786761,
+        "height": 62,
+        "label": "机",
+        "top": 0
+      },
+      {
+        "left": 1505.9907585592828,
+        "right": 1636.99070111443,
+        "height": 62,
+        "label": "作品棚",
+        "top": 74
+      },
+      {
+        "left": 1485.9906652113968,
+        "right": 1539.9906652113968,
+        "height": 62,
+        "label": "窓",
+        "top": 148
+      },
+      {
+        "left": 1499.9906723920035,
+        "right": 1589.9908016429226,
+        "height": 62,
+        "label": "ドア",
+        "top": 222
+      },
+      {
+        "left": 1493.9907801011027,
+        "right": 1547.9907801011027,
+        "height": 62,
+        "label": "床",
+        "top": 296
+      },
+      {
+        "left": 1495.2754049862128,
+        "right": 1597.3792365579043,
+        "height": 41,
+        "label": "戻る",
+        "top": 386
+      }
+    ],
+    "crowded": {
+      "scroll": true,
+      "rows": [
+        {
+          "top": 0,
+          "height": 62,
+          "chars": 1,
+          "text": "机",
+          "width": 17,
+          "right": 734.2578125
+        },
+        {
+          "top": 67,
+          "height": 62,
+          "chars": 3,
+          "text": "作品棚",
+          "width": 41.24072265625,
+          "right": 762.9059448242188
+        },
+        {
+          "top": 134,
+          "height": 62,
+          "chars": 1,
+          "text": "窓",
+          "width": 17,
+          "right": 732.368896484375
+        },
+        {
+          "top": 201,
+          "height": 62,
+          "chars": 2,
+          "text": "ドア",
+          "width": 28.3333740234375,
+          "right": 748.1096801757812
+        },
+        {
+          "top": 269,
+          "height": 62,
+          "chars": 1,
+          "text": "床",
+          "width": 17,
+          "right": 734.887451171875
+        },
+        {
+          "top": 336,
+          "height": 62,
+          "chars": 3,
+          "text": "配置図",
+          "width": 41.24072265625,
+          "right": 764.1652221679688
+        },
+        {
+          "top": 403,
+          "height": 62,
+          "chars": 3,
+          "text": "整理票",
+          "width": 43.4444580078125,
+          "right": 760.0726318359375
+        },
+        {
+          "top": 470,
+          "height": 62,
+          "chars": 11,
+          "text": "ナカコのスケッチブック",
+          "width": 90.01739501953125,
+          "right": 810.42333984375
+        }
+      ],
+      "back": 553
+    },
+    "reduced": [
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      },
+      {
+        "duration": 120,
+        "frames": [
+          null,
+          null
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

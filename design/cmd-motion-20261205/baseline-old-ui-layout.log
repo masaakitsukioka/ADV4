@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: 1920: deduction text lost
+    at /private/tmp/adv4-cmd-motion-baseline/tests/ui-layout.cjs:21:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: '破られたスケッチにはなにが描かれていた？',
+  operator: '==',
+  diff: 'simple'
+}

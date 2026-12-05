@@ -1,0 +1,15 @@
+START 1920 1080
+BASE 1920
+OPEN 1920
+CLOSED 1920
+PASS 1920 1080 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only
+START 1280 720
+BASE 1280
+OPEN 1280
+CLOSED 1280
+PASS 1280 720 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only
+START 852 340
+BASE 852
+OPEN 852
+CLOSED 852
+PASS 852 340 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only

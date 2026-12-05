@@ -1,3 +1,4 @@
+const {waitCommandMotion,openCommandList,readCommandResult}=require('./command-test-helpers.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -11,17 +12,15 @@ const viewport = {width:1920,height:1080};
 const baseDesk = ['机','作品棚','窓','ドア','床'];
 const regular = ['haruki','saiji'];
 const fullCast = [...regular,'nakako'];
-const root = (page,kind)=>page.locator(`[data-command="${kind}"]`).click();
+const root = openCommandList;
 const entry = (page,label)=>page.locator('#commandChildren button').filter({hasText:new RegExp('^'+label+'$')});
 const labels = page=>page.locator('#commandChildren button').allTextContents();
 const cast = page=>page.evaluate(()=>visibleCharacterIds());
-const drain = page=>page.evaluate(()=>{
- for(let i=0;i<150&&state.mode==='dialogue';i++)advance();
-});
+const drain = readCommandResult;
 const next = page=>page.evaluate(()=>advance());
 async function select(page,kind,label){
  await root(page,kind);
- await entry(page,label).click();
+ await entry(page,label).click();await waitCommandMotion(page);
 }
 async function start(page){
  await page.goto(url);
@@ -42,7 +41,7 @@ async function waitForNewPaper(page,label){
  const button=entry(page,label);
  assert(await button.evaluate(el=>el.classList.contains('new-command-paper')));
  await button.evaluate(async el=>{
-  const animation=el.getAnimations().find(animation=>animation.animationName==='newCommandPaper');
+  const animation=el.getAnimations({subtree:true}).find(animation=>animation.animationName==='newCommandPaper');
   if(!animation)throw Error('missing new paper animation');
   await animation.finished;
  });
@@ -63,9 +62,9 @@ async function checkScene(page){
  assert.deepEqual(await cast(page),regular);
  await page.emulateMedia({reducedMotion:'no-preference'});
  await root(page,'investigate');
- assert.deepEqual(await labels(page),[...baseDesk,'もどる']);
- await entry(page,'机').click();await drain(page);
- assert.deepEqual(await labels(page),[...baseDesk,'配置図','もどる']);
+ assert.deepEqual(await labels(page),[...baseDesk,'戻る']);
+ await entry(page,'机').click();await waitCommandMotion(page);await drain(page);
+ assert.deepEqual(await labels(page),[...baseDesk,'配置図','戻る']);
  await waitForNewPaper(page,'配置図');
  await root(page,'investigate');
  assert.equal(await entry(page,'配置図').evaluate(el=>el.classList.contains('new-command-paper')),false);
@@ -78,9 +77,9 @@ async function checkScene(page){
 
  await page.emulateMedia({reducedMotion:'reduce'});
  await select(page,'investigate','作品棚');await drain(page);
- assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケブ','もどる']);
+ assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケブ','戻る']);
  const reduced=await entry(page,'ナカコのスケブ').evaluate(el=>({
-  animations:el.getAnimations().length,pending:el.classList.contains('new-command-paper'),
+  animations:el.getAnimations().filter(a=>a.playState==='running').length,pending:el.classList.contains('new-command-paper'),
   seen:state.commandSeen['classroom:investigate'].includes(el.dataset.entryKey),
  }));
  assert.deepEqual(reduced,{animations:0,pending:false,seen:true});
@@ -129,15 +128,15 @@ async function checkScene(page){
   await page.screenshot({path:path.join(out,'04-preparation-room.png')});
  }
  await root(page,'listen');
- assert.deepEqual(await labels(page),['ナカコ','もどる']);
+ assert.deepEqual(await labels(page),['ナカコ','戻る']);
  assert.equal(await entry(page,'ナカコ').getAttribute('data-examined'),null);
- await entry(page,'ナカコ').click();await drain(page);
+ await entry(page,'ナカコ').click();await waitCommandMotion(page);await drain(page);
  assert.equal(await entry(page,'ナカコ').getAttribute('data-examined'),'true');
  await select(page,'show','ナカコのスケブ');
- assert.deepEqual(await labels(page),['ナカコ','もどる']);
- await entry(page,'ナカコ').click();await drain(page);
+ assert.deepEqual(await labels(page),['ナカコ','戻る']);
+ await entry(page,'ナカコ').click();await waitCommandMotion(page);await drain(page);
  await select(page,'investigate','作品棚');await drain(page);
- assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケブ','オカボーのスケブ','もどる']);
+ assert.deepEqual(await labels(page),[...baseDesk,'配置図','ナカコのスケブ','オカボーのスケブ','戻る']);
  return saves;
 }
 async function record(browser,file,saved,play){
@@ -174,7 +173,7 @@ async function main(){
   if(out){
    await record(browser,'01-layout-paper',saves.desk,async page=>{
     await root(page,'investigate');await page.waitForTimeout(950);
-    await entry(page,'机').click();await page.waitForTimeout(950);
+    await entry(page,'机').click();await waitCommandMotion(page);await page.waitForTimeout(950);
     await drain(page);
     await waitForNewPaper(page,'配置図');
    });

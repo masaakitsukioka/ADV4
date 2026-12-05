@@ -44,38 +44,39 @@ body,#game{background:#f7f5ee;color:#141414}
 #mangaStage .character-name,#mangaStage .emotion{display:none!important}
 .character-card.animating img.character-art{visibility:hidden}
 #mangaStage .asset-fallback{position:absolute;inset:0;background:#808080;color:#fff;font:31px var(--font-body)}
-/* Fixed command rows and destination papers, measured in logical pixels. */
-#mangaStage #commandWindows{position:absolute;inset:0;z-index:13;pointer-events:none;transform:none;opacity:1}
+/* CMD_MOTION: the command zone sits behind the real scene, as in the author demo. */
+#mangaStage #commandWindows{position:absolute;inset:0;z-index:auto;pointer-events:none;transform:none;opacity:1}
 #mangaStage .command-window{position:absolute;inset:auto;border:0;background:none;box-shadow:none;clip-path:none;padding:0;max-height:none;overflow:visible;color:#141414;transform:none}
-#mangaStage #commandMain{left:1462px;top:108px;width:225px;height:500px}
-#mangaStage #commandDetail{left:1722px;top:136px;width:180px;height:650px;max-height:none;overflow:visible}
-#mangaStage .command-window h2{font:700 max(24px,calc(12.5px / var(--manga-scale))) var(--font-body)!important;letter-spacing:.14em;color:#3e6ea8;border:0;padding:0;margin:0;height:30px;background:none}
-#mangaStage #commandTitle{margin-left:23px}
-#mangaStage .command-window h2::before,.command-footer{display:none}
-#mangaStage #commandRoots{display:block;position:relative;height:460px;padding:0}
-#game #mangaStage #commandRoots button{position:absolute;left:24px;top:4px;display:flex;align-items:center;gap:4px;width:auto;height:62px;min-height:max(62px,calc(37px / var(--manga-scale)))!important;min-width:calc(37px / var(--manga-scale));margin:0!important;padding:0!important;background:none!important;color:#141414;border:0;box-shadow:none;pointer-events:auto;font-size:31px!important;letter-spacing:0;white-space:nowrap;transform-origin:0% 50%;transition:transform .14s cubic-bezier(.3,1.6,.5,1),opacity .14s}
-#game #mangaStage #commandRoots button:nth-child(2){left:36px;top:78px}
-#game #mangaStage #commandRoots button:nth-child(3){left:18px;top:152px}
-#game #mangaStage #commandRoots button:nth-child(4){left:34px;top:226px}
-#game #mangaStage #commandRoots button:nth-child(5){left:26px;top:300px}
-#game #mangaStage #commandRoots button:nth-child(6){left:42px;top:374px}
-#game #mangaStage #commandRoots button.on{transform:scale(1.28);z-index:2}
-#mangaStage:has(#commandDetail:not(.hidden)) #commandRoots button:not(.on){opacity:.4}
-#mangaStage #commandRoots button::before{display:none!important}
-#mangaStage #commandRoots b{display:grid;place-items:center;background:#fdfcf8;box-shadow:3px 3px #0000002a;line-height:1;font-style:normal}
-#mangaStage .s1{font:900 max(46px,calc(12.5px / var(--manga-scale)))/1 var(--font-head);padding:5px 7px}
-#mangaStage .s2{font:900 max(30px,calc(12.5px / var(--manga-scale)))/1 var(--font-body);padding:5px;background:#141414!important;color:#fff}
-#mangaStage .s3{font:700 max(31px,calc(12.5px / var(--manga-scale)))/1 var(--font-body);padding:4px 5px}
-#mangaStage .s4{font:900 max(42px,calc(12.5px / var(--manga-scale)))/1 var(--font-head);padding:5px;background:#141414!important;color:#fff}
-#mangaStage #commandRoots button:focus-visible{outline:2px dashed #5087c4;outline-offset:5px}
-#mangaStage #commandChildren,#mangaStage #commandChildren.many-targets{position:relative;margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-height:none;width:180px;overflow:visible;padding:0}
-#game #mangaStage #commandChildren button{position:relative;left:var(--paper-shift,0);display:block;flex:none;width:auto;min-width:max(72px,calc(37px / var(--manga-scale)));max-width:none;height:auto;min-height:max(54px,calc(37px / var(--manga-scale)))!important;margin:0!important;padding:8px 16px!important;border:0;box-shadow:4px 5px #00000026;background:#fdfcf8!important;color:#141414;font:900 max(28px,calc(12.5px / var(--manga-scale)))/1.25 var(--font-body)!important;letter-spacing:0;transform:rotate(var(--paper-turn,0deg));pointer-events:auto;overflow:visible;text-align:center;white-space:nowrap;overflow-wrap:normal}
-#mangaStage #commandChildren button::before{display:none}
-#mangaStage #commandChildren .paper-selected::after{content:'';position:absolute;inset:-15px -17px;pointer-events:none;background:url('../assets/ui/manga/topic-circle.png') center/100% 100% no-repeat}
-#game #mangaStage #commandChildren .command-back{font:700 max(22px,calc(12.5px / var(--manga-scale)))/1 var(--font-body)!important;color:#3e6ea8!important;border:0!important;min-height:max(36px,calc(37px / var(--manga-scale)))!important;padding:4px 8px!important;margin-top:8px!important;border-radius:2px!important;box-shadow:none;background:rgba(253,252,248,.9)!important}
-#game #mangaStage #commandChildren .command-back::before{content:'← ';display:inline;position:static;background:none}
-.examined-check{position:absolute;width:64px;height:56px;right:-16px;top:-14px;pointer-events:none}
-#mangaArrow{position:absolute;inset:0;width:1920px;height:1080px;z-index:6;pointer-events:none}
+#mangaStage #commandMain{left:1462px;top:142px;width:418px;height:500px;z-index:var(--command-base-z,13)}
+#mangaStage #commandDetail{left:1462px;top:162px;width:418px;height:650px;z-index:13;max-height:none;overflow:visible}
+#mangaStage #commandHeading{display:none}
+#mangaStage #commandTitle{position:absolute;left:1484px;top:79px;white-space:nowrap;line-height:1;margin:0;padding:0;height:auto;pointer-events:none;border:0;z-index:13}
+#mangaStage #commandTitle::before,.command-footer{display:none}
+#mangaStage .command-heading-stamp,#game #mangaStage #commandChildren .command-back{color:#2c5d9f;border:3px solid #2c5d9f;font:900 24px var(--font-head);letter-spacing:.16em;padding:3px 7px 4px 11px;filter:url(#ink);mix-blend-mode:multiply;background:none!important;box-shadow:none;white-space:nowrap}
+#mangaStage .command-heading-stamp{display:inline-flex;align-items:center;transform:rotate(-3deg)}
+#mangaStage #commandRoots,#mangaStage #commandChildren,#mangaStage #commandChildren.many-targets{display:block;position:relative;height:500px;width:418px;padding:0;margin:0;overflow:visible}
+#game #mangaStage #commandRoots button,#game #mangaStage #commandChildren button{position:absolute;display:flex;align-items:center;gap:4px;width:auto;height:62px;min-height:62px!important;min-width:0;margin:0!important;padding:0!important;border:0;background:none!important;box-shadow:none;cursor:pointer;color:#141414;transform-origin:0% 50%;white-space:nowrap;pointer-events:auto;letter-spacing:0;text-align:left;transition:none}
+#game #mangaStage #commandRoots button{left:24px;top:0}
+#game #mangaStage #commandRoots button:nth-child(2){left:36px;top:74px}
+#game #mangaStage #commandRoots button:nth-child(3){left:18px;top:148px}
+#game #mangaStage #commandRoots button:nth-child(4){left:34px;top:222px}
+#game #mangaStage #commandRoots button:nth-child(5){left:26px;top:296px}
+#game #mangaStage #commandRoots button:nth-child(6){left:42px;top:370px}
+#mangaStage .command-discovery{position:relative;display:block;width:max-content}
+#mangaStage .command-ink{display:flex;align-items:center;gap:4px;width:max-content;transform-origin:0% 50%;transform:scaleX(var(--cutout-fit,1));transition:transform .14s cubic-bezier(.3,1.6,.5,1)}
+#mangaStage #commandRoots .on .command-ink,#mangaStage #commandChildren .on .command-ink{transform:scale(1.28) scaleX(var(--cutout-fit,1))}
+#mangaStage #commandRoots button::before,#mangaStage #commandChildren button::before,#mangaStage #commandChildren .paper-selected::after{display:none}
+#mangaStage .command-ink b{display:grid;place-items:center;background:#fdfcf8;box-shadow:3px 3px #0000002a;line-height:1;font-style:normal}
+#mangaStage .s1{font:900 46px/1 var(--font-head);padding:5px 7px}
+#mangaStage .s2{font:900 30px/1 var(--font-body);padding:5px;background:#141414!important;color:#fff}
+#mangaStage .s3{font:700 31px/1 var(--font-body);padding:4px 5px}
+#mangaStage .s4{font:900 42px/1 var(--font-head);padding:5px;background:#141414!important;color:#fff}
+#mangaStage #commandChildren .s1{font-size:40px}#mangaStage #commandChildren .s4{font-size:37px}#mangaStage #commandChildren .s3{font-size:29px}#mangaStage #commandChildren .s2{font-size:27px}
+#game #mangaStage #commandChildren .command-back{display:inline-flex;align-items:center;gap:4px;font-size:21px;border-width:2.5px;border-radius:9px;padding:3px 10px 4px 8px!important;rotate:2deg;height:auto;min-height:0!important;transform-origin:0% 50%;transition:scale .14s cubic-bezier(.3,1.6,.5,1)}
+#game #mangaStage #commandChildren .command-back.on{scale:1.15}
+#mangaStage .command-back .arr{width:26px;height:20px;flex:none;overflow:visible;stroke:#2c5d9f;stroke-width:3}
+#mangaStage #commandWindows button:focus{outline:none}
+.examined-check{position:absolute;width:56px;height:49px;right:-30px;top:-14px;pointer-events:none}
 .manga-missing{background:#808080!important}
 /* Keep the existing title, opening, deduction and notebook flow. */
 #opening{background:#f7f5ee url('../assets/ui/manga/paper.svg') center/cover!important}
@@ -90,7 +91,6 @@ body,#game{background:#f7f5ee;color:#141414}
 #mangaStage .command-window{background:none!important;background-image:none!important;outline:0}
 #mangaStage #menu:disabled{opacity:1}
 #mangaStage.commands-disabled #commandWindows button{pointer-events:none}
-#mangaStage #mangaArrow.hidden{display:none}
 #mangaStage #messageBody,#mangaStage #line{font-family:'ADV Mincho Light',serif!important;font-weight:300!important}
 @media(orientation:landscape){
  #mangaStage #dialogueChoices button{min-height:max(52px,calc(36px / var(--manga-scale)))}
@@ -148,13 +148,8 @@ body,#game{background:#f7f5ee;color:#141414}
 #game #characterStage .character-card,#game #characterStage.open .character-card,#game #characterStage.leaving .character-card{animation:none!important}
 #mangaStage #dialogue,#mangaStage #dialogue.open,#mangaStage #dialogue.leaving{animation:none!important;transition:none;transform:none;opacity:1}
 #mangaStage #nextMark{animation:blink .85s steps(2,start) infinite}
-/* Header first, then one aligned paper cutout every 80 ms. */
-#mangaStage #commandDetail.list-enter h2{animation:listHeadingIn .14s ease-out both}
-#mangaStage #commandDetail.list-enter #commandChildren>:where(:not(.new-command-paper,.new-command-settled)){animation:listPaperIn .16s ease-out var(--entry-delay,80ms) both}
-@keyframes listHeadingIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes listPaperIn{from{opacity:0;transform:translateY(10px) rotate(var(--paper-turn,0deg))}to{opacity:1;transform:translateY(0) rotate(var(--paper-turn,0deg))}}
 @media(prefers-reduced-motion:reduce){
- #mangaStage #commandDetail.list-enter h2,#mangaStage #commandDetail.list-enter #commandChildren>*{animation:none}
+ #mangaStage #commandWindows .command-ink,#mangaStage #commandChildren .command-back{transition:none}
  #mangaStage #nextMark{animation:none}
 }
 /* Fixed compact-screen positions keep all six commands above the permanent paper. */
@@ -167,19 +162,6 @@ body,#game{background:#f7f5ee;color:#141414}
 #mangaStage #menu.has-mail::after{top:55px;left:-330px;white-space:nowrap}
 #questionText{font-family:var(--font-head)!important;font-weight:700!important}
 
-
-/* A crowded list keeps its anchor and makes only the rows fit the manuscript. */
-@media(orientation:landscape){
- #mangaStage #commandChildren.fit-crowded{gap:0}
- #game #mangaStage #commandChildren.fit-crowded .command-back{transform:translateY(-8px) rotate(var(--paper-turn,0deg))}
- #game #mangaStage #commandChildren.fit-crowded.fit-compact button{min-height:min(max(54px,calc(37px / var(--manga-scale))),var(--many-row-max))!important}
- #game #mangaStage #commandChildren.fit-crowded.fit-compact .command-back{min-height:min(max(36px,calc(37px / var(--manga-scale))),var(--many-row-max))!important}
-}
-/* On compact screens, enlarged selected artwork stays behind neighbouring hit targets. */
-@media (orientation:landscape) and (max-height:460px){
- #game #mangaStage #commandRoots button.on{z-index:0}
- #game #mangaStage #commandRoots button:not(.on){z-index:1}
-}
 
 /* Room occupants stand behind the regular cast. */
 #game #mangaStage .room-occupant{left:calc(1475px + var(--extra-x))!important;top:calc(592px + var(--extra-y))!important}
@@ -201,7 +183,7 @@ body,#game{background:#f7f5ee;color:#141414}
  --new-paper-marker-time:1s;--new-paper-travel:60px;--new-paper-overshoot:1.2;
 }
 @media(prefers-reduced-motion:no-preference){
- #mangaStage #commandDetail #commandChildren button.new-command-paper{
+ #mangaStage #commandDetail #commandChildren button.new-command-paper > .command-discovery{
   --new-paper-delay:calc(var(--regular-papers-duration,0s) + var(--new-paper-wait));
   --new-paper-effects-delay:calc(var(--new-paper-delay) + var(--new-paper-slide-time));
   animation:newCommandPaper var(--new-paper-slide-time) var(--new-paper-delay) both;

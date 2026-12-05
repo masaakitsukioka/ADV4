@@ -16,7 +16,7 @@ assert.deepEqual(graphics.resolution,{width:1920,height:1080});assert(graphics.c
 await page.screenshot({path:path.join(out,`${width}x${height}-dialogue.png`)});
 await page.evaluate(()=>{for(let i=0;i<200&&state.mode==='dialogue';i++)advance();state.flags.okaboChecked=true;startDeduction();state.deductionStep=4;buildDeduction()});
 for(let q=0;q<5;q++){
- const expected=await page.evaluate(q=>{state.deductionStep=q;buildDeduction();return questions[q].lead||questions[q].q},q),pages=await page.evaluate(()=>state.dialogue.length),text=[];
+ const expected=await page.evaluate(q=>{state.deductionStep=q;buildDeduction();return questions[q].lead||''},q),pages=await page.evaluate(()=>state.dialogue.length),text=[];assert.equal(await page.locator('#panelTitle').textContent(),await page.evaluate(q=>questions[q].q,q),'full question is preserved in the panel title');
  for(let i=0;i<pages;i++){text.push(await page.evaluate(i=>{state.lineIndex=i;displayLine();return $('line').textContent},i));const audit=await page.evaluate(MEASURE);assert.deepEqual(audit.dialogue,[],`${width}: deduction q${q+1} page ${i+1} clips or narrows`)}
  assert.equal(text.join('').replace(/\n/g,''),expected.replace(/\n/g,''),`${width}: deduction text lost`);
 }

@@ -1,0 +1,38 @@
+[
+  {
+    "virtualMinutes": 0,
+    "cycles": 0,
+    "heapBytes": 2121880,
+    "heapTotalBytes": 2949120,
+    "nodes": 3534,
+    "documents": 3,
+    "listeners": 84
+  },
+  {
+    "virtualMinutes": 10,
+    "cycles": 20,
+    "heapBytes": 2265360,
+    "heapTotalBytes": 2949120,
+    "nodes": 3621,
+    "documents": 3,
+    "listeners": 128
+  },
+  {
+    "virtualMinutes": 20,
+    "cycles": 40,
+    "heapBytes": 2288720,
+    "heapTotalBytes": 2949120,
+    "nodes": 3577,
+    "documents": 3,
+    "listeners": 110
+  },
+  {
+    "virtualMinutes": 30,
+    "cycles": 60,
+    "heapBytes": 2300024,
+    "heapTotalBytes": 2949120,
+    "nodes": 3577,
+    "documents": 3,
+    "listeners": 110
+  }
+]

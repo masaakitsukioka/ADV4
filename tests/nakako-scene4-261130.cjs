@@ -1,3 +1,4 @@
+const {waitCommandMotion,openCommandList,readCommandResult}=require('./command-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const os=require('node:os');
@@ -8,15 +9,15 @@ const scenario=require('../data/scenario.json');
 const url=process.env.ADV_URL||'http://127.0.0.1:8788/';
 const out=process.env.OUT;
 const viewport={width:1920,height:1080};
-const command=(page,kind)=>page.locator(`[data-command="${kind}"]`).click();
+const command = openCommandList;
 const entry=(page,name)=>page.locator('#commandChildren button').filter({hasText:new RegExp('^'+name+'$')});
 const text=page=>page.locator('#line').innerText().then(s=>s.replace(/\s/g,''));
-const drain=page=>page.evaluate(()=>{for(let i=0;i<220&&state.mode==='dialogue';i++)advance()});
+const drain = readCommandResult;
 const next=page=>page.evaluate(()=>advance());
 const snapshot=page=>page.evaluate(()=>Saves.snapshot(state,textSettings));
 async function select(page,kind,name){
  await command(page,kind);
- await entry(page,name).click();
+ await entry(page,name).click();await waitCommandMotion(page);
 }
 async function start(page){
  await page.goto(url);
@@ -117,14 +118,14 @@ async function checkScene(page){
  saves.board=await snapshot(page);
  await command(page,'investigate');
  assert.equal(await entry(page,'当番表').count(),0);
- await entry(page,'掲示板').click();
+ await entry(page,'掲示板').click();await waitCommandMotion(page);
  assert.equal(await text(page),'掲示板に、クロ研の当番表が貼ってある。');
  await drain(page);
- assert.deepEqual(await page.locator('#commandChildren button').allTextContents(),['掲示板','扉','当番表','もどる']);
+ assert.deepEqual(await page.locator('#commandChildren button').allTextContents(),['掲示板','扉','当番表','戻る']);
  await select(page,'investigate','当番表');
  assert((await text(page)).startsWith('クロ研の当番表だ。'));await drain(page);
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),false);
- assert.equal(await entry(page,'当番表').getAttribute('data-examined'),'true');
+ await openCommandList(page,'investigate');assert.equal(await entry(page,'当番表').getAttribute('data-examined'),'true');
 
  await select(page,'listen','ナカコ');
  while(await page.evaluate(()=>state.dialogue[state.lineIndex]?.[0])!=='ナカコ')await next(page);
@@ -135,15 +136,15 @@ async function checkScene(page){
  await drain(page);
  assert(await normalCast(page));
  await command(page,'investigate');
- assert.equal(await entry(page,'当番表').getAttribute('data-examined'),null);
- await entry(page,'当番表').click();
+ await openCommandList(page,'investigate');assert.equal(await entry(page,'当番表').getAttribute('data-examined'),null);
+ await entry(page,'当番表').click();await waitCommandMotion(page);
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),true);
  while(await page.evaluate(()=>state.lineIndex<state.dialogue.length-1))await next(page);
  assert.equal(await text(page),'ナカコは先に準備室へ走っていった。');
  await next(page);
  assert(!await page.evaluate(()=>visibleCharacterIds().includes('nakako')));
- assert.equal(await entry(page,'当番表').getAttribute('data-examined'),null);
- await entry(page,'当番表').click();
+ await openCommandList(page,'investigate');assert.equal(await entry(page,'当番表').getAttribute('data-examined'),null);
+ await entry(page,'当番表').click();await waitCommandMotion(page);
  assert.equal(await text(page),'先週のあの日の当番は、オカボーだ。');await drain(page);
 
  const converted=await page.evaluate(()=>{
@@ -265,10 +266,10 @@ async function main(){
   if(out){
    await record(browser,'01-duty-roster-paper',saves.board,async page=>{
     await command(page,'investigate');await page.waitForTimeout(650);
-    await entry(page,'掲示板').click();await page.waitForTimeout(900);
+    await entry(page,'掲示板').click();await waitCommandMotion(page);await page.waitForTimeout(900);
     await drain(page);
     const paper=entry(page,'当番表');
-    assert.equal(await paper.evaluate(el=>getComputedStyle(el).animationDuration),'0.5s');
+    assert.equal(await paper.evaluate(el=>getComputedStyle(el.querySelector('.command-discovery')).animationDuration),'0.5s');
     await page.waitForFunction(()=>document.querySelector('.new-command-settled')?.textContent==='当番表');
     await page.waitForTimeout(550);
    });

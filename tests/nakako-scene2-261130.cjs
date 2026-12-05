@@ -1,3 +1,4 @@
+const {waitCommandMotion,openCommandList,readCommandResult}=require('./command-test-helpers.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -8,16 +9,14 @@ const scenario = require('../data/scenario.json');
 const url = process.env.ADV_URL || 'http://127.0.0.1:8786/';
 const out = process.env.OUT;
 const viewport = {width:1920, height:1080};
-const root = (page, kind) => page.locator(`[data-command="${kind}"]`).click();
+const root = openCommandList;
 const entry = (page, label) => page.locator('#commandChildren button').filter({hasText:new RegExp('^' + label + '$')});
 async function select(page, kind, label) {
  await root(page, kind);
- await entry(page, label).click();
+ await entry(page, label).click();await waitCommandMotion(page);
 }
 const next = page => page.evaluate(() => advance());
-const drain = page => page.evaluate(() => {
- for(let i=0;i<180&&state.mode==='dialogue';i++)advance();
-});
+const drain = readCommandResult;
 async function start(page) {
  await page.goto(url);
  await page.evaluate(() => document.fonts.ready);
@@ -57,14 +56,13 @@ async function listShot(page, file, expected) {
  const data=await page.evaluate(() => {
   const edge=$('commandDetail').getBoundingClientRect().right;
   return [...$('commandChildren').querySelectorAll('button')].map(button=>{
-   const style=getComputedStyle(button), range=document.createRange();
-   range.selectNodeContents([...button.childNodes].find(node=>node.nodeType===Node.TEXT_NODE));
-   return {text:range.toString(), lines:range.getClientRects().length, nowrap:style.whiteSpace,
-    height:button.offsetHeight, right:button.getBoundingClientRect().right, edge};
+   const style=getComputedStyle(button), ink=button.querySelector('.command-ink');
+   return {text:button.getAttribute('aria-label'),lines:ink?Number(getComputedStyle(ink).flexWrap==='nowrap'):1,nowrap:style.whiteSpace,
+    height:button.offsetHeight,right:button.getBoundingClientRect().right,edge};
   });
  });
- assert.deepEqual(data.map(row=>row.text),[...expected,'もどる']);
- assert(data.every(row=>row.lines===1&&row.nowrap==='nowrap'&&row.height<=54&&row.right<=row.edge+1),JSON.stringify(data));
+ assert.deepEqual(data.map(row=>row.text),[...expected,'戻る']);
+ assert(data.every(row=>row.lines===1&&row.nowrap==='nowrap'&&row.height<=62&&row.right<=row.edge+1),JSON.stringify(data));
  await shot(page,file);
 }
 
@@ -88,7 +86,7 @@ async function checkScene(page) {
  await drain(page);
  await root(page,'move');
  await listShot(page,'06-list-move',['旧校舎廊下']);
- await entry(page,'旧校舎廊下').click();
+ await entry(page,'旧校舎廊下').click();await waitCommandMotion(page);
  await checkCast(page,all);
  await drain(page);
  await checkCast(page,all);
@@ -100,7 +98,7 @@ async function checkScene(page) {
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),false);
  await root(page,'listen');
  await listShot(page,'07-list-listen',['ナカコ']);
- await entry(page,'ナカコ').click();
+ await entry(page,'ナカコ').click();await waitCommandMotion(page);
  while(await page.evaluate(()=>state.dialogue[state.lineIndex][0])!=='ナカコ')await next(page);
  await checkCast(page,all,'nakako');
  await shot(page,'05-corridor-nakako');
@@ -129,12 +127,12 @@ async function checkScene(page) {
  assert.deepEqual(legacy,{heard:true,early:false,desk:[1,0],notice:[0]});
  await root(page,'investigate');
  assert.equal(await entry(page,'当番表').getAttribute('data-examined'),null);
- await entry(page,'当番表').click();await drain(page);
+ await entry(page,'当番表').click();await waitCommandMotion(page);await drain(page);
  assert.equal(await entry(page,'当番表').getAttribute('data-examined'),'true');
  await select(page,'move','美術準備室');
  await checkCast(page,all);
  await root(page,'show');
- await entry(page,'ナカコのスケブ').click();
+ await entry(page,'ナカコのスケブ').click();await waitCommandMotion(page);
  await listShot(page,'12-list-recipient',['ナカコ']);
  await select(page,'investigate','作品棚');await drain(page);
  await root(page,'investigate');

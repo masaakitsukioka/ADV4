@@ -1,3 +1,4 @@
+const {waitCommandMotion,openCommandList,readCommandResult}=require('./command-test-helpers.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -25,17 +26,13 @@ async function start(page) {
  await page.waitForFunction(() => state.mode === 'dialogue');
  await drain(page);
 }
-const command = (page, kind) => page.locator(`[data-command="${kind}"]`).click();
+const command = openCommandList;
 const entry = (page, name) => page.locator('#commandChildren button').filter({hasText:new RegExp('^' + name + '$')});
 async function select(page, kind, name) {
  await command(page, kind);
- await entry(page, name).click();
+ await entry(page, name).click();await waitCommandMotion(page);
 }
-async function drain(page) {
- await page.evaluate(() => {
-  for (let i = 0; i < 200 && state.mode === 'dialogue'; i++) advance();
- });
-}
+const drain = readCommandResult;
 async function screenshot(page, name) {
  if (output && name) {
   await page.waitForTimeout(350);
@@ -87,7 +84,7 @@ const scenario = require('../data/scenario.json');
 const corridor = scenario.rooms.corridor;
 const person = corridor.occupants[0];
 const listenEvent = id => [person,...scenario.rooms.classroom.occupants].flatMap(occupant=>occupant.events).find(event => event.id === 'nakako-' + id);
-const mark = page => entry(page, nakako).getAttribute('data-examined');
+const mark = async page => {await openCommandList(page,'listen');return entry(page,nakako).getAttribute('data-examined')};
 const set = (page, flags) => page.evaluate(flags => { Object.assign(state.flags, flags); render(); }, flags);
 
 async function firstEntry(page, record) {
@@ -120,7 +117,7 @@ async function checkCommands(page) {
   if(id==='duty')await select(page,'move','美術準備室');
   await command(page, 'listen');
   assert.equal(await mark(page), null, id);
-  await entry(page, nakako).click();
+  await entry(page, nakako).click();await waitCommandMotion(page);
   await dialogue(page, listenEvent(id).lines, () => '02-listen-' + number + '-' + id);
   assert.equal(await mark(page), 'true', id);
  }
@@ -138,7 +135,7 @@ async function checkCommands(page) {
  }, [nakakoBook, okaboBook]);
  const show = async (item, variant, file, expression) => {
   await select(page, 'show', scenario.commandLabels.items[item]);
-  await entry(page, nakako).click();
+  await entry(page, nakako).click();await waitCommandMotion(page);
   await dialogue(page, person.showItems[item][variant].lines, tag => tag === expression ? file : null);
  };
  await page.emulateMedia({reducedMotion:'no-preference'});
@@ -174,7 +171,7 @@ async function checkCommands(page) {
  assert.equal(await received(), 1);
  await command(page, 'listen');
  assert.equal(await mark(page), null);
- await entry(page, nakako).click();
+ await entry(page, nakako).click();await waitCommandMotion(page);
  await dialogue(page, listenEvent('after-2').lines, ()=>'02-listen-6-after');
  assert.equal(await page.evaluate(() => state.flags.nakakoPromised), false);
  assert.equal(await mark(page), 'true');

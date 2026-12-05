@@ -1,0 +1,289 @@
+{
+  "apple-layout-261121.cjs": {
+    "status": "PASS",
+    "duration": "23.8s",
+    "output": "PASS iphone-se 667 375\nPASS iphone-mini 812 375\nPASS iphone-16 852 393\nPASS iphone-17 874 402\nPASS iphone-air 912 420\nPASS iphone-plus 932 430\nPASS iphone-max 956 440\nPASS ipad-mini 1133 744\nPASS ipad-11 1180 820\nPASS ipad-pro-11 1210 834\nPASS ipad-air-13 1366 1024\nPASS ipad-13 1376 1032\nPASS mac-air 1470 830\nPASS macbook 1512 860\nPASS fhd 1920 1080\nPASS monitor 2560 1305\nPASS air-safari 912 356\nPASS 16-safari 852 340\nPASS ipad-safari 1180 760\nPASS asymmetric left-only safe area and bottom-only home bar",
+    "source": "adv4-cmd-motion-final-layout"
+  },
+  "assets.cjs": {
+    "status": "PASS",
+    "duration": "0.3s",
+    "output": "PASS: 126 PNG dimensions (70 existing + 54 Nakako portraits + 2 backgrounds), masks and aligned frame registrations, asset definitions, target coordinate transforms at 3 sizes, image success/failure and stale image callbacks",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "cmd-261120.cjs": {
+    "status": "PASS",
+    "duration": "4.9s",
+    "output": "PASS: retained portrait frames, 9 viewport/rotation checks, shared zone, fixed base rows, eight single-line targets, stamp return, no arrow, reset",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "conditions.cjs": {
+    "status": "PASS",
+    "duration": "0.0s",
+    "output": "PASS: condition/effect/once/visit unit tests; scenario JS/JSON equality",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "debug-261118.cjs": {
+    "status": "PASS",
+    "duration": "14.5s",
+    "output": "PASS 1920x1080\nPASS 1280x720\nPASS 390x844: rotation notice",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "debug-dialogue.cjs": {
+    "status": "PASS",
+    "duration": "2.2s",
+    "output": "PASS 1920x1080: 265 dialogue entries\nPASS 1280x720: 265 dialogue entries\nPASS 390x844: rotation notice",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "deduce-261118.cjs": {
+    "status": "PASS",
+    "duration": "15.5s",
+    "output": "PASS 1920x1080\nPASS 1280x720\nPASS 390x844: rotation notice",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "deduce-crash-recovery-261121.cjs": {
+    "status": "PASS",
+    "duration": "20.3s",
+    "output": "PASS chromium automatic save, interrupted recovery, marker cleared, storage denial, manual slot preserved\nPASS webkit automatic save, interrupted recovery, marker cleared, storage denial, manual slot preserved",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "deduce-polish.cjs": {
+    "status": "PASS",
+    "duration": "13.2s",
+    "output": "PASS: questions at nine sizes with compact compose inside scene, q3/q4 no overlap, varied sidebar/no duplicate number, balanced ink stamp, 140% solved with 1.8s reveal/1s hold/.5s fade, live ending scene and reset",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "expr-a.cjs": {
+    "status": "PASS",
+    "duration": "2.3s",
+    "output": "PASS: six expression images, full-image blink/mouth frames, character-specific mappings and missing-tag fallbacks",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "landscape-only-261121.cjs": {
+    "status": "PASS",
+    "duration": "11.1s",
+    "output": "PASS 1920 1080\nPASS 1280 720\nPASS 912 356\nPASS 912 420\nPASS 844 390\nPASS 667 375\nPASS 915 412\nPASS 1180 820\nPASS portrait pause/resume, manifest and 50px safe areas",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "logic.cjs": {
+    "status": "PASS",
+    "duration": "2.3s",
+    "output": "PASS: room-local commands, once-only acquisition, current movement and visits",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "manga-fix1.cjs": {
+    "status": "PASS",
+    "duration": "6.8s",
+    "output": "PASS: six enlarged command rows have operable letter centres; corridor targets on arrival/click; no orphan arrow; paper choices; all five deduction leads readable; audit rejects narrow/clipped text",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "manga-fix2.cjs": {
+    "status": "PASS",
+    "duration": "12.1s",
+    "output": "PASS: permanent paper/actors; retained expressions; normal 26ms typing; stale command focus Enter/Space; per-item cutout transition; returns to base after dialogue; listener completion/save/legacy/validation; room/new-game reset",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "manga-rebuild.cjs": {
+    "status": "PASS",
+    "duration": "10.1s",
+    "output": "PASS: examination mark, speaker/name/body/inline advance, choices, notebook, movement, rotated cover coordinates, 8 time/place renders, light cache and screenshots",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "menu-note-261120.cjs": {
+    "status": "PASS",
+    "duration": "11.4s",
+    "output": "PASS: five tabs/keyboard, P from every page, persistent arrival/read/reaction, inline PHS selection, 3-slot save/load/settings/legacy, 5-person original chart and 17-person grouped views/no overlap, unchanged five-person labels, ArmedLemon swap, empty doodles, deduction lock, 1920/1280 screenshots",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "menu-phs-browser.cjs": {
+    "status": "PASS",
+    "duration": "6.6s",
+    "output": "PASS: persistent/deferred arrival, five-tab navigation, inline PHS/reactions/read state, actual 3-slot save/load/title/legacy, unscrolled relation chart at three sizes, memo full text, focus trap, touch, deduction lock",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "menu-phs.cjs": {
+    "status": "PASS",
+    "duration": "0.1s",
+    "output": "PASS: conditional one-time receipt, unread/read, undiscovered nodes, conditional real names, hinted/deceased records, relation update tokens, save roundtrip, old saves, invalid notebook rejection, scenario equality.",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "mobile-landscape-261120.cjs": {
+    "status": "PASS",
+    "output": "PASS 1280x720: stage positions, both characters, dialogue and deduction\n  8 entries: smallest hit area 14.7px\nPASS 912x356: stage positions, both characters, dialogue and deduction\n  8 entries: smallest hit area 17.3px\nPASS 912x420: stage positions, both characters, dialogue and deduction\n  8 entries: smallest hit area 16.1px\nPASS 844x390: stage positions, both characters, dialogue and deduction\n  8 entries: smallest hit area 15.4px\nPASS 667x375: stage positions, both characters, dialogue and deduction\nPASS: visual viewport resize/scroll, offsets and asymmetric safe-area protection",
+    "source": "adv4-cmd-motion-mobile-final.log"
+  },
+  "nakako-261121.cjs": {
+    "status": "PASS",
+    "duration": "22.7s",
+    "output": "PASS: persistent room cast, expressions, wet animation, reduced motion, conversation and save restore",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "nakako-animation-unit.cjs": {
+    "status": "PASS",
+    "duration": "0.0s",
+    "output": "PASS: brow sequence/timing, blink and talk priority, cancellation, wet cycle, reduced motion",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "nakako-scene-261130.cjs": {
+    "status": "PASS",
+    "duration": "49.5s",
+    "output": "PASS: first meeting, persistent room cast, search, six listening stages, checkmarks, all show variants, deduction return, promise mail, ten emotions and legacy save.",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "nakako-scene2-261130.cjs": {
+    "status": "PASS",
+    "duration": "44.3s",
+    "output": "Longest ending line: 2 page(s)\nPASS: clue prerequisite and old checkmarks, room cast, speaker lighting, eight single-line list rows and ending pagination",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "nakako-scene3-261130.cjs": {
+    "status": "PASS",
+    "duration": "62.4s",
+    "output": "PASS: discovery order, one-time and reduced-motion animation, save persistence, room transfer, search, listening and showing",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "nakako-scene4-261130.cjs": {
+    "status": "PASS",
+    "duration": "38.5s",
+    "output": "Checked 265 scripted lines for kinsoku; full-width row 17 → 21 characters\nEnding line lengths: [ 21, 22, 21 ]\nPASS: roster, direct PHS, wrapping, closed move lists, Nakako name, shared and item checkmarks, neutral expressions, and all five deduction questions",
+    "source": "adv4-cmd-motion-final-layout"
+  },
+  "portrait-animation.cjs": {
+    "status": "PASS",
+    "duration": "8.9s",
+    "output": "PASS: closed/half/open mouth cycle, immediate close after reveal, idle half/closed/open blink and no simultaneous speaking blink",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "presentation-resolution.cjs": {
+    "status": "PASS",
+    "duration": "0.1s",
+    "output": "PASS: aligned full-portrait replacement, closed base, missing/invalid fallback, no stacked image",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-deduction-hit-261121.cjs": {
+    "status": "PASS",
+    "duration": "14.3s",
+    "output": "PASS chromium 852x340: deduction text tap and confirmation\nPASS chromium 912x356: deduction text tap and confirmation\nPASS chromium 667x375: deduction text tap and confirmation\nPASS webkit 852x340: deduction text tap and confirmation\nPASS webkit 912x356: deduction text tap and confirmation\nPASS webkit 667x375: deduction text tap and confirmation",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-fix1-261121.cjs": {
+    "status": "PASS",
+    "duration": "24.4s",
+    "output": "PASS chromium 852 340 partial, filled, wrong\nPASS chromium 912 356 partial, filled, wrong\nPASS chromium 667 375 partial, filled, wrong\nPASS chromium 812 375 partial, filled, wrong\nPASS chromium 852 393 partial, filled, wrong\nPASS chromium 912 420 partial, filled, wrong\nPASS chromium 1180 820 partial, filled, wrong\nPASS chromium 1920 1080 partial, filled, wrong\nPASS webkit 852 340 partial, filled, wrong\nPASS webkit 912 356 partial, filled, wrong\nPASS webkit 667 375 partial, filled, wrong\nPASS webkit 812 375 partial, filled, wrong\nPASS webkit 852 393 partial, filled, wrong\nPASS webkit 912 420 partial, filled, wrong\nPASS webkit 1180 820 partial, filled, wrong\nPASS webkit 1920 1080 partial, filled, wrong",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-fix1-notebook-261121.cjs": {
+    "status": "PASS",
+    "duration": "10.9s",
+    "output": "PASS chromium 852 340 tabs, real names, toast and dialogue\nPASS chromium 912 356 tabs, real names, toast and dialogue\nPASS chromium 667 375 tabs, real names, toast and dialogue\nPASS chromium 812 375 tabs, real names, toast and dialogue\nPASS chromium 852 393 tabs, real names, toast and dialogue\nPASS chromium 912 420 tabs, real names, toast and dialogue\nPASS chromium 1180 820 tabs, real names, toast and dialogue\nPASS chromium 1920 1080 tabs, real names, toast and dialogue\nPASS webkit 852 340 tabs, real names, toast and dialogue\nPASS webkit 912 356 tabs, real names, toast and dialogue\nPASS webkit 667 375 tabs, real names, toast and dialogue\nPASS webkit 812 375 tabs, real names, toast and dialogue\nPASS webkit 852 393 tabs, real names, toast and dialogue\nPASS webkit 912 420 tabs, real names, toast and dialogue\nPASS webkit 1180 820 tabs, real names, toast and dialogue\nPASS webkit 1920 1080 tabs, real names, toast and dialogue",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-loading-261121.cjs": {
+    "status": "PASS",
+    "duration": "21.9s",
+    "output": "PASS chromium: slow font shows loading and falls back after 8s\nPASS webkit: slow font shows loading and falls back after 8s",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-notebook-layout-261121.cjs": {
+    "status": "PASS",
+    "duration": "3.7s",
+    "output": "PASS 844x390: relation labels and PHS instructions\nPASS 667x375: relation labels and PHS instructions\nPASS 912x420: relation labels and PHS instructions\nPASS 956x440: relation labels and PHS instructions\nPASS 852x340: relation labels and PHS instructions",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-playthrough-261121.cjs": {
+    "status": "PASS",
+    "duration": "339.6s",
+    "output": "PASS chromium iphone-se warnings 0\nPASS chromium iphone-mini warnings 0\nPASS chromium iphone-16 warnings 0\nPASS chromium iphone-17 warnings 0\nPASS chromium iphone-air warnings 0\nPASS chromium iphone-plus warnings 0\nPASS chromium iphone-max warnings 0\nPASS chromium ipad-mini warnings 0\nPASS chromium ipad-11 warnings 0\nPASS chromium ipad-pro-11 warnings 0\nPASS chromium ipad-air-13 warnings 0\nPASS chromium ipad-13 warnings 0\nPASS chromium mac-air warnings 0\nPASS chromium macbook warnings 0\nPASS chromium fhd warnings 0\nPASS chromium monitor warnings 0\nPASS chromium air-safari warnings 0\nPASS chromium 16-safari warnings 0\nPASS chromium ipad-safari warnings 0\nPASS webkit iphone-air warnings 0\nPASS webkit ipad-11 warnings 0",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-settings-261121.cjs": {
+    "status": "PASS",
+    "duration": "6.1s",
+    "output": "PASS chromium: four settings, three slots, overwrite and reload restored\nPASS webkit: four settings, three slots, overwrite and reload restored",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-ui-261121.cjs": {
+    "status": "PASS",
+    "duration": "80.1s",
+    "output": "PASS chromium-852x340 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-912x356 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-667x375 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-912x420 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-956x440 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-1180x820 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-1376x1032 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-1512x860 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS chromium-1920x1080 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-852x340 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-912x356 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-667x375 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-912x420 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-956x440 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-1180x820 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-1376x1032 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-1512x860 guide, 5 and 17 people, groups, NEW, keyboard, overflow\nPASS webkit-1920x1080 guide, 5 and 17 people, groups, NEW, keyboard, overflow",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "qa-worker-261121.cjs": {
+    "status": "PASS",
+    "duration": "6.8s",
+    "output": "PASS chromium worker: [{\"label\":\"朝\",\"ms\":693,\"frames\":41,\"bitmap\":{\"width\":1920,\"height\":1080}},{\"label\":\"昼\",\"ms\":0,\"frames\":0,\"bitmap\":null},{\"label\":\"放課後\",\"ms\":361,\"frames\":22,\"bitmap\":{\"width\":1920,\"height\":1080}},{\"label\":\"夜\",\"ms\":364,\"frames\":22,\"bitmap\":{\"width\":1920,\"height\":1080}}]\nPASS webkit worker: [{\"label\":\"朝\",\"ms\":1527,\"frames\":46,\"bitmap\":{\"width\":1920,\"height\":1080}},{\"label\":\"昼\",\"ms\":0,\"frames\":0,\"bitmap\":null},{\"label\":\"放課後\",\"ms\":656,\"frames\":20,\"bitmap\":{\"width\":1920,\"height\":1080}},{\"label\":\"夜\",\"ms\":657,\"frames\":20,\"bitmap\":{\"width\":1920,\"height\":1080}}]",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "saves.cjs": {
+    "status": "PASS",
+    "duration": "1.3s",
+    "output": "PASS: examination save/restore, old-save migration, rejection of malformed keys, new-game reset and retained slot",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "scene-transfers.cjs": {
+    "status": "PASS",
+    "duration": "1.2s",
+    "output": "PASS: place stamp/background transition, shared manuscript dialogue and exit guard, restart restores manga stage",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "se-261118.cjs": {
+    "status": "PASS",
+    "duration": "1.2s",
+    "output": "PASS: real movement and item acquisition timing, no repeat/show/load sounds, multiple items, separate OFF setting and legacy saves",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "stability.cjs": {
+    "status": "PASS",
+    "duration": "7.7s",
+    "output": "PASS: reveal/advance, IME and repeated-key guards, native button activation, choice cancels automatic advance, stale dialogue stays closed",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "story.cjs": {
+    "status": "PASS",
+    "duration": "0.1s",
+    "output": "PASS: command-only story, room-local discovery, random chat, transition ordering, no deduction exit, persistent problem window, ABC replacement/swapping, three saves, restart, legacy saves, three-line message pagination.\nPASS: no-repeat incident priority then ten daily chats per scene, saveable chat history, show excludes Saiji, item discovery/inspection/show variants, narration portraits, instant writing dismissal with persistent actors, success/reveal choreography.",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "transfers.cjs": {
+    "status": "PASS",
+    "duration": "1.4s",
+    "output": "PASS: retired file-transfer UI absent; three current save slots and denied/quota storage handled",
+    "source": "adv4-cmd-motion-final-suite"
+  },
+  "ui-layout.cjs": {
+    "status": "PASS",
+    "duration": "11.1s",
+    "output": "PASS 1920x1080: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves\nPASS 1280x720: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves\nPASS 1024x768: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves\nPASS 768x1024: rotation notice and input disabled\nPASS 844x390: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves\nPASS 667x375: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves\nPASS 390x844: rotation notice and input disabled\nPASS 375x667: rotation notice and input disabled\nPASS 360x640: rotation notice and input disabled",
+    "source": "adv4-cmd-motion-final-layout"
+  },
+  "cmd-motion-261205.cjs": {
+    "status": "PASS",
+    "output": "START 1920 1080\nBASE 1920\nOPEN 1920\nCLOSED 1920\nPASS 1920 1080 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only\nSTART 1280 720\nBASE 1280\nOPEN 1280\nCLOSED 1280\nPASS 1280 720 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only\nSTART 852 340\nBASE 852\nOPEN 852\nCLOSED 852\nPASS 852 340 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only",
+    "source": "adv4-cmd-motion-final.log"
+  },
+  "idle.cjs": {
+    "status": "PASS",
+    "output": "PASS: real 15s exploration/10s dialogue waits, 70ms blink frames, 400ms separation, 180ms double blink, choices/deduction, reduced-motion blink/mouth, shared breathing and expression hop",
+    "source": "adv4-cmd-motion-idle.log"
+  },
+  "qa-webkit-261121.cjs": {
+    "status": "PASS",
+    "output": "PASS WebKit 912x420: tap, keyboard, menu, rotation pause/resume\nPASS WebKit 1180x820: tap, keyboard, menu, rotation pause/resume\nPASS WebKit: denied storage on load and save shows an error without crashing",
+    "source": "adv4-cmd-motion-extra-webkit.log"
+  },
+  "deduce-crash-memory-261121.cjs": {
+    "status": "PASS",
+    "output": "PASS chromium bounded portrait cache/canvas, single lighting bitmap, worker release, deduction layer\nPASS webkit bounded portrait cache/canvas, single lighting bitmap, worker release, deduction layer",
+    "source": "adv4-cmd-motion-extra-memory.log"
+  },
+  "qa-lifetime-261121.cjs": {
+    "status": "PASS",
+    "output": "[{\"virtualMinutes\":0,\"cycles\":0,\"heapBytes\":2121880,\"heapTotalBytes\":2949120,\"nodes\":3534,\"documents\":3,\"listeners\":84},{\"virtualMinutes\":10,\"cycles\":20,\"heapBytes\":2265360,\"heapTotalBytes\":2949120,\"nodes\":3621,\"documents\":3,\"listeners\":128},{\"virtualMinutes\":20,\"cycles\":40,\"heapBytes\":2288720,\"heapTotalBytes\":2949120,\"nodes\":3577,\"documents\":3,\"listeners\":110},{\"virtualMinutes\":30,\"cycles\":60,\"heapBytes\":2300024,\"heapTotalBytes\":2949120,\"nodes\":3577,\"documents\":3,\"listeners\":110}]",
+    "source": "adv4-cmd-motion-extra-lifetime.log"
+  },
+  "deduce-crash-measure-261121.cjs": {
+    "status": "PASS",
+    "output": "PASS webkit iphone-air warnings 0",
+    "source": "adv4-cmd-motion-measure.log"
+  }
+}

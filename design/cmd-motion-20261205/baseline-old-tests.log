@@ -1,0 +1,63 @@
+apple-layout-261121.cjs: FAIL
+AssertionError [ERR_ASSERTION]: iphone-se dialogue overlaps portrait or safe edge
+    at /private/tmp/adv4-cmd-motion-baseline/tests/apple-layout-261121.cjs:11:610 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+manga-fix2.cjs: FAIL
+AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:
+
+[
+  '通常',
+  '通常'
+]
+
+should loosely deep-equal
+
+[
+  '納得',
+  '思案'
+]
+    at require.motion (/private/tmp/adv4-cmd-motion-baseline/tests/manga-fix2.cjs:9:315)
+    at async module.exports (/private/tmp/adv4-cmd-motion-baseline/tests/browser-harness.cjs:5:510) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepEqual',
+  diff: 'simple'
+}
+
+manga-rebuild.cjs: FAIL
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(marker.gap>=15&&marker.gap<=40)
+
+    at require.viewport.width (/private/tmp/adv4-cmd-motion-baseline/tests/manga-rebuild.cjs:10:321)
+    at async module.exports (/private/tmp/adv4-cmd-motion-baseline/tests/browser-harness.cjs:5:510) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+mobile-landscape-261120.cjs: FAIL
+AssertionError [ERR_ASSERTION]: 1280 ハルキ: text overlaps portrait {"text":[{"left":265.5916442871094,"right":725.9222412109375,"top":582.0030517578125,"bottom":616.81884765625},{"left":725.6080932617188,"right":725.9222412109375,"top":586.8204345703125,"bottom":616.81884765625},{"left":265.2129211425781,"right":681.7333984375,"top":618.167724609375,"bottom":652.5247192382812}],"body":[742,172,172],"left":{"x":-8,"y":399.3333435058594,"width":314.66668701171875,"height":354.0000305175781,"top":399.3333435058594,"right":306.66668701171875,"bottom":753.3333740234375,"left":-8},"right":{"x":746.6666870117188,"y":394.66668701171875,"width":314.66668701171875,"height":354,"top":394.66668701171875,"right":1061.3333740234375,"bottom":748.6666870117188,"left":746.6666870117188},"bodyRect":{"x":264.73297119140625,"y":579.3364868164062,"width":495.84027099609375,"height":119.8404541015625,"top":579.3364868164062,"right":760.5732421875,"bottom":699.1769409179688,"left":264.73297119140625},"front":{"x":36.13397979736328,"y":554.3697509765625,"width":1183.776123046875,"height":247.2259521484375,"top":554.3697509765625,"right":1219.9101028442383,"bottom":801.595703125,"left":36.13397979736328},"back":{"x":59.7657585144043,"y":518.8125,"width":1181.1697998046875,"height":271.541259765625,"top":518.8125,"right":1240.9355583190918,"bottom":790.353759765625,"left":59.7657585144043}}
+    at /private/tmp/adv4-cmd-motion-baseline/tests/mobile-landscape-261120.cjs:6:947 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+transfers.cjs: PASS
+PASS: retired file-transfer UI absent; three current save slots and denied/quota storage handled
