@@ -99,7 +99,8 @@ body,#game{background:#f7f5ee;color:#141414}
 #game #mangaStage #commandChildren .command-two-line{height:auto;min-height:0!important;align-items:flex-start}
 #mangaStage .command-two-line .command-ink{flex-direction:column;align-items:flex-start;gap:2px}
 #mangaStage .command-row{position:relative;display:flex;align-items:center;gap:4px}
-#mangaStage .command-row-second{gap:0;margin-left:10px}
+#mangaStage .command-two-line .command-row:not(.command-row-second){zoom:.7225}
+#mangaStage .command-row-second{gap:0}
 #mangaStage .s5{font:700 26px/1 var(--font-body);padding:4px 3px}
 #mangaStage .s6{font:900 27px/1 var(--font-body);padding:4px 4px;background:#141414!important;color:#fff}
 #mangaStage .command-heading-stamp,#game #mangaStage #commandChildren .command-back{color:#2c5d9f;border:3px solid #2c5d9f;font:900 24px var(--font-head);letter-spacing:.16em;padding:3px 7px 4px 11px;filter:url(#ink);mix-blend-mode:multiply;background:none!important;box-shadow:none;white-space:nowrap}

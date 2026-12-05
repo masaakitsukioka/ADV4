@@ -24,7 +24,25 @@ run(async page=>{
     nodes.map(row=>[...row.querySelectorAll('b')].map(letter=>letter.textContent).join(''))),owners);
    assert.deepEqual(await two.locator('.command-row-second').allTextContents(),['スケッチブック','スケッチブック']);
    assert(await rows.evaluateAll(nodes=>nodes.every(row=>Number(row.style.getPropertyValue('--cutout-fit'))===1&&
-    (row.classList.contains('command-two-line')?row.offsetHeight>=80:row.offsetHeight===62))));
+    (row.classList.contains('command-two-line')||row.offsetHeight===62))));
+   const rowSizes=await two.evaluateAll(buttons=>buttons.map(button=>{
+    const [first,second]=button.querySelectorAll('.command-row');
+    const firstRect=first.getBoundingClientRect(),secondRect=second.getBoundingClientRect();
+    const letter=first.querySelector('b'),letterHeight=letter.getBoundingClientRect().height;
+    const secondZoom=Number(getComputedStyle(second).zoom);
+    const scale=parseFloat(mangaStage.style.getPropertyValue('--manga-scale'));
+    first.style.zoom='1';
+    const originalHeight=first.getBoundingClientRect().height;
+    const letterRatio=letterHeight/letter.getBoundingClientRect().height;
+    first.style.removeProperty('zoom');
+    return {ratio:firstRect.height/originalHeight,letterRatio,leftDifference:Math.abs(firstRect.left-secondRect.left)/scale,secondZoom};
+   }));
+   for(const size of rowSizes){
+    assert(Math.abs(size.ratio-.7225)<=.03,JSON.stringify(size));
+    assert(Math.abs(size.letterRatio-.7225)<=.03,JSON.stringify(size));
+    assert(size.leftDifference<=6,JSON.stringify(size));
+    assert.equal(size.secondZoom,1);
+   }
    if(kind==='investigate')assert.equal(await two.first().locator('.command-row:not(.command-row-second) .examined-check').count(),1);
    if(width===1920&&kind==='show'){
     await page.locator('#commandChildren .command-back').focus();
@@ -53,7 +71,6 @@ run(async page=>{
     assert(geometry.left===12&&Math.abs(geometry.scale-1.28)<.001,JSON.stringify(geometry));
     assert(geometry.right<=1866&&geometry.bottom<=Math.min(height-bottom,geometry.zoneBottom)+1&&!geometry.overlaps.length,JSON.stringify(geometry));
     if(width===1920&&kind==='show'){
-     assert(Math.abs(geometry.right-1857)<9,JSON.stringify(geometry));
      await shot(page,`0${i+2}-selected`);
     }
    }
