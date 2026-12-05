@@ -87,7 +87,7 @@ function nextMangaQuestion(after){
 }
 correctPresentation=function(solved,after){
  const token=++presentationGeneration;state.mode='deduction-result';stopTalking();render();const result=$('deductionResult');$('resultText').replaceChildren();
- for(const letter of (solved?['解','明','!']:['正','解','!'])){const span=document.createElement('span');span.textContent=letter;$('resultText').appendChild(span)}
+ for(const letter of (solved?['解','明','！']:['正','解','！'])){const span=document.createElement('span');span.textContent=letter;$('resultText').appendChild(span)}
  result.setAttribute('aria-label',solved?'解明！':'正解！');
  result.classList.toggle('solved',solved);result.classList.remove('hidden','result-out');result.classList.add('result-in');deduceStage.classList.add(solved?'deduce-finish':'deduce-correct');
  playSE(solved?'deduceSolved':'deduceCorrect');

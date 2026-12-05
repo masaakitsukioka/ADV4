@@ -50,19 +50,42 @@
 #game.deduction-layout #mangaStage #panel .answer-slot.active::after,#game.deduction-layout #mangaStage #panel .answer-option:focus-visible::after,#game.deduction-layout #mangaStage #panel .answer-confirm:focus-visible::after{display:none}
 #game.deduction-layout #mangaStage #panel .answer-confirm{align-self:flex-end;margin-top:0}
 #game.deduction-layout #mangaStage #panel .answer-option.used{text-decoration:line-through}
-/* Full-width kanji and a narrow punctuation cell share one consistent gap. */
-#redLayer #deductionResult{position:absolute;inset:auto;left:467px;top:312px;width:600px;height:240px;box-sizing:border-box;padding:24px;z-index:65;display:grid;place-items:center;color:#b43529;background:none;border:10px solid currentColor;border-radius:4px;outline:3px solid currentColor;outline-offset:6px;box-shadow:inset 0 0 0 3px currentColor;font:900 132px/1 var(--font-head);transform:rotate(-7deg);text-shadow:none;-webkit-text-stroke:0;mask-image:repeating-linear-gradient(173deg,#000 0 5px,#000b 5.5px,#000 7px)}
+#redLayer #deductionResult{
+ position:absolute;inset:auto;left:417px;top:252px;width:700px;height:361px;z-index:65;
+ background:url('../assets/ui/stamp-correct.webp') center/contain no-repeat;
+ /* The supplied frame slopes down to the right. Match the upward slope in the reference. */
+ rotate:-8deg;
+}
 #redLayer #deductionResult.hidden{display:none!important}
-#redLayer #deductionResult #resultText{display:grid;grid-template-columns:1em 1em .45em;gap:.12em;place-items:center;letter-spacing:0;filter:none;animation:none}
-#redLayer #deductionResult #resultText span{display:block;width:1em;text-align:center;animation:none}
-#redLayer #deductionResult #resultText span:last-child{width:.45em}
-#redLayer #deductionResult.solved{left:357px;top:272px;width:820px;height:320px;border:0;outline:0;box-shadow:none;background:none;mask-image:none;font-size:210px;transform:none}
-#mangaStage.deduce-finish #deductionResult.solved{animation:solvedReveal 1.8s ease-out both}
-#mangaStage.deduce-finish #deductionResult.solved.result-out{animation:solvedFade .5s ease-in both}
-@keyframes solvedReveal{from{opacity:0;transform:translateY(12px) scale(1.06)}to{opacity:1;transform:none}}
-@keyframes solvedFade{from{opacity:1}to{opacity:0}}
-@keyframes inkStamp{0%{opacity:0;transform:scale(1.7) rotate(-12deg)}65%{opacity:1;transform:scale(.97) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
-@keyframes inkLift{from{opacity:1;transform:rotate(-7deg)}to{opacity:0;transform:translateY(-8px) rotate(-7deg)}}
+#redLayer #deductionResult::before{display:none}
+#redLayer #deductionResult #resultText{
+ position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+ clip-path:inset(50%);white-space:nowrap;animation:none;
+}
+#redLayer #deductionResult.solved{
+ left:317px;top:193px;width:900px;height:479px;
+ background-image:url('../assets/ui/stamp-solved.webp');rotate:none;
+}
+#mangaStage.deduce-correct #deductionResult{
+ animation:resultStampPress 220ms linear both,resultStampInk 410ms linear both,resultStampFade 250ms ease-in 1300ms forwards;
+}
+#mangaStage.deduce-finish #deductionResult.solved{
+ animation:resultStampPress 220ms linear both,resultStampInk 410ms linear both;
+}
+#mangaStage.deduce-finish #deductionResult.solved.result-out{animation:resultStampFade 500ms ease-in both}
+@keyframes resultStampPress{
+ 0%{opacity:0;transform:scale(1.35);animation-timing-function:ease-in}
+ 50%{opacity:1;transform:scale(.96);animation-timing-function:ease-out}
+ 100%{opacity:1;transform:none}
+}
+@keyframes resultStampInk{
+ 0%{filter:blur(3px) saturate(1.25) brightness(.92) drop-shadow(0 0 4px transparent);animation-timing-function:ease-in}
+ 26.82%{filter:blur(0) saturate(1.18) brightness(.942) drop-shadow(0 0 4px transparent)}
+ 26.83%{filter:blur(0) saturate(1.18) brightness(.942) drop-shadow(0 0 4px rgba(0,0,0,.08))}
+ 97.56%{filter:blur(0) saturate(1) brightness(1) drop-shadow(0 0 4px rgba(0,0,0,.003))}
+ 100%{filter:none}
+}
+@keyframes resultStampFade{from{opacity:1}to{opacity:0}}
 /* Live entrance: exact timings and keyframes follow the approved HTML. */
 #mangaStage.deduce-intro #monoLayer{animation:shake1 .7s linear .5s both,shake2 .5s linear 1.5s forwards,monoIn .35s ease-in .55s both}
 #mangaStage.deduce-intro #characterStage{animation:hop .5s cubic-bezier(.2,.8,.3,1) .5s both,hop .4s cubic-bezier(.2,.8,.3,1) 1.5s forwards!important}
@@ -119,10 +142,6 @@
 #mangaStage.deduce-intro .deduce-side-title{animation:fadeIn .2s linear 2.20s both}
 #mangaStage.deduce-intro .deduce-note{animation:fadeIn .3s linear 3.25s both}
 
-#redLayer #deductionResult::before{display:none!important}
-#redLayer #deductionResult{font-style:normal;text-shadow:none;-webkit-text-stroke:0}
-#mangaStage.deduce-correct #deductionResult{animation:inkStamp .26s cubic-bezier(.2,1.6,.4,1) both,inkLift .2s ease-in .9s forwards}
-@media(prefers-reduced-motion:reduce){#mangaStage.deduce-correct #deductionResult{animation:none!important}}
 #mangaStage.deduce-question-in #deduceLinesMore.visible{animation:linesIn .3s cubic-bezier(.1,.8,.3,1) both}
 #mangaStage.deduce-correct #monoLayer{animation:shake3 .35s linear .02s both,monoCorrect 1.55s linear both}
 @media(orientation:landscape) and (max-height:460px){
