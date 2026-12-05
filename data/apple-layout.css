@@ -9,16 +9,16 @@
 #mangaStage #menu{left:calc(1598px + var(--extra-x));top:18px}
 #game #mangaStage #characterStage{width:var(--layout-width)!important;height:var(--layout-height)!important}
 #game #mangaStage .character-card{top:calc(599px + var(--extra-y))!important}
-#game #mangaStage #saijiCard{left:calc(1120px + var(--extra-x))!important;top:calc(592px + var(--extra-y))!important}
+#game #mangaStage #saijiCard{left:calc(1200px + var(--extra-x))!important;top:calc(592px + var(--extra-y))!important}
 #mangaStage .manga-sheet.back{width:calc(1760px + var(--extra-x));top:calc(812px + var(--extra-y))}
 #mangaStage .manga-sheet.front{width:calc(1770px + var(--extra-x));top:calc(847px + var(--extra-y))}
 #mangaStage .dialogue,#mangaStage .dialogue.open,#mangaStage .dialogue.narration{width:var(--layout-width);height:var(--layout-height)}
 #mangaStage .speaker{left:calc(302px + var(--half-extra-x) - var(--half-grow));top:calc(785px + var(--extra-y))}
 #mangaStage #messageBody{left:calc(398px + var(--half-extra-x) - var(--half-grow));top:calc(869px + var(--extra-y));width:calc(742px + var(--message-grow))}
 #mangaStage #dialogueChoices{left:calc(398px + var(--half-extra-x) - var(--half-grow));width:calc(742px + var(--message-grow));max-width:none}
-#mangaStage #commandMain{left:calc(1462px + var(--extra-x))}
-#mangaStage #commandDetail{left:calc(1462px + var(--extra-x))}
-#mangaStage #commandTitle{left:calc(1484px + var(--extra-x))}
+#mangaStage #commandMain{left:calc(1542px + var(--extra-x))}
+#mangaStage #commandDetail{left:calc(1542px + var(--extra-x))}
+#mangaStage #commandTitle{left:calc(1564px + var(--extra-x))}
 #deduceSide{left:calc(1490px + var(--extra-x))}
 #deduceLines,#deduceLinesMore{background-size:cover}
 @media (orientation:landscape) and (max-height:460px){

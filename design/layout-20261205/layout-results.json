@@ -1,0 +1,462 @@
+[
+  {
+    "name": "fhd",
+    "width": 1920,
+    "height": 1080,
+    "side": 0,
+    "bottom": 0,
+    "geometry": {
+      "scene": [
+        62,
+        73,
+        1478,
+        760
+      ],
+      "ex": 0,
+      "ey": 0,
+      "main": [
+        1542,
+        182
+      ],
+      "detail": [
+        1542,
+        202
+      ],
+      "head": [
+        1564,
+        119
+      ],
+      "saiji": [
+        1200,
+        592
+      ],
+      "haruki": [
+        -12,
+        599
+      ],
+      "scale": 1
+    },
+    "five": [
+      {
+        "right": 1860.8466796875,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.821533203125,
+        "fit": 0.986463133640553,
+        "transform": "matrix(1.26267, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1855.59375,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1854.258544921875,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1862.1214599609375,
+        "fit": 0.9974888392857142,
+        "transform": "matrix(1.27679, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.7657470703125,
+        "fit": 0.9720622119815668,
+        "transform": "matrix(1.24424, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1859.59375,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1856.258544921875,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      }
+    ],
+    "ink": {
+      "left": 289.2125,
+      "right": 1331.33125
+    },
+    "deductions": [
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      }
+    ],
+    "nakako": 1555
+  },
+  {
+    "name": "hd",
+    "width": 1280,
+    "height": 720,
+    "side": 0,
+    "bottom": 0,
+    "geometry": {
+      "scene": [
+        62,
+        73,
+        1478,
+        760
+      ],
+      "ex": 0,
+      "ey": 0,
+      "main": [
+        1542,
+        182
+      ],
+      "detail": [
+        1542,
+        202
+      ],
+      "head": [
+        1564,
+        119
+      ],
+      "saiji": [
+        1200,
+        592
+      ],
+      "haruki": [
+        -12,
+        599
+      ],
+      "scale": 0.6666666666666666
+    },
+    "five": [
+      {
+        "right": 1860.8466796875,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.8215942382812,
+        "fit": 0.986463133640553,
+        "transform": "matrix(1.26267, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1855.59375,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1854.258544921875,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1862.1214599609375,
+        "fit": 0.9974888392857142,
+        "transform": "matrix(1.27679, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.7657470703125,
+        "fit": 0.9720622119815668,
+        "transform": "matrix(1.24424, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1859.5938720703125,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1856.2586059570312,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      }
+    ],
+    "ink": {
+      "left": 192.808346316774,
+      "right": 887.5541893102355
+    },
+    "deductions": [
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      }
+    ],
+    "nakako": 1555
+  },
+  {
+    "name": "iphone",
+    "width": 852,
+    "height": 340,
+    "side": 59,
+    "bottom": 21,
+    "geometry": {
+      "scene": [
+        62,
+        73,
+        1634,
+        760
+      ],
+      "ex": 565.015673981191,
+      "ey": 0,
+      "main": [
+        2107,
+        182
+      ],
+      "detail": [
+        2107,
+        202
+      ],
+      "head": [
+        2129,
+        119
+      ],
+      "saiji": [
+        1765,
+        592
+      ],
+      "haruki": [
+        -12,
+        599
+      ],
+      "scale": 0.2953703703703704
+    },
+    "five": [
+      {
+        "right": 1860.846578663793,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.8215661123631,
+        "fit": 0.986463133640553,
+        "transform": "matrix(1.26267, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1855.5935984644398,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1854.2585012980016,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1862.1213371252938,
+        "fit": 0.9974888392857142,
+        "transform": "matrix(1.27679, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.7655668348357,
+        "fit": 0.9720622119815668,
+        "transform": "matrix(1.24424, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1859.5937239787422,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1856.2585640551529,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      }
+    ],
+    "ink": {
+      "left": 145.84074124845407,
+      "right": 618.9068317898249
+    },
+    "deductions": [
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      }
+    ],
+    "nakako": 2120
+  },
+  {
+    "name": "ipad",
+    "width": 1180,
+    "height": 820,
+    "side": 0,
+    "bottom": 20,
+    "geometry": {
+      "scene": [
+        62,
+        129.142,
+        1478,
+        869
+      ],
+      "ex": 0,
+      "ey": 221.69491525423723,
+      "main": [
+        1542,
+        182
+      ],
+      "detail": [
+        1542,
+        202
+      ],
+      "head": [
+        1564,
+        119
+      ],
+      "saiji": [
+        1200,
+        814
+      ],
+      "haruki": [
+        -12,
+        821
+      ],
+      "scale": 0.6145833333333334
+    },
+    "five": [
+      {
+        "right": 1860.846530720339,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.821504237288,
+        "fit": 0.986463133640553,
+        "transform": "matrix(1.26267, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1855.59375,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1854.258408368644,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1862.1214909957625,
+        "fit": 0.9974888392857142,
+        "transform": "matrix(1.27679, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1863.765691207627,
+        "fit": 0.9720622119815668,
+        "transform": "matrix(1.24424, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1859.5936175847457,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      },
+      {
+        "right": 1856.2585407838983,
+        "fit": 1,
+        "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+        "height": 62
+      }
+    ],
+    "ink": {
+      "left": 177.745169308226,
+      "right": 818.2139747522644
+    },
+    "deductions": [
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      },
+      {
+        "outside": false,
+        "sideOverlap": false
+      }
+    ],
+    "nakako": 1555
+  }
+]

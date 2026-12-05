@@ -6,7 +6,7 @@ body,#game{background:#f7f5ee;color:#141414}
 .title-stamp{left:122px}.date-stamp{left:790px}.place-stamp{left:1080px}
 #timeCircle{position:absolute;top:0;width:120px;height:52px}
 #mangaStage .title,#mangaStage .location,#mangaStage .grain,#mangaStage .hint,#mangaStage #textControls,#mangaStage #portraitRail{display:none!important}
-#mangaStage #scene{inset:auto;left:62px;top:73px;width:1398px;height:718px;border:8px solid #141414;transform:rotate(.9deg);z-index:2;overflow:hidden;background-color:#808080!important;transition:none}
+#mangaStage #scene{inset:auto;left:62px;top:73px;width:1478px;height:760px;border:8px solid #141414;transform:rotate(.9deg);z-index:2;overflow:hidden;background-color:#808080!important;transition:none}
 #mangaStage #pixelScene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #mangaStage #targets{position:absolute;inset:0;z-index:3}
 #mangaStage #menu{position:absolute;left:1630px;top:6px;right:auto;width:312px;height:94px;min-width:0;min-height:0;padding:0;border:0;transform:rotate(-6deg);transform-origin:center;z-index:20;background:none!important;box-shadow:none;clip-path:none;writing-mode:horizontal-tb;font-size:0;filter:none;overflow:visible}
@@ -34,7 +34,7 @@ body,#game{background:#f7f5ee;color:#141414}
 /* Full aligned portraits; switch entire images, never composite mouth/eye patches. */
 #game #mangaStage #characterStage{position:absolute;inset:0!important;width:1920px!important;height:1080px!important;z-index:12;display:block;pointer-events:none;transform:none;overflow:visible}
 #game #mangaStage .character-card{position:absolute!important;width:472px!important;height:531px!important;top:599px!important;left:-12px!important;right:auto!important;bottom:auto!important;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none!important;opacity:1!important;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);overflow:visible;visibility:visible}
-#game #mangaStage #saijiCard{left:1120px!important;top:592px!important;z-index:1}
+#game #mangaStage #saijiCard{left:1200px!important;top:592px!important;z-index:1}
 #game #mangaStage .character-art{position:absolute;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;object-fit:contain;object-position:center}
 /* One moving body keeps the base portrait and replacement canvas aligned. */
 #mangaStage .character-body{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 100%;animation:portraitBreathe 3.6s ease-in-out -.35s infinite}
@@ -47,14 +47,14 @@ body,#game{background:#f7f5ee;color:#141414}
 /* CMD_MOTION: the command zone sits behind the real scene, as in the author demo. */
 #mangaStage #commandWindows{position:absolute;inset:0;z-index:auto;pointer-events:none;transform:none;opacity:1}
 #mangaStage .command-window{position:absolute;inset:auto;border:0;background:none;box-shadow:none;clip-path:none;padding:0;max-height:none;overflow:visible;color:#141414;transform:none}
-#mangaStage #commandMain{left:1462px;top:142px;width:418px;height:500px;z-index:var(--command-base-z,13)}
-#mangaStage #commandDetail{left:1462px;top:162px;width:418px;height:650px;z-index:13;max-height:none;overflow:visible}
+#mangaStage #commandMain{left:1542px;top:182px;width:324px;height:500px;z-index:var(--command-base-z,13)}
+#mangaStage #commandDetail{left:1542px;top:202px;width:324px;height:650px;z-index:13;max-height:none;overflow:visible}
 #mangaStage #commandHeading{display:none}
-#mangaStage #commandTitle{position:absolute;left:1484px;top:79px;white-space:nowrap;line-height:1;margin:0;padding:0;height:auto;pointer-events:none;border:0;z-index:13}
+#mangaStage #commandTitle{position:absolute;left:1564px;top:119px;white-space:nowrap;line-height:1;margin:0;padding:0;height:auto;pointer-events:none;border:0;z-index:13}
 #mangaStage #commandTitle::before,.command-footer{display:none}
 #mangaStage .command-heading-stamp,#game #mangaStage #commandChildren .command-back{color:#2c5d9f;border:3px solid #2c5d9f;font:900 24px var(--font-head);letter-spacing:.16em;padding:3px 7px 4px 11px;filter:url(#ink);mix-blend-mode:multiply;background:none!important;box-shadow:none;white-space:nowrap}
 #mangaStage .command-heading-stamp{display:inline-flex;align-items:center;transform:rotate(-3deg)}
-#mangaStage #commandRoots,#mangaStage #commandChildren,#mangaStage #commandChildren.many-targets{display:block;position:relative;height:500px;width:418px;padding:0;margin:0;overflow:visible}
+#mangaStage #commandRoots,#mangaStage #commandChildren,#mangaStage #commandChildren.many-targets{display:block;position:relative;height:500px;width:324px;padding:0;margin:0;overflow:visible}
 #game #mangaStage #commandRoots button,#game #mangaStage #commandChildren button{position:absolute;display:flex;align-items:center;gap:4px;width:auto;height:62px;min-height:62px!important;min-width:0;margin:0!important;padding:0!important;border:0;background:none!important;box-shadow:none;cursor:pointer;color:#141414;transform-origin:0% 50%;white-space:nowrap;pointer-events:auto;letter-spacing:0;text-align:left;transition:none}
 #game #mangaStage #commandRoots button{left:24px;top:0}
 #game #mangaStage #commandRoots button:nth-child(2){left:36px;top:74px}
@@ -164,7 +164,7 @@ body,#game{background:#f7f5ee;color:#141414}
 
 
 /* Room occupants stand behind the regular cast. */
-#game #mangaStage .room-occupant{left:calc(1475px + var(--extra-x))!important;top:calc(592px + var(--extra-y))!important}
+#game #mangaStage .room-occupant{left:calc(1555px + var(--extra-x))!important;top:calc(592px + var(--extra-y))!important}
 #game #mangaStage #characterStage .room-occupant{opacity:0!important;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
 #game #mangaStage #characterStage .room-occupant.in-room{opacity:1!important;visibility:visible;transition:opacity .24s}
 #mangaStage #nakakoCard .character-body{animation-duration:3.9s;animation-delay:-1.3s}

@@ -49,8 +49,8 @@ async function checkCast(page, ids, speaker) {
   assert.equal(actor.shade,`brightness(${!speaker||speaker===actor.id?1:.62})`);
   assert.match(actor.outline,/drop-shadow\(rgb\(255, 255, 255\)/);
  }
- assert.equal(cast.find(actor=>actor.id==='saiji').left,1120);
- if(ids.includes('nakako'))assert.equal(cast.find(actor=>actor.id==='nakako').left,1475);
+ assert.equal(cast.find(actor=>actor.id==='saiji').left,1200);
+ if(ids.includes('nakako'))assert.equal(cast.find(actor=>actor.id==='nakako').left,1555);
 }
 async function listShot(page, file, expected) {
  const data=await page.evaluate(() => {

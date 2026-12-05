@@ -16,7 +16,7 @@ function commandAnimate(el,frames,duration,delay=0,name=''){
  const a=el.animate(frames,{duration,delay,fill:'both'});a.id='command-motion-'+name;return a.finished.catch(()=>{});
 }
 function animateCommandRows(box,name,duration,start,stagger){
- const extra=box==='commandRoots'?Math.max(0,parseFloat(mangaStage.style.getPropertyValue('--extra-x'))-($('scene').offsetWidth-1398)):0;
+ const extra=box==='commandRoots'?Math.max(0,parseFloat(mangaStage.style.getPropertyValue('--extra-x'))-($('scene').offsetWidth-1478)):0;
  return Promise.all([...$(box).children].map((el,i)=>{
   if(commandReduced()&&name==='baseIn')el.style.transform='';
   if(name==='baseIn')el.classList.remove('on');
@@ -47,7 +47,7 @@ function cutoutCommand(button,text,styles,index){
 }
 function layoutCommandCutouts(){
  const rows=[...$('commandChildren').querySelectorAll('button:not(.command-back)')],n=rows.length,step=n>6?Math.min(74,470/(n-1)):74,jit=[10,24,4,18,12,28,8,20];
- rows.forEach((b,i)=>{b.style.left=(20+jit[i%8])+'px';b.style.top=(i*step)+'px';const ink=b.querySelector('.command-ink');if(!ink)return;const width=ink.offsetWidth,fit=Math.min(1,(418-20-jit[i%8]-12)/(Math.max(1,width)*1.28));b.style.setProperty('--cutout-fit',fit);b.style.width=(width*fit)+'px';b.querySelector('.command-discovery').style.width=(width*fit)+'px'});
+ rows.forEach((b,i)=>{b.style.left=(20+jit[i%8])+'px';b.style.top=(i*step)+'px';const ink=b.querySelector('.command-ink');if(!ink)return;const width=ink.offsetWidth,fit=Math.min(1,(324-20-jit[i%8]-6)/(Math.max(1,width)*1.28));b.style.setProperty('--cutout-fit',fit);b.style.width=(width*fit)+'px';b.querySelector('.command-discovery').style.width=(width*fit)+'px'});
  const back=$('commandChildren').querySelector('.command-back');if(back){back.style.left='34px';back.style.top=(n*step+16)+'px'}
  $('commandChildren').style.height=(n*step+70)+'px';
 }
