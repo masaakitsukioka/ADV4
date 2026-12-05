@@ -80,6 +80,7 @@ function resumeMangaDeduction(step){
  buildDeduction();scheduleDeduceMarks();
 }
 function nextMangaQuestion(after){
+ playSE('deduceNext');
  if(presentationReduced()){after();return}const token=deduceVisualGeneration;state.mode='deduction-transition';deduceStage.classList.add('deduce-question-out');deduceStage.classList.toggle('deduce-new-intensity',state.deductionStep===2);refreshDeduceSide();scheduleDeduceMarks();
  setTimeout(()=>{if(token!==deduceVisualGeneration)return;deduceStage.classList.remove('deduce-question-out');deduceStage.classList.add('deduce-question-in');after();state.mode='deduction-transition';for(const b of $('panelBody').querySelectorAll('button'))b.disabled=true},450);
  setTimeout(()=>{if(token!==deduceVisualGeneration)return;deduceStage.classList.remove('deduce-question-in','deduce-new-intensity');state.mode='deduction';for(const b of $('panelBody').querySelectorAll('button'))b.disabled=false;scheduleDeduceMarks()},1000);
@@ -89,7 +90,7 @@ correctPresentation=function(solved,after){
  for(const letter of (solved?['解','明','!']:['正','解','!'])){const span=document.createElement('span');span.textContent=letter;$('resultText').appendChild(span)}
  result.setAttribute('aria-label',solved?'解明！':'正解！');
  result.classList.toggle('solved',solved);result.classList.remove('hidden','result-out');result.classList.add('result-in');deduceStage.classList.add(solved?'deduce-finish':'deduce-correct');
- if(!solved)playSE('deduceCorrect');
+ playSE(solved?'deduceSolved':'deduceCorrect');
  const finish=()=>{if(token!==presentationGeneration)return;result.classList.add('hidden');result.classList.remove('result-in');deduceStage.classList.remove('deduce-correct');if(solved){deduceVisualFinished=true;deduceStage.classList.remove('deduce-active','deduce-intro','deduce-finish');deduceStage.classList.add('deduce-resolved');window.SaikachiBgm?.resolved();tone.removeAttribute('src');tone.dataset.status='idle';refreshDeduceSide();scheduleDeduceMarks();$('panel').classList.add('hidden');$('panel').dataset.visibilityTarget='hidden'}after()};
  if(presentationReduced()){setTimeout(finish,solved?solvedTiming.hold:180);return}
  if(solved){setTimeout(()=>{if(token===presentationGeneration)result.classList.add('result-out')},solvedTiming.reveal+solvedTiming.hold);setTimeout(finish,solvedTiming.reveal+solvedTiming.hold+solvedTiming.fade)}else setTimeout(finish,1550);

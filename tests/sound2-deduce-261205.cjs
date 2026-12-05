@@ -150,7 +150,7 @@ async function checkColors(page){
  assert(chroma.portrait>80&&chroma.scene<15,JSON.stringify(chroma));
 }
 
-async function checkDeduction(page){
+async function checkDeductionFallback(page){
  await clear(page);
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.evaluate(()=>{state.flags.okaboChecked=true;startDeduction()});
@@ -182,6 +182,6 @@ run(async page=>{
  await checkTyping(page);
  await checkCommands(page);
  await checkMail(page);
- await checkDeduction(page);
- console.log('PASS: narration, gain, manual advance, control exclusion, discovery, command and mail sounds, deduction timing and color');
+ await checkDeductionFallback(page);
+ console.log('PASS: narration, gain, manual advance, control exclusion, discovery, command and mail sounds, deduction fallback timing and color');
 },{viewport:{width:1280,height:720},motion:'reduce'}).catch(error=>{console.error(error);process.exitCode=1});

@@ -124,7 +124,7 @@ function buildDeduction(){
  const q=questions[state.deductionStep];
  if(q.lead)deductionMessage(q.lead);else{closeDialogueLayer();state.dialogue=[];state.lineIndex=0;state.afterDialogue=null}
  const status=note('','answer-status');status.setAttribute('role','status');
- const wrong=()=>{state.errors++;deductionMessage('もう一度、手がかりを思い出してみよう。'+(state.errors>=2?' '+q.hint:''))};
+ const wrong=()=>{state.errors++;playSE('deduceWrong');deductionMessage('もう一度、手がかりを思い出してみよう。'+(state.errors>=2?' '+q.hint:''))};
  const correct=()=>{
   if(state.mode!=='deduction')return;
   state.errors=0;

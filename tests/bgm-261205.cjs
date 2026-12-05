@@ -27,7 +27,7 @@ async function run(){
   const page=await browser.newPage({viewport:{width:1280,height:720},reducedMotion:'reduce'});
   const errors=[],requests=[];
   page.on('pageerror',error=>errors.push(error.message));
-  page.on('request',request=>{if(request.url().includes('/assets/audio/'))requests.push(request.url())});
+  page.on('request',request=>{if(/\/assets\/audio\/bgm[^/]*$/.test(request.url()))requests.push(request.url())});
   await page.addInitScript(()=>{
    const records=window.bgmRecords=[];
    const start=AudioBufferSourceNode.prototype.start;

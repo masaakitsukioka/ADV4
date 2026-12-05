@@ -42,34 +42,14 @@ window.SaikachiBgm=(()=>{
   }
   return 0;
  }
- async function fetchOK(url){
-  const response=await fetch(url);
-  if(!response.ok)throw new Error(url+' ('+response.status+')');
-  return response;
- }
- async function decodeTrack(audio,bytes){
-  const header=new DataView(bytes);
-  // WebKit 320198: some versions reject AAC in an M4A container without an MP4 brand.
-  const needsFallback=bytes.byteLength>=16&&header.getUint32(4)===0x66747970&&header.getUint32(8)===0x4d344120;
-  if(!needsFallback)return audio.decodeAudioData(bytes);
-  try{
-   // decodeAudioData takes ownership of the supplied buffer.
-   return await audio.decodeAudioData(bytes.slice(0));
-  }catch(error){
-   if(error.name!=='EncodingError')throw error;
-   // Change only the decoder's in-memory container hint. AAC data and files are untouched.
-   header.setUint32(8,0x6d703432); // mp42
-   return audio.decodeAudioData(bytes);
-  }
- }
  async function load(cue,audio){
   try{
-   const tracks=manifest||=await (await fetchOK('assets/audio/bgm.json')).json();
+   const tracks=manifest||=await (await fetchAudioFile('assets/audio/bgm.json')).json();
    if(request!==cue||context!==audio)return;
    const track=tracks[cue.id];
-   const bytes=await (await fetchOK(track.file)).arrayBuffer();
+   const bytes=await (await fetchAudioFile(track.file)).arrayBuffer();
    if(request!==cue||context!==audio)return;
-   const buffer=await decodeTrack(audio,bytes);
+   const buffer=await decodeM4a(audio,bytes);
    const delay=cue.startAfter-performance.now();
    if(delay>0&&request===cue)await new Promise(resolve=>{
     const timer=setTimeout(resolve,delay);

@@ -1,0 +1,9 @@
+{
+  "_note": "推理パートの効果音（ElevenLabs Sound Effects で作者が生成、2026-12-05）。元の WAV は ADV資料/サウンド/効果音/。頭の無音を切り、音量をそろえ、終わりをフェード済み。gain はこのファイルの音を鳴らす時の倍率。",
+  "deduceHit":     {"file": "assets/audio/se/se-deduce-hit.m4a",     "gain": 1.0, "length": 3.00, "source": "Deep_cinematic_impac_#1-1796481311598.wav"},
+  "deduceRiser":   {"file": "assets/audio/se/se-deduce-riser.m4a",   "gain": 1.0, "length": 3.18, "source": "Short_tense_riser,_e_#1-1796481446158.wav"},
+  "deduceNext":    {"file": "assets/audio/se/se-deduce-next.m4a",    "gain": 1.0, "length": 2.68, "source": "Quick_paper_page_tur_#2-1796481577941.wav"},
+  "deduceWrong":   {"file": "assets/audio/se/se-deduce-wrong.m4a",   "gain": 1.0, "length": 1.74, "source": "Wrong_answer_sound_f_#2-1796481965641.wav"},
+  "deduceCorrect": {"file": "assets/audio/se/se-deduce-correct.m4a", "gain": 1.0, "length": 2.47, "source": "Sharp_mystery_stinge_#2-1796481655842.wav"},
+  "deduceSolved":  {"file": "assets/audio/se/se-deduce-solved.m4a",  "gain": 1.0, "length": 4.88, "source": "Big_cinematic_reveal_#2-1796481728149.wav"}
+}
