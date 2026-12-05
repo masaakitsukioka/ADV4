@@ -42,7 +42,7 @@ function fitManga(){
  const width=1478+Math.min(ex,2.15*760-1478),height=760+Math.min(ey,Math.max(0,width/1.7-760)),sceneTop=73+(ey-(height-760))/2;
  for(const [name,value] of Object.entries({'--manga-scale':scale,'--bottom-bleed':(bottom/scale)+'px','--layout-width':W+'px','--layout-height':H+'px','--extra-x':ex+'px','--extra-y':ey+'px','--half-extra-x':(ex/2)+'px','--half-grow':(Math.min(ex,180)/2)+'px','--scene-width':width+'px','--scene-height':height+'px','--scene-top':sceneTop+'px','--message-grow':Math.min(ex,180)+'px'}))mangaStage.style.setProperty(name,value);
  $('game').style.setProperty('--toast-x',(x+w/2)+'px');$('game').style.setProperty('--toast-bottom',(Math.max(0,innerHeight-y-h)+bottom+8)+'px');mangaStage.style.width=W+'px';mangaStage.style.height=H+'px';mangaStage.style.left=(x+horizontal+safeWidth/2)+'px';mangaStage.style.top=(y+top+safeHeight/2)+'px';drawPaperGrid(w,h,horizontal,top,scale);
- renderManga();fitCrowdedCommands();if(typeof positionDeductionPanel==='function')positionDeductionPanel();if(typeof scheduleDeduceMarks==='function')scheduleDeduceMarks();
+ renderManga();layoutMangaChoices();fitCrowdedCommands();if(typeof positionDeductionPanel==='function')positionDeductionPanel();if(typeof scheduleDeduceMarks==='function')scheduleDeduceMarks();
 }
 
 function renderManga(){
@@ -80,7 +80,15 @@ function decorateMangaChoices(){
  const buttons=[...$('dialogueChoices').querySelectorAll('button')];
  function select(button){for(const b of buttons){b.classList.toggle('choice-selected',b===button);b.setAttribute('aria-current',b===button?'true':'false')}}
  for(const [i,b] of buttons.entries()){b.style.setProperty('--choice-turn',[-1.8,1.3,-.7][i%3]+'deg');b.onmouseenter=()=>select(b);b.onfocus=()=>select(b)}
- if(buttons.length){select(buttons[0]);const lineHeight=parseFloat(getComputedStyle($('messageBody')).lineHeight),scale=parseFloat(mangaStage.style.getPropertyValue('--manga-scale'))||1,range=document.createRange();range.selectNodeContents($('line'));$('dialogueChoices').style.top=($('messageBody').offsetTop+Math.max(lineHeight,range.getBoundingClientRect().height/scale)+16)+'px'}
+ if(buttons.length){select(buttons[0]);layoutMangaChoices()}
+}
+function layoutMangaChoices(){
+ const choices=$('dialogueChoices');
+ if(!choices.children.length)return;
+ const body=$('messageBody'),lineHeight=parseFloat(getComputedStyle(body).lineHeight);
+ const scale=parseFloat(mangaStage.style.getPropertyValue('--manga-scale'))||1,range=document.createRange();
+ range.selectNodeContents($('line'));
+ choices.style.top=(body.offsetTop+Math.max(lineHeight,range.getBoundingClientRect().height/scale)+16)+'px';
 }
 function fitCrowdedCommands(){if(typeof layoutCommandCutouts==='function')layoutCommandCutouts()}
 function decorateMangaCommands(enter=false){decorateCommandCutouts(enter)}

@@ -149,7 +149,11 @@ body,#game{background:#f7f5ee;color:#141414}
 /* Preserve the approved FHD values; keep scaled controls and text readable below FHD. */
 #mangaStage #commandChildren p{font-size:max(21px,calc(12.5px / var(--manga-scale)))!important}
 @media(orientation:landscape) and (max-height:460px){
- #mangaStage #messageBody{font-size:max(31px,calc(15px / var(--manga-scale)));height:calc(5.25 * max(31px,calc(15px / var(--manga-scale))));top:calc(1060px - 5.25 * max(31px,calc(15px / var(--manga-scale))))}
+ #mangaStage{
+  --compact-message-font:max(31px,calc(15px / var(--manga-scale)));
+  --compact-message-height:calc(5.25 * var(--compact-message-font));
+ }
+ #mangaStage #messageBody{font-size:var(--compact-message-font);height:var(--compact-message-height)}
 }
 
 

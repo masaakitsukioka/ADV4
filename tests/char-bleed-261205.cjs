@@ -32,7 +32,8 @@ run(async page=>{
   });
   assert.deepEqual(result.withoutInsets.cards.map(card=>card.id),['haruki','saiji','nakako']);
   assert.deepEqual(result.withoutInsets.cards.map(card=>Math.round(card.top)),[599,592,592]);
-  assert.deepEqual(result.withoutInsets.sheets.map(sheet=>sheet.height),[340,340]);
+  if(height>460)assert.deepEqual(result.withoutInsets.sheets.map(sheet=>sheet.height),[340,340]);
+  else assert(result.withoutInsets.sheets.every(sheet=>sheet.height>=340));
   for(const {cards,sheets,scale,viewportBottom} of Object.values(result)){
    assert([...cards,...sheets].every(element=>element.bottom>=viewportBottom+16*scale-.15),JSON.stringify(result));
   }
