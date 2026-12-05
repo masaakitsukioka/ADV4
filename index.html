@@ -447,8 +447,65 @@ function paginateDialogue(lines){
  $('dialogue').classList.toggle('narration',!lines[0]?.[0]);return pages;
 }
 const typingPitches={'ハルキ':880,'サイジ':784};let typingAudio=null,lastTypingSound=0;
-function unlockTypingAudio(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!typingAudio)typingAudio=new Audio();if(typingAudio.state==='suspended')typingAudio.resume().catch(()=>{});}catch(e){}}
-function playTypingSound(speaker,char){if(!textSettings.sound||!speaker||!char||/[\s、。！？,.!?…「」『』・：；]/u.test(char)||!typingAudio||typingAudio.state!=='running')return;const now=typingAudio.currentTime;if(now-lastTypingSound<.06)return;lastTypingSound=now;try{const osc=typingAudio.createOscillator(),gain=typingAudio.createGain();osc.type='triangle';osc.frequency.value=typingPitches[speaker]||typingPitches['ハルキ'];gain.gain.setValueAtTime(.025,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.035);osc.connect(gain);gain.connect(typingAudio.destination);osc.start(now);osc.stop(now+.035)}catch(e){}}
+const audioGestures=['pointerup','touchend','click','keydown'];
+const audioGestureOptions={capture:true,passive:true};
+let audioResumePending=null,audioPrimed=false,audioGesturesArmed=false;
+function setAudioGestures(on){
+ if(on===audioGesturesArmed)return;
+ audioGesturesArmed=on;
+ for(const type of audioGestures){
+  if(on)document.addEventListener(type,onAudioGesture,audioGestureOptions);
+  else document.removeEventListener(type,onAudioGesture,audioGestureOptions);
+ }
+}
+function onAudioGesture(){ensureAudio(true)}
+function syncAudioState(context){
+ if(typingAudio!==context)return;
+ if(context.state!=='running'){setAudioGestures(true);return}
+ setAudioGestures(false);
+ if(audioPrimed)return;
+ try{
+  const source=context.createBufferSource();
+  source.buffer=context.createBuffer(1,1,context.sampleRate);
+  source.connect(context.destination);
+  source.onended=()=>source.disconnect();
+  source.start();
+  audioPrimed=true;
+ }catch(e){}
+}
+function ensureAudio(retry=false){
+ if(document.visibilityState==='hidden')return;
+ try{
+  if(!typingAudio||typingAudio.state==='closed'){
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   if(!Audio)return;
+   // Some browsers expose the session but restrict changes to its type.
+   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+   const context=typingAudio=new Audio();
+   audioResumePending=null;audioPrimed=false;
+   context.addEventListener('statechange',()=>{
+    if(typingAudio!==context)return;
+    syncAudioState(context);
+    if(context.state!=='running'&&context.state!=='closed')ensureAudio();
+   });
+  }
+  const context=typingAudio;
+  syncAudioState(context);
+  if(context.state==='running'||(audioResumePending&&!retry))return;
+  // A resume outside a gesture can stay pending. A later gesture can still unlock it.
+  const pending=Promise.resolve(context.resume());
+  audioResumePending=pending;
+  const settled=()=>{
+   if(audioResumePending===pending)audioResumePending=null;
+   syncAudioState(context);
+  };
+  pending.then(settled,settled);
+ }catch(e){setAudioGestures(true)}
+}
+function restoreAudio(){
+ if(document.visibilityState!=='hidden'&&typingAudio&&typingAudio.state!=='running')ensureAudio(true);
+}
+function playTypingSound(speaker,char){if(!textSettings.sound||!speaker||!char||/[\s、。！？,.!?…「」『』・：；]/u.test(char))return;if(typingAudio?.state!=='running'){ensureAudio();return}const now=typingAudio.currentTime;if(now-lastTypingSound<.06)return;lastTypingSound=now;try{const osc=typingAudio.createOscillator(),gain=typingAudio.createGain();osc.type='triangle';osc.frequency.value=typingPitches[speaker]||typingPitches['ハルキ'];gain.gain.setValueAtTime(.025,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.035);osc.connect(gain);gain.connect(typingAudio.destination);osc.start(now);osc.stop(now+.035)}catch(e){}}
 // Synthesis is isolated here so the same event API can later use authored audio files.
 const SE_SPEC={floor:.0001,steps:{interval:.15,duration:.055,filterQ:.8,endHz:75,filterHz:[1400,1550,1380,1500],noiseGain:[.032,.029,.031,.021],toneHz:[125,135,124,130],toneGain:[.017,.016,.017,.011]},item:{notes:[784,1046.5,1318.5],interval:.13,duration:.22,gain:.028}};
 function renderSE(context,kind,start=context.currentTime){
@@ -458,8 +515,10 @@ function renderSE(context,kind,start=context.currentTime){
   const tone=context.createOscillator(),thump=context.createGain();tone.type='sine';tone.frequency.setValueAtTime(spec.toneHz[i],t);tone.frequency.exponentialRampToValueAtTime(spec.endHz,t+spec.duration);thump.gain.setValueAtTime(spec.toneGain[i],t);thump.gain.exponentialRampToValueAtTime(SE_SPEC.floor,t+spec.duration);tone.connect(thump);thump.connect(context.destination);tone.start(t);tone.stop(t+spec.duration);
  }}else if(kind==='item'){const spec=SE_SPEC.item;spec.notes.forEach((frequency,i)=>{const t=start+i*spec.interval,osc=context.createOscillator(),gain=context.createGain();osc.type='triangle';osc.frequency.setValueAtTime(frequency,t);gain.gain.setValueAtTime(spec.gain,t);gain.gain.exponentialRampToValueAtTime(SE_SPEC.floor,t+spec.duration);osc.connect(gain);gain.connect(context.destination);osc.start(t);osc.stop(t+spec.duration)});}
 }
-function playSE(kind){if(!textSettings.se||!typingAudio||typingAudio.state!=='running')return;try{renderSE(typingAudio,kind)}catch(e){}}
-document.addEventListener('pointerdown',unlockTypingAudio,{once:true});document.addEventListener('keydown',unlockTypingAudio,{once:true});
+function playSE(kind){if(!textSettings.se)return;if(typingAudio?.state!=='running'){ensureAudio();return}try{renderSE(typingAudio,kind)}catch(e){}}
+setAudioGestures(true);
+document.addEventListener('visibilitychange',restoreAudio);
+window.addEventListener('pageshow',restoreAudio);
 function cancelTextTimers(){clearTimeout(typingTimer);clearTimeout(autoTimer);typingTimer=null;autoTimer=null}
 function closeDialogueLayer(){
  $('characterStage').classList.remove('has-speaker');
