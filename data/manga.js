@@ -5,7 +5,15 @@ mangaStage.appendChild($('commandWindows'));
 $('scene').appendChild($('targets')); // Hotspots inherit both cover mapping and the panel rotation.
 $('messageBody').appendChild($('nextMark'));
 $('menuGraphic').src='assets/ui/manga/menu-note.png';
-for(const layer of ['back','front']){const paper=document.createElement('div');paper.className='manga-sheet '+layer;mangaStage.insertBefore(paper,$('dialogue'))}
+for(const layer of ['back','front']){
+ const paper=document.createElement('div');paper.className='manga-sheet '+layer;
+ paper.setAttribute('aria-hidden','true');
+ paper.innerHTML='<div class="manga-sheet-print"><span class="manga-sheet-ruler"></span>'+(layer==='front'?
+  '<span class="manga-sheet-register"></span>'+
+  '<svg class="manga-sheet-work" width="382" height="36"><text y="34">作品名</text><path d="M42 34H382"/></svg>'+
+  '<svg class="manga-sheet-number" width="126" height="36"><text y="34">No.</text><path d="M22 34H126"/></svg>':'')+'</div>';
+ mangaStage.insertBefore(paper,$('dialogue'));
+}
 // Grey placeholders only. Never generate or alter artwork when an asset is missing.
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.classList.add('manga-missing')},true);
 // Measure safe-area insets without drawing a visible element. Keep the landscape stage
