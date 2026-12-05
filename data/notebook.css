@@ -242,7 +242,8 @@
  #notebook #notebookStage #nbBook .set[data-setting="288"]{top:326px!important}
  #notebook #notebookStage #nbBook .set[data-setting="360"]{top:436px!important}
  #notebook #notebookStage #nbBook .set[data-setting="432"]{top:546px!important}
- #notebook #notebookStage #nbBook .settings-note{top:680px!important}
+ #notebook #notebookStage #nbBook .set[data-setting="504"]{top:656px!important}
+ #notebook #notebookStage #nbBook .settings-note{top:780px!important}
  #notebook #notebookStage .keys{font-size:max(20px,calc(12.5px / var(--nb-scale)));letter-spacing:0;bottom:0;line-height:1}
  #notebook #notebookStage .keys b{margin-left:8px;margin-right:3px;padding:1px 4px}
  #notebook #notebookStage #nbBook .lcd .row .u,#notebook #notebookStage #nbBook .lcd .u,#notebook #notebookStage #nbBook .keyhint,#notebook #notebookStage #nbBook .text{font-size:max(22px,calc(12.5px / var(--nb-scale)))}

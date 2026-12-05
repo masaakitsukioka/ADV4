@@ -113,16 +113,19 @@
     }
    }
    if(p.inventory.some(i=>typeof i!=='string'||!items.has(i))||new Set(p.inventory).size!==p.inventory.length)fail();
-   if(!Number.isInteger(settings.textSpeed)||settings.textSpeed<0||settings.textSpeed>3||typeof settings.auto!=='boolean'||(settings.sound!==undefined&&typeof settings.sound!=='boolean')||(settings.se!==undefined&&typeof settings.se!=='boolean'))fail();
+   const deductionStep=p.deductionStep;
+   if(deductionStep!==undefined&&(!flags.okaboChecked||flags.deductionDone||!Number.isInteger(deductionStep)||deductionStep<0||deductionStep>=scenario.questions.length))fail();
+   if(!Number.isInteger(settings.textSpeed)||settings.textSpeed<0||settings.textSpeed>3||typeof settings.auto!=='boolean'||(settings.sound!==undefined&&typeof settings.sound!=='boolean')||(settings.se!==undefined&&typeof settings.se!=='boolean')||(settings.bgm!==undefined&&typeof settings.bgm!=='boolean'))fail();
    return {format:FORMAT,scenarioId:data.scenarioId,saveRevision:data.saveRevision,savedAt:data.savedAt,
-    progress:{recordRevision,room:p.room,flags,inventory:[...p.inventory],visits,completedEvents,examined,listened,commandOrder,commandSeen,notebook:global.SaikachiNotebook.validate(p.notebook,scenario)},
-    settings:{textSpeed:settings.textSpeed,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false}};
+    progress:{recordRevision,room:p.room,...(deductionStep===undefined?{}:{deductionStep}),flags,inventory:[...p.inventory],visits,completedEvents,examined,listened,commandOrder,commandSeen,notebook:global.SaikachiNotebook.validate(p.notebook,scenario)},
+    settings:{textSpeed:settings.textSpeed,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false,bgm:settings.bgm!==false}};
   }
   function snapshot(state,settings){
-   if(!['exploration','menu'].includes(state.mode))throw new Error('会話や推理を終えてから保存してください。');
+   const inDeduction=state.mode==='deduction'&&state.flags.okaboChecked&&!state.flags.deductionDone;
+   if(!inDeduction&&!['exploration','menu'].includes(state.mode))throw new Error('会話や推理を終えてから保存してください。');
    return validate({format:FORMAT,scenarioId:scenario.meta.id,saveRevision:scenario.meta.saveRevision,
-    savedAt:new Date().toISOString(),progress:{recordRevision:2,room:state.room,flags:state.flags,inventory:state.inventory,
-     visits:state.visits,completedEvents:state.completedEvents,examined:state.examined||{},listened:state.listened||{},commandOrder:state.commandOrder||{},commandSeen:state.commandSeen||{},notebook:state.notebook},settings:{textSpeed:settings.index,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false}});
+    savedAt:new Date().toISOString(),progress:{recordRevision:2,room:state.room,...(inDeduction?{deductionStep:state.deductionStep}:{}),flags:state.flags,inventory:state.inventory,
+     visits:state.visits,completedEvents:state.completedEvents,examined:state.examined||{},listened:state.listened||{},commandOrder:state.commandOrder||{},commandSeen:state.commandSeen||{},notebook:state.notebook},settings:{textSpeed:settings.index,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false,bgm:settings.bgm!==false}});
   }
   function key(slot){if(!Number.isInteger(slot)||slot<1||slot>3)throw new Error('保存枠が正しくありません。');return PREFIX+scenario.meta.id+'.'+slot;}
   function raw(slot){

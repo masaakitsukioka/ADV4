@@ -63,14 +63,21 @@ function updateDeduceMarks(){
 }
 const markObserver=new MutationObserver(()=>scheduleDeduceMarks());markObserver.observe($('panel'),{attributes:true,subtree:true,childList:true,attributeFilter:['class','style']});window.addEventListener('resize',()=>{if(deduceStage.classList.contains('manga-ending'))presentMangaEnding();else positionDeductionPanel();scheduleDeduceMarks()});
 function setDeduceTone(){const roomId=state.room,generation=deduceVisualGeneration;tone.dataset.room=roomId;tone.dataset.status='loading';tone.onload=()=>{if(tone.dataset.room!==roomId||generation!==deduceVisualGeneration)return;tone.dataset.status='ready';if(deduceStage.classList.contains('deduce-active'))setSceneBackground(roomId)};tone.onerror=()=>{const path=ASSETS.scenes[roomId]?.background;loadImage(path).then(image=>{if(tone.dataset.room!==roomId||generation!==deduceVisualGeneration)return;if(image)$('scene').style.backgroundImage=`url("${sceneAssetURL(path)}")`;tone.dataset.status='fallback'})};tone.src='assets/backgrounds/'+roomId+'-tone.png';$('scene').dataset.lighting='deduction-off'}
-function resetMangaDeduction(){deduceVisualGeneration++;deduceVisualFinished=false;deduceStage.classList.remove('deduce-intro','deduce-active','deduce-correct','deduce-finish','deduce-question-out','deduce-question-in','deduce-new-intensity','deduce-resolved','manga-ending');$('deduceRedMarks').replaceChildren();side.replaceChildren();$('panel').classList.remove('ending-card','avoid-dialogue','avoid-actor-only');$('panel').style.removeProperty('--pool-inset');$('panel').style.removeProperty('--confirm-indent');$('panel').style.removeProperty('left');$('panel').style.removeProperty('top');$('panel').style.removeProperty('width');$('deductionResult').classList.add('hidden');tone.removeAttribute('src');tone.dataset.status='idle'}
+function resetMangaDeduction(){window.SaikachiBgm?.reset();deduceVisualGeneration++;deduceVisualFinished=false;deduceStage.classList.remove('deduce-intro','deduce-active','deduce-correct','deduce-finish','deduce-question-out','deduce-question-in','deduce-new-intensity','deduce-resolved','manga-ending');$('deduceRedMarks').replaceChildren();side.replaceChildren();$('panel').classList.remove('ending-card','avoid-dialogue','avoid-actor-only');$('panel').style.removeProperty('--pool-inset');$('panel').style.removeProperty('--confirm-indent');$('panel').style.removeProperty('left');$('panel').style.removeProperty('top');$('panel').style.removeProperty('width');$('deductionResult').classList.add('hidden');tone.removeAttribute('src');tone.dataset.status='idle'}
 function beginMangaDeduction(){
  const token=++deduceVisualGeneration;deduceVisualFinished=false;setDeduceTone();refreshDeduceSide();deduceStage.classList.remove('deduce-correct','deduce-finish');
- const reduced=presentationReduced();deduceStage.classList.add('deduce-intro');playSE('deduceIntro',reduced);
+ const reduced=presentationReduced();deduceStage.classList.add('deduce-intro');playSE('deduceIntro',reduced);window.SaikachiBgm?.intro();
  const activate=()=>{if(token!==deduceVisualGeneration)return;deduceStage.classList.add('deduce-active');if(tone.dataset.status==='ready')setSceneBackground(state.room);scheduleDeduceMarks()};
  const build=()=>{if(token!==deduceVisualGeneration)return;buildDeduction();state.mode='deduction-transition';for(const b of $('panelBody').querySelectorAll('button'))b.disabled=true};
  const ready=()=>{if(token!==deduceVisualGeneration)return;state.mode='deduction';if(!reduced&&questions[state.deductionStep].lead)displayLine();for(const b of $('panelBody').querySelectorAll('button'))b.disabled=false;deduceStage.classList.remove('deduce-intro');clearDeductionTransition();scheduleDeduceMarks()};
  if(reduced){activate();build();ready();return}setTimeout(activate,550);setTimeout(build,2850);setTimeout(ready,4000);
+}
+function resumeMangaDeduction(step){
+ deductionActive=true;state.deductionStep=step;state.mode='deduction';
+ if(typeof releaseLighting==='function')releaseLighting();
+ setDeduceTone();deduceStage.classList.add('deduce-active');
+ window.SaikachiBgm?.scene(0.8,true);
+ buildDeduction();scheduleDeduceMarks();
 }
 function nextMangaQuestion(after){
  if(presentationReduced()){after();return}const token=deduceVisualGeneration;state.mode='deduction-transition';deduceStage.classList.add('deduce-question-out');deduceStage.classList.toggle('deduce-new-intensity',state.deductionStep===2);refreshDeduceSide();scheduleDeduceMarks();
@@ -83,6 +90,7 @@ correctPresentation=function(solved,after){
  result.setAttribute('aria-label',solved?'解明！':'正解！');
  result.classList.toggle('solved',solved);result.classList.remove('hidden','result-out');result.classList.add('result-in');deduceStage.classList.add(solved?'deduce-finish':'deduce-correct');
  if(!solved)playSE('deduceCorrect');
+ window.SaikachiBgm?.correct();
  const finish=()=>{if(token!==presentationGeneration)return;result.classList.add('hidden');result.classList.remove('result-in');deduceStage.classList.remove('deduce-correct');if(solved){deduceVisualFinished=true;deduceStage.classList.remove('deduce-active','deduce-intro','deduce-finish');deduceStage.classList.add('deduce-resolved');tone.removeAttribute('src');tone.dataset.status='idle';refreshDeduceSide();scheduleDeduceMarks();$('panel').classList.add('hidden');$('panel').dataset.visibilityTarget='hidden'}after()};
  if(presentationReduced()){setTimeout(finish,solved?solvedTiming.hold:180);return}
  if(solved){setTimeout(()=>{if(token===presentationGeneration)result.classList.add('result-out')},solvedTiming.reveal+solvedTiming.hold);setTimeout(finish,solvedTiming.reveal+solvedTiming.hold+solvedTiming.fade)}else setTimeout(finish,1550);

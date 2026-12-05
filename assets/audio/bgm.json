@@ -1,0 +1,21 @@
+{
+  "_note": "BGM の正本。loopStart/loopEnd はファイル先頭からの秒。音量は -20 LUFS にそろえ済み。元の WAV は ADV資料/サウンド/。",
+  "search": {
+    "file": "assets/audio/bgm-search.m4a",
+    "title": "放課後の調べもの（探索）",
+    "source": "ADV資料/サウンド/After_School_Case_File_2026-12-05T123621.wav（1.297秒から切り出し、-6.9dB）",
+    "bpm": 92,
+    "loopStart": 0.005,
+    "loopEnd": 135.657,
+    "gain": 1.0
+  },
+  "deduce": {
+    "file": "assets/audio/bgm-deduce.m4a",
+    "title": "推理",
+    "source": "ADV資料/サウンド/Hidden_Clue_2026-12-05T124849.wav（先頭から、-0.4dB）",
+    "bpm": 100,
+    "loopStart": 0.0,
+    "loopEnd": 115.2,
+    "gain": 1.0
+  }
+}
