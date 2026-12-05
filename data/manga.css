@@ -214,7 +214,7 @@ body,#game{background:#f7f5ee;color:#141414}
 
 
 /* Room occupants stand behind the regular cast. */
-#game #mangaStage .room-occupant{left:calc(1555px + var(--extra-x))!important;top:calc(592px + var(--extra-y))!important}
+#game #mangaStage .room-occupant{left:calc(1555px + var(--extra-x))!important}
 #game #mangaStage #characterStage .room-occupant{opacity:0!important;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
 #game #mangaStage #characterStage .room-occupant.in-room{opacity:1!important;visibility:visible;transition:opacity .24s}
 #mangaStage #nakakoCard .character-body{animation-duration:3.9s;animation-delay:-1.3s}

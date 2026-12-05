@@ -8,10 +8,20 @@
 #mangaStage #scene{top:var(--scene-top);width:var(--scene-width);height:var(--scene-height)}
 #mangaStage #menu{left:calc(1598px + var(--extra-x));top:18px}
 #game #mangaStage #characterStage{width:var(--layout-width)!important;height:var(--layout-height)!important}
-#game #mangaStage .character-card{top:calc(599px + var(--extra-y))!important}
-#game #mangaStage #saijiCard{left:calc(1200px + var(--extra-x))!important;top:calc(592px + var(--extra-y))!important}
-#mangaStage .manga-sheet.back{width:calc(1760px + var(--extra-x));top:calc(812px + var(--extra-y))}
-#mangaStage .manga-sheet.front{width:calc(1770px + var(--extra-x));top:calc(847px + var(--extra-y))}
+#game #mangaStage .character-card{top:calc(599px + var(--extra-y) + max(0px, var(--bottom-bleed,0px) - 34px))!important}
+#game #mangaStage :is(#saijiCard,.room-occupant){top:calc(592px + var(--extra-y) + max(0px, var(--bottom-bleed,0px) - 27px))!important}
+#game #mangaStage #saijiCard{left:calc(1200px + var(--extra-x))!important}
+/* Allow for the higher bottom corner of each rotated sheet. */
+#mangaStage .manga-sheet.back{
+ --sheet-width:calc(1760px + var(--extra-x));
+ width:var(--sheet-width);top:calc(812px + var(--extra-y));
+ height:max(340px,calc((284px + var(--bottom-bleed,0px) + var(--sheet-width) * sin(2.2deg) / 2) / cos(2.2deg)));
+}
+#mangaStage .manga-sheet.front{
+ --sheet-width:calc(1770px + var(--extra-x));
+ width:var(--sheet-width);top:calc(847px + var(--extra-y));
+ height:max(340px,calc((249px + var(--bottom-bleed,0px) + var(--sheet-width) * sin(1deg) / 2) / cos(1deg)));
+}
 #mangaStage .dialogue,#mangaStage .dialogue.open,#mangaStage .dialogue.narration{width:var(--layout-width);height:var(--layout-height)}
 #mangaStage .speaker{left:calc(302px + var(--half-extra-x) - var(--half-grow));top:calc(785px + var(--extra-y))}
 #mangaStage #messageBody{left:calc(398px + var(--half-extra-x) - var(--half-grow));top:calc(869px + var(--extra-y));width:calc(742px + var(--message-grow))}
