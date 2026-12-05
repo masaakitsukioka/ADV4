@@ -1,6 +1,6 @@
 'use strict';
 const BGM_GAIN=0.55;
-const BGM_TRACKS={title:null,search:'search',deduce:'deduce',resolved:null};
+const BGM_TRACKS={title:'title',search:'search',deduce:'deduce',resolved:null};
 window.SaikachiBgm=(()=>{
  let context,master,manifest,playing,retiring,loading,request,applied,visible;
  let deductionCue=null,introUntil=0,menuTrack=null;
@@ -77,7 +77,7 @@ window.SaikachiBgm=(()=>{
    });
    cue.cancelWait=null;
    if(request!==cue||context!==audio)return;
-   const offset=offsetOf(buffer);
+   const offset=track.offset??offsetOf(buffer);
    const source=audio.createBufferSource(),gain=audio.createGain();
    source.buffer=buffer;
    source.loop=true;

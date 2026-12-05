@@ -1,5 +1,5 @@
 {
-  "_note": "BGM の正本。loopStart/loopEnd はファイル先頭からの秒。音量は -20 LUFS にそろえ済み。元の WAV は ADV資料/サウンド/。",
+  "_note": "BGM の正本。loopStart/loopEnd はファイル先頭からの秒。探索・推理は -20 LUFS、タイトルは会話がないので -18 LUFS。元の WAV は ADV資料/サウンド/。",
   "search": {
     "file": "assets/audio/bgm-search.m4a",
     "title": "放課後の調べもの（探索）",
@@ -17,5 +17,16 @@
     "loopStart": 0.0,
     "loopEnd": 115.2,
     "gain": 1.0
+  },
+  "title": {
+    "file": "assets/audio/bgm-title.m4a",
+    "title": "メインテーマ「七ツノ肖像」（タイトル）",
+    "source": "ADV資料/サウンド/Portraits_in_the_Dark_Hall_2026-12-05T130123.wav（0.6〜178.6秒、-4.9dB、終わり1.5秒フェード、後ろに無音を足した）",
+    "bpm": 84,
+    "loopStart": 0.0,
+    "loopEnd": 180.5,
+    "offset": 0,
+    "gain": 1.0,
+    "_loop": "展開のある1曲。178秒で曲が終わり、2.5秒の無音のあと頭に戻る（無音はファイルに入れてあるので、ほかの曲と同じループのしくみでよい）"
   }
 }

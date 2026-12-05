@@ -62,16 +62,28 @@ async function run(){
    };
   });
   await page.goto(url);
+  await page.getByRole('button',{name:'最初から',exact:true}).waitFor();
+  assert.deepEqual(requests,[]);
+  await page.locator('#openingTitle').click();
+  await page.waitForFunction(()=>bgmRecords.length===1);
+  const titleLoop=await page.evaluate(()=>{const {start,end,offset}=bgmRecords[0];return [start,end,offset]});
+  assertLoop(titleLoop,0,180.5,false);
   await page.getByRole('button',{name:'途中から',exact:true}).click();
   await page.getByRole('button',{name:'タイトルにもどる',exact:true}).click();
   await page.getByRole('button',{name:'最初から',exact:true}).click();
-  assert.deepEqual(requests,[]);
+  assert.equal(await page.evaluate(()=>bgmRecords.length),1);
   await page.evaluate(()=>{
    textSettings.index=3;
    for(let i=0;i<3;i++)advanceOpening();
    for(let i=0;i<300&&state.mode==='dialogue';i++)advance();
   });
-  await page.waitForFunction(()=>bgmRecords.length===1);
+  await page.waitForFunction(()=>bgmRecords.length===2);
+  const crossfade=await page.evaluate(()=>{
+   const title=bgmRecords.shift();
+   const search=bgmRecords[0];
+   return [title.stops[0],bgmRamps.get(search.output).at(-1).at-search.when];
+  });
+  for(const seconds of crossfade)assert(Math.abs(seconds-0.8)<0.02);
   assertLoop(await page.evaluate(()=>{const {start,end,offset}=bgmRecords[0];return [start,end,offset]}),0.005,135.657,engine===webkit);
   await page.evaluate(()=>{
    say([['ハルキ','会話テスト']]);
@@ -141,6 +153,11 @@ async function run(){
   });
   assert.deepEqual([visibility.hidden,visibility.shown],[0,0.55]);
   assert(Math.abs(visibility.out-0.2)<0.02&&Math.abs(visibility.in-0.5)<0.02);
+  await page.evaluate(()=>{restoreSave(Saves.read(2));showTitle()});
+  const requestsBefore=requests.length;
+  await page.locator('#openingTitle').click();
+  assert.deepEqual(await page.evaluate(()=>[textSettings.bgm,bgmRecords.length]),[false,5]);
+  assert.equal(requests.length,requestsBefore);
   assert.deepEqual(errors,[]);
 
   const failed=await browser.newPage({reducedMotion:'reduce'});
@@ -149,7 +166,7 @@ async function run(){
   await start(failed);
   await warning;
   assert.equal(await failed.evaluate(()=>{say([['ハルキ','続行テスト']]);return state.mode}),'dialogue');
-  console.log('PASS '+engine.name()+': real AAC loops, persistent exploration music, deduction timing, correct fade, saved BGM settings, visibility and failed fetch');
+  console.log('PASS '+engine.name()+': title and real AAC loops, crossfade, persistent exploration music, deduction timing, correct fade, saved BGM settings, visibility and failed fetch');
  }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1});
