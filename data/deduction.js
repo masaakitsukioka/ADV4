@@ -90,8 +90,7 @@ correctPresentation=function(solved,after){
  result.setAttribute('aria-label',solved?'解明！':'正解！');
  result.classList.toggle('solved',solved);result.classList.remove('hidden','result-out');result.classList.add('result-in');deduceStage.classList.add(solved?'deduce-finish':'deduce-correct');
  if(!solved)playSE('deduceCorrect');
- window.SaikachiBgm?.correct();
- const finish=()=>{if(token!==presentationGeneration)return;result.classList.add('hidden');result.classList.remove('result-in');deduceStage.classList.remove('deduce-correct');if(solved){deduceVisualFinished=true;deduceStage.classList.remove('deduce-active','deduce-intro','deduce-finish');deduceStage.classList.add('deduce-resolved');tone.removeAttribute('src');tone.dataset.status='idle';refreshDeduceSide();scheduleDeduceMarks();$('panel').classList.add('hidden');$('panel').dataset.visibilityTarget='hidden'}after()};
+ const finish=()=>{if(token!==presentationGeneration)return;result.classList.add('hidden');result.classList.remove('result-in');deduceStage.classList.remove('deduce-correct');if(solved){deduceVisualFinished=true;deduceStage.classList.remove('deduce-active','deduce-intro','deduce-finish');deduceStage.classList.add('deduce-resolved');window.SaikachiBgm?.resolved();tone.removeAttribute('src');tone.dataset.status='idle';refreshDeduceSide();scheduleDeduceMarks();$('panel').classList.add('hidden');$('panel').dataset.visibilityTarget='hidden'}after()};
  if(presentationReduced()){setTimeout(finish,solved?solvedTiming.hold:180);return}
  if(solved){setTimeout(()=>{if(token===presentationGeneration)result.classList.add('result-out')},solvedTiming.reveal+solvedTiming.hold);setTimeout(finish,solvedTiming.reveal+solvedTiming.hold+solvedTiming.fade)}else setTimeout(finish,1550);
 };

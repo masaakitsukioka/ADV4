@@ -125,8 +125,7 @@ window.SaikachiBgm=(()=>{
   if(game.classList.contains('ending-screen')||$('mangaStage').classList.contains('deduce-resolved')){
    id=BGM_TRACKS.resolved;
   }else if(typeof deductionActive!=='undefined'&&deductionActive){
-   if(deductionCue==='correct')id=null;
-   else if(deductionCue==='active'||state.mode==='deduction')id=BGM_TRACKS.deduce;
+   if(deductionCue==='active'||$('mangaStage').classList.contains('deduce-active')||state.mode==='deduction')id=BGM_TRACKS.deduce;
    else return; // The intro hook follows the first transition render.
   }else if(state.mode==='menu'){
    id=menuTrack;
@@ -176,10 +175,6 @@ window.SaikachiBgm=(()=>{
    introUntil=performance.now()+2400;
    scene(1);
   },
-  correct(){
-   reset();
-   deductionCue='correct';
-   scene(1.2);
-  }
+  resolved(){scene(1.5)}
  };
 })();

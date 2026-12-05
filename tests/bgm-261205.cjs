@@ -107,16 +107,61 @@ async function run(){
   assertLoop(timing.loop,0,115.2,engine===webkit);
   assert(Math.abs(timing.fade-1)<0.02);
 
-  await page.evaluate(()=>{
-   window.deductionSave=Saves.snapshot(state,textSettings);
-   $('panelBody').querySelectorAll('.deduction-choice')[questions[0].correct].click();
+  const assertDeducePlaying=async count=>{
+   const playback=await page.evaluate(()=>{
+    const deduce=bgmRecords.at(-1);
+    return [bgmRecords.length,deduce.stops,bgmRamps.get(deduce.output).length];
+   });
+   assert.deepEqual(playback,[count,[],1]);
+  };
+  const answer=()=>page.evaluate(()=>{
+   const q=questions[state.deductionStep];
+   if(q.type==='compose'){
+    q.groups.forEach((group,i)=>{
+     $('panelBody').querySelectorAll('.answer-slot')[i].click();
+     Array.from($('panelBody').querySelectorAll('.answer-option'))
+      .find(button=>button.textContent===group.opts[group.correct]).click();
+    });
+    $('panelBody').querySelector('.answer-confirm').click();
+   }else{
+    $('panelBody').querySelectorAll('.deduction-choice')[q.correct].click();
+   }
   });
-  const stop=await page.evaluate(()=>bgmRecords[1].stops[0]);
-  assert(stop>=1.19&&stop<=1.21);
+  const nextQuestion=async step=>{
+   await page.waitForFunction(()=>state.mode==='dialogue');
+   await page.evaluate(()=>{while(state.mode==='dialogue')advance()});
+   await page.waitForFunction(step=>state.mode==='deduction'&&state.deductionStep===step,step);
+  };
+  await page.evaluate(()=>{window.deductionSave=Saves.snapshot(state,textSettings)});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await answer();
+  await assertDeducePlaying(2);
+  await nextQuestion(1);
+  await assertDeducePlaying(2);
+  await answer();
+  await assertDeducePlaying(2);
+  await nextQuestion(2);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const lastQuestion=await page.evaluate(()=>questions.length-1);
+  for(let step=2;step<lastQuestion;step++){
+   await answer();
+   await nextQuestion(step+1);
+   await assertDeducePlaying(2);
+  }
+  await answer();
+  await assertDeducePlaying(2);
+  await page.waitForFunction(()=>$('mangaStage').classList.contains('deduce-resolved'));
+  const stops=await page.evaluate(()=>bgmRecords[1].stops);
+  assert.equal(stops.length,1);
+  assert(Math.abs(stops[0]-1.5)<0.02);
   await page.evaluate(()=>restoreSave(deductionSave));
   await page.waitForFunction(()=>bgmRecords.length===3);
   assert.equal(await page.evaluate(()=>state.mode),'deduction');
   assertLoop(await page.evaluate(()=>{const {start,end,offset}=bgmRecords[2];return [start,end,offset]}),0,115.2,engine===webkit);
+
+  await answer();
+  await nextQuestion(1);
+  await assertDeducePlaying(3);
 
   await page.evaluate(()=>{
    window.explorationSave=Saves.snapshot({...state,mode:'exploration'},textSettings);
@@ -166,7 +211,7 @@ async function run(){
   await start(failed);
   await warning;
   assert.equal(await failed.evaluate(()=>{say([['ハルキ','続行テスト']]);return state.mode}),'dialogue');
-  console.log('PASS '+engine.name()+': title and real AAC loops, crossfade, persistent exploration music, deduction timing, correct fade, saved BGM settings, visibility and failed fetch');
+  console.log('PASS '+engine.name()+': title and real AAC loops, crossfade, persistent exploration music, deduction timing, continuous deduction and resolution fade, saved BGM settings, visibility and failed fetch');
  }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1});
