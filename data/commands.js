@@ -89,17 +89,23 @@ function markNewCommandPapers(box,scope,entries,enter){
  const seen=state.commandSeen[scope]??=[];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const keys=new Set(pending.map(entry=>entry.key));
+ let sounded=false;
+ const markSeen=key=>{
+  if(seen.includes(key))return;
+  seen.push(key);
+  if(!sounded){sounded=true;playSE('newCommand')}
+ };
  for(const button of box.children){
   const key=button.dataset.entryKey;
   if(!keys.has(key)||seen.includes(key)||button.classList.contains('new-command-paper'))continue;
-  if(reduced||typeof decorateMangaCommands!=='function'){seen.push(key);continue}
+  if(reduced||typeof decorateMangaCommands!=='function'){markSeen(key);continue}
   button.style.setProperty('--regular-papers-duration',(enter?160+entries.length*55+540:0)+'ms');
   button.classList.add('new-command-paper');
   const effects=document.createElement('span');
   effects.className='new-command-effects';effects.setAttribute('aria-hidden','true');
   button.appendChild(effects);
   button.onanimationstart=event=>{
-   if(event.animationName==='newCommandPaper'&&state.mode==='exploration'&&!seen.includes(key))seen.push(key);
+   if(event.animationName==='newCommandPaper'&&state.mode==='exploration')markSeen(key);
   };
   button.onanimationend=event=>{
    if(event.animationName!=='newCommandMarker')return;
@@ -151,7 +157,7 @@ function searchPerson(person){
  commandSpeak(lines);
 }
 function chooseCommand(kind,focusFirst=true){
- if(state.mode!=='exploration'||(typeof commandMotion!=='undefined'&&commandMotion.busy))return;
+ if(!commandCanClick())return;
  commandSelection=null;
  if(kind==='chat'){randomConversation();return}
  if(kind==='search'&&!commandPeople().length){renderCommands();commandSpeak([['','まだ探す相手がいない。']]);return}
@@ -192,9 +198,12 @@ function renderCommandsContent(){
  const selectedKey=box.querySelector?.('.paper-selected')?.dataset.entryKey,context=JSON.stringify([state.room,commandSelection]),enter=context!==commandListContext;
  commandListKey=key;commandListContext=context;box.replaceChildren();box.classList.toggle('many-targets',entries.length>5);
  if(!entries.length){commandSelection=null;commandListKey=null;commandListContext=null;showWindow('commandDetail',false);if(typeof decorateMangaCommands==='function')decorateMangaCommands();return}
- for(const entry of entries){const b=document.createElement('button');b.type='button';b.textContent=entry.label;b.dataset.entryKey=entry.key;if(b.dataset.entryKey===selectedKey)b.classList.add('paper-selected');if(entry.id){b.dataset.target=entry.id;b.dataset.itemLabel=entry.label;}if(entry.listenKey){b.dataset.listenKey=entry.listenKey;b.dataset.listenIndex=entry.listenIndex;}b.onclick=()=>{if(state.mode!=='exploration')return;if(typeof closeCommandMotion==='function')return closeCommandMotion(entry,b);entry.run()};box.appendChild(b)}
- const back=document.createElement('button');back.type='button';back.className='command-back';back.textContent='もどる';back.onclick=()=>{if(typeof closeCommandMotion==='function')return closeCommandMotion();commandSelection=null;renderCommands();$('commandRoots').querySelector('button')?.focus()};box.appendChild(back);$('commandDetail').style.setProperty?.('--command-count',entries.length+1);markNewCommandPapers(box,scope,entries,enter);if(typeof decorateMangaCommands==='function'){decorateMangaCommands(enter);return}if(window.innerHeight){const available=window.innerHeight-$('commandDetail').getBoundingClientRect().top-90;const row=Math.max(20,Math.min(42,available/(entries.length+1)));$('commandDetail').style.setProperty('--command-row',row+'px');$('commandDetail').style.setProperty('--command-font',Math.min(17,row*.53,$('commandDetail').getBoundingClientRect().width/15)+'px')}
+ for(const entry of entries){const b=document.createElement('button');b.type='button';b.textContent=entry.label;b.dataset.entryKey=entry.key;if(b.dataset.entryKey===selectedKey)b.classList.add('paper-selected');if(entry.id){b.dataset.target=entry.id;b.dataset.itemLabel=entry.label;}if(entry.listenKey){b.dataset.listenKey=entry.listenKey;b.dataset.listenIndex=entry.listenIndex;}b.onclick=()=>{if(!commandCanClick())return;playSE('commandClick');if(typeof closeCommandMotion==='function')return closeCommandMotion(entry,b);entry.run()};box.appendChild(b)}
+ const back=document.createElement('button');back.type='button';back.className='command-back';back.textContent='もどる';back.onclick=()=>{if(!commandCanClick())return;playSE('commandClick');if(typeof closeCommandMotion==='function')return closeCommandMotion();commandSelection=null;renderCommands();$('commandRoots').querySelector('button')?.focus()};box.appendChild(back);$('commandDetail').style.setProperty?.('--command-count',entries.length+1);markNewCommandPapers(box,scope,entries,enter);if(typeof decorateMangaCommands==='function'){decorateMangaCommands(enter);return}if(window.innerHeight){const available=window.innerHeight-$('commandDetail').getBoundingClientRect().top-90;const row=Math.max(20,Math.min(42,available/(entries.length+1)));$('commandDetail').style.setProperty('--command-row',row+'px');$('commandDetail').style.setProperty('--command-font',Math.min(17,row*.53,$('commandDetail').getBoundingClientRect().width/15)+'px')}
+}
+function commandCanClick(){
+ return state.mode==='exploration'&&(typeof commandMotion==='undefined'||!commandMotion.busy);
 }
 for(const [kind,label] of [['move','移動'],['listen','聞く'],['investigate','調べる'],['search','探す'],['show','見せる'],['chat','会話']]){
- const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.command=kind;b.setAttribute('aria-controls','commandDetail');b.onclick=event=>chooseCommand(kind,!event||event.detail===0);$('commandRoots').appendChild(b);
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.command=kind;b.setAttribute('aria-controls','commandDetail');b.onclick=event=>{if(!commandCanClick())return;playSE('commandClick');return chooseCommand(kind,!event||event.detail===0)};$('commandRoots').appendChild(b);
 }

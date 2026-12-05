@@ -66,7 +66,7 @@ function setDeduceTone(){const roomId=state.room,generation=deduceVisualGenerati
 function resetMangaDeduction(){deduceVisualGeneration++;deduceVisualFinished=false;deduceStage.classList.remove('deduce-intro','deduce-active','deduce-correct','deduce-finish','deduce-question-out','deduce-question-in','deduce-new-intensity','deduce-resolved','manga-ending');$('deduceRedMarks').replaceChildren();side.replaceChildren();$('panel').classList.remove('ending-card','avoid-dialogue','avoid-actor-only');$('panel').style.removeProperty('--pool-inset');$('panel').style.removeProperty('--confirm-indent');$('panel').style.removeProperty('left');$('panel').style.removeProperty('top');$('panel').style.removeProperty('width');$('deductionResult').classList.add('hidden');tone.removeAttribute('src');tone.dataset.status='idle'}
 function beginMangaDeduction(){
  const token=++deduceVisualGeneration;deduceVisualFinished=false;setDeduceTone();refreshDeduceSide();deduceStage.classList.remove('deduce-correct','deduce-finish');
- const reduced=presentationReduced();deduceStage.classList.add('deduce-intro');
+ const reduced=presentationReduced();deduceStage.classList.add('deduce-intro');playSE('deduceIntro',reduced);
  const activate=()=>{if(token!==deduceVisualGeneration)return;deduceStage.classList.add('deduce-active');if(tone.dataset.status==='ready')setSceneBackground(state.room);scheduleDeduceMarks()};
  const build=()=>{if(token!==deduceVisualGeneration)return;buildDeduction();state.mode='deduction-transition';for(const b of $('panelBody').querySelectorAll('button'))b.disabled=true};
  const ready=()=>{if(token!==deduceVisualGeneration)return;state.mode='deduction';if(!reduced&&questions[state.deductionStep].lead)displayLine();for(const b of $('panelBody').querySelectorAll('button'))b.disabled=false;deduceStage.classList.remove('deduce-intro');clearDeductionTransition();scheduleDeduceMarks()};
@@ -82,6 +82,7 @@ correctPresentation=function(solved,after){
  for(const letter of (solved?['解','明','!']:['正','解','!'])){const span=document.createElement('span');span.textContent=letter;$('resultText').appendChild(span)}
  result.setAttribute('aria-label',solved?'解明！':'正解！');
  result.classList.toggle('solved',solved);result.classList.remove('hidden','result-out');result.classList.add('result-in');deduceStage.classList.add(solved?'deduce-finish':'deduce-correct');
+ if(!solved)playSE('deduceCorrect');
  const finish=()=>{if(token!==presentationGeneration)return;result.classList.add('hidden');result.classList.remove('result-in');deduceStage.classList.remove('deduce-correct');if(solved){deduceVisualFinished=true;deduceStage.classList.remove('deduce-active','deduce-intro','deduce-finish');deduceStage.classList.add('deduce-resolved');tone.removeAttribute('src');tone.dataset.status='idle';refreshDeduceSide();scheduleDeduceMarks();$('panel').classList.add('hidden');$('panel').dataset.visibilityTarget='hidden'}after()};
  if(presentationReduced()){setTimeout(finish,solved?solvedTiming.hold:180);return}
  if(solved){setTimeout(()=>{if(token===presentationGeneration)result.classList.add('result-out')},solvedTiming.reveal+solvedTiming.hold);setTimeout(finish,solvedTiming.reveal+solvedTiming.hold+solvedTiming.fade)}else setTimeout(finish,1550);

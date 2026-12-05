@@ -446,7 +446,8 @@ function paginateDialogue(lines){
  });
  $('dialogue').classList.toggle('narration',!lines[0]?.[0]);return pages;
 }
-const typingPitches={'ハルキ':880,'サイジ':784};let typingAudio=null,lastTypingSound=0;
+const typingPitches={'ハルキ':880,'サイジ':784,'':659},TYPING_GAIN=.056;
+let typingAudio=null,lastTypingSound=0,typingMutedUntil=0;
 const audioGestures=['pointerup','touchend','click','keydown'];
 const audioGestureOptions={capture:true,passive:true};
 let audioResumePending=null,audioPrimed=false,audioGesturesArmed=false;
@@ -482,7 +483,7 @@ function ensureAudio(retry=false){
    // Some browsers expose the session but restrict changes to its type.
    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
    const context=typingAudio=new Audio();
-   audioResumePending=null;audioPrimed=false;
+   audioResumePending=null;audioPrimed=false;lastTypingSound=0;typingMutedUntil=0;
    context.addEventListener('statechange',()=>{
     if(typingAudio!==context)return;
     syncAudioState(context);
@@ -505,17 +506,92 @@ function ensureAudio(retry=false){
 function restoreAudio(){
  if(document.visibilityState!=='hidden'&&typingAudio&&typingAudio.state!=='running')ensureAudio(true);
 }
-function playTypingSound(speaker,char){if(!textSettings.sound||!speaker||!char||/[\s、。！？,.!?…「」『』・：；]/u.test(char))return;if(typingAudio?.state!=='running'){ensureAudio();return}const now=typingAudio.currentTime;if(now-lastTypingSound<.06)return;lastTypingSound=now;try{const osc=typingAudio.createOscillator(),gain=typingAudio.createGain();osc.type='triangle';osc.frequency.value=typingPitches[speaker]||typingPitches['ハルキ'];gain.gain.setValueAtTime(.025,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.035);osc.connect(gain);gain.connect(typingAudio.destination);osc.start(now);osc.stop(now+.035)}catch(e){}}
+function playTypingSound(speaker,char){if(!textSettings.sound||!char||/[\s、。！？,.!?…「」『』・：；]/u.test(char))return;if(typingAudio?.state!=='running'){ensureAudio();return}const now=typingAudio.currentTime;if(now<typingMutedUntil||now-lastTypingSound<.06)return;lastTypingSound=now;try{const osc=typingAudio.createOscillator(),gain=typingAudio.createGain();osc.type='triangle';osc.frequency.value=typingPitches[speaker]||typingPitches['ハルキ'];gain.gain.setValueAtTime(TYPING_GAIN,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.035);osc.connect(gain);gain.connect(typingAudio.destination);osc.start(now);osc.stop(now+.035)}catch(e){}}
 // Synthesis is isolated here so the same event API can later use authored audio files.
-const SE_SPEC={floor:.0001,steps:{interval:.15,duration:.055,filterQ:.8,endHz:75,filterHz:[1400,1550,1380,1500],noiseGain:[.032,.029,.031,.021],toneHz:[125,135,124,130],toneGain:[.017,.016,.017,.011]},item:{notes:[784,1046.5,1318.5],interval:.13,duration:.22,gain:.028}};
-function renderSE(context,kind,start=context.currentTime){
+const SE_SPEC={
+ floor:.0001,
+ steps:{interval:.15,duration:.055,filterQ:.8,endHz:75,filterHz:[1400,1550,1380,1500],noiseGain:[.032,.029,.031,.021],toneHz:[125,135,124,130],toneGain:[.017,.016,.017,.011]},
+ item:{notes:[784,1046.5,1318.5],interval:.13,duration:.22,gain:.028},
+ advance:{type:'sine',hz:1760,duration:.045,attack:.004,gain:.05,typingGap:.05},
+ newCommand:{type:'triangle',notes:[1175,1568],durations:[.09,.16],interval:.08,gain:.045},
+ phsMail:{type:'square',notes:[1319,1568,2093],duration:.07,interval:.075,repeat:.42,gain:.035,filter:{type:'lowpass',hz:3200}},
+ commandClick:{type:'sine',hz:2400,duration:.02,gain:.02,noise:{duration:.018,gain:.05,filter:{type:'bandpass',hz:3200,q:1.2}}},
+ deduceIntro:{
+  first:.5,second:1.5,secondGain:.7,
+  impact:{type:'sine',hz:110,endHz:45,duration:.35,gain:.09},
+  noise:{duration:.12,gain:.05,filter:{type:'lowpass',hz:900}},
+  rise:{type:'sawtooth',hz:220,endHz:660,duration:.9,attack:.7,gain:.03,filter:{type:'lowpass',hz:1800}}
+ },
+ deduceCorrect:{
+  chord:{type:'triangle',notes:[523,659,784,1047],duration:.6,gain:.03},
+  noise:{duration:.08,gain:.04,filter:{type:'highpass',hz:2500}},
+  sparkle:{type:'triangle',notes:[1047,1319],delay:.12,duration:.25,gain:.02}
+ }
+};
+function playSynthNode(context,node,spec,start,gainScale){
+ const gain=context.createGain(),peak=spec.gain*gainScale,end=start+spec.duration;
+ gain.gain.setValueAtTime(spec.attack?SE_SPEC.floor:peak,start);
+ if(spec.attack)gain.gain.linearRampToValueAtTime(peak,start+spec.attack);
+ gain.gain.exponentialRampToValueAtTime(SE_SPEC.floor,end);
+ if(spec.filter){
+  const filter=context.createBiquadFilter();
+  filter.type=spec.filter.type;filter.frequency.value=spec.filter.hz;
+  if(spec.filter.q!==undefined)filter.Q.value=spec.filter.q;
+  node.connect(filter);filter.connect(gain);
+ }else node.connect(gain);
+ gain.connect(context.destination);node.start(start);node.stop(end);
+}
+function synthTone(context,spec,start,gainScale=1){
+ const oscillator=context.createOscillator();oscillator.type=spec.type;
+ oscillator.frequency.setValueAtTime(spec.hz,start);
+ if(spec.endHz)oscillator.frequency.exponentialRampToValueAtTime(spec.endHz,start+spec.duration);
+ playSynthNode(context,oscillator,spec,start,gainScale);
+}
+function synthNoise(context,spec,start,gainScale=1){
+ const source=context.createBufferSource();
+ source.buffer=context.createBuffer(1,Math.ceil(context.sampleRate*spec.duration),context.sampleRate);
+ const samples=source.buffer.getChannelData(0);
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ playSynthNode(context,source,spec,start,gainScale);
+}
+function synthNotes(context,spec,start){
+ spec.notes.forEach((hz,i)=>synthTone(context,
+  {...spec,hz,duration:spec.durations?.[i]??spec.duration},start+i*(spec.interval||0)));
+}
+function renderSE(context,kind,start=context.currentTime,reduced=false){
  if(kind==='steps'){const spec=SE_SPEC.steps;for(let i=0;i<4;i++){
   const t=start+i*spec.interval,noise=context.createBuffer(1,Math.ceil(context.sampleRate*spec.duration),context.sampleRate),samples=noise.getChannelData(0);for(let j=0;j<samples.length;j++)samples[j]=Math.random()*2-1;
   const source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain();source.buffer=noise;filter.type='bandpass';filter.frequency.value=spec.filterHz[i];filter.Q.value=spec.filterQ;gain.gain.setValueAtTime(spec.noiseGain[i],t);gain.gain.exponentialRampToValueAtTime(SE_SPEC.floor,t+spec.duration);source.connect(filter);filter.connect(gain);gain.connect(context.destination);source.start(t);source.stop(t+spec.duration);
   const tone=context.createOscillator(),thump=context.createGain();tone.type='sine';tone.frequency.setValueAtTime(spec.toneHz[i],t);tone.frequency.exponentialRampToValueAtTime(spec.endHz,t+spec.duration);thump.gain.setValueAtTime(spec.toneGain[i],t);thump.gain.exponentialRampToValueAtTime(SE_SPEC.floor,t+spec.duration);tone.connect(thump);thump.connect(context.destination);tone.start(t);tone.stop(t+spec.duration);
  }}else if(kind==='item'){const spec=SE_SPEC.item;spec.notes.forEach((frequency,i)=>{const t=start+i*spec.interval,osc=context.createOscillator(),gain=context.createGain();osc.type='triangle';osc.frequency.setValueAtTime(frequency,t);gain.gain.setValueAtTime(spec.gain,t);gain.gain.exponentialRampToValueAtTime(SE_SPEC.floor,t+spec.duration);osc.connect(gain);gain.connect(context.destination);osc.start(t);osc.stop(t+spec.duration)});}
+ else if(kind==='advance')synthTone(context,SE_SPEC.advance,start);
+ else if(kind==='newCommand')synthNotes(context,SE_SPEC.newCommand,start);
+ else if(kind==='phsMail'){
+  const spec=SE_SPEC.phsMail;synthNotes(context,spec,start);synthNotes(context,spec,start+spec.repeat);
+ }else if(kind==='commandClick'){
+  const spec=SE_SPEC.commandClick;synthNoise(context,spec.noise,start);synthTone(context,spec,start);
+ }else if(kind==='deduceIntro'){
+  const spec=SE_SPEC.deduceIntro,first=reduced?start:start+spec.first;
+  synthTone(context,spec.impact,first);synthNoise(context,spec.noise,first);
+  if(!reduced){
+   synthTone(context,spec.impact,start+spec.second,spec.secondGain);
+   synthNoise(context,spec.noise,start+spec.second,spec.secondGain);
+   synthTone(context,spec.rise,start+spec.second);
+  }
+ }else if(kind==='deduceCorrect'){
+  const spec=SE_SPEC.deduceCorrect;synthNotes(context,spec.chord,start);synthNoise(context,spec.noise,start);
+  synthNotes(context,spec.sparkle,start+spec.sparkle.delay);
+ }
 }
-function playSE(kind){if(!textSettings.se)return;if(typingAudio?.state!=='running'){ensureAudio();return}try{renderSE(typingAudio,kind)}catch(e){}}
+function playSE(kind,reduced=false){
+ if(kind==='advance'?!textSettings.sound:!textSettings.se)return;
+ if(typingAudio?.state!=='running'){ensureAudio();return}
+ try{
+  const start=typingAudio.currentTime;
+  renderSE(typingAudio,kind,start,reduced);
+  if(kind==='advance')typingMutedUntil=start+SE_SPEC.advance.typingGap;
+ }catch(e){}
+}
 setAudioGestures(true);
 document.addEventListener('visibilitychange',restoreAudio);
 window.addEventListener('pageshow',restoreAudio);
@@ -552,12 +628,19 @@ function showActions(id){
 function say(lines,after=null){if(state.mode==='dialogue-out'&&typeof presentationGeneration!=='undefined'){presentationGeneration++;$('dialogue').classList.remove('leaving');$('characterStage').classList.remove('leaving')}if(typeof hideItemGraphic==='function')hideItemGraphic();state.itemPresentation=null;cancelTextTimers();state.mode='dialogue';state.dialogue=lines;if(typeof learnCommandNames==='function')for(const v of lines)learnCommandNames(String(v[1]));state.lineIndex=0;state.afterDialogue=after;state.selected=null;if(!(typeof deductionActive!=='undefined'&&deductionActive))showWindow('panel',false);$('actions').classList.add('hidden');$('dialogue').classList.remove('hidden');$('portraitRail').classList.remove('hidden');$('characterStage').classList.remove('hidden');$('textControls').classList.remove('hidden');const generation=++dialogueGeneration;requestAnimationFrame(()=>{if(generation===dialogueGeneration&&state.mode==='dialogue'){$('dialogue').classList.add('open');$('characterStage').classList.add('open')}});$('dialogue').classList.toggle('narration',!lines[0]?.[0]);state.dialogue=paginateDialogue(lines);displayLine();render();$('dialogue').tabIndex=-1;$('dialogue').focus?.({preventScroll:true})}
 function displayLine(){cancelTextTimers();const v=state.dialogue[state.lineIndex];if(!v)return;const speaker=v[0],full=String(v[1]);$('dialogue').classList.toggle('more-message',state.mode==='deduction'&&state.lineIndex<state.dialogue.length-1);setSpeaker(speaker);if(typeof learnCommandNames==='function')learnCommandNames(full);$('characterStage').classList.remove('hidden');$('dialogue').classList.toggle('narration',!speaker);$('line').textContent='';$('line').scrollTop=0;$('nextMark').classList.remove('ready');$('dialogueChoices').replaceChildren();$('harukiFace').classList.toggle('active',speaker==='ハルキ');$('saijiFace').classList.toggle('active',speaker==='サイジ');updateCharacterCards(speaker,v[2]||'通常');typingDone=false;displayedChars=0;const chars=Array.from(full);const speed=textSettings.speeds[textSettings.index];function tick(){if(!['dialogue','deduction'].includes(state.mode))return;displayedChars=Math.min(chars.length,displayedChars+1);$('line').textContent=chars.slice(0,displayedChars).join('');playTypingSound(speaker,chars[displayedChars-1]);if(displayedChars<chars.length){typingTimer=setTimeout(tick,speed)}else{typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();scheduleAuto()}}if(speed===0){$('line').textContent=full;displayedChars=chars.length;typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();scheduleAuto()}else tick();if(typeof presentDialogueLine==='function')presentDialogueLine(v)}
 function onLineCompleted(){if(typeof finishTalking==='function')finishTalking()}
-function advance(){
- if(state.mode==='deduction'){if(!typingDone){cancelTextTimers();$('line').textContent=state.dialogue[state.lineIndex][1];typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();return}if(state.lineIndex<state.dialogue.length-1){state.lineIndex++;displayLine()}return}
- if(state.mode!=='dialogue'||choicesPending)return;
- if(!typingDone){cancelTextTimers();$('line').textContent=state.dialogue[state.lineIndex][1];typingDone=true;$('nextMark').classList.add('ready');onLineCompleted();scheduleAuto();return}
+function advance(manual=false){
+ const deduction=state.mode==='deduction';
+ if((!deduction&&state.mode!=='dialogue')||choicesPending||!state.dialogue[state.lineIndex])return;
+ if(!typingDone){
+  cancelTextTimers();$('line').textContent=state.dialogue[state.lineIndex][1];typingDone=true;
+  $('nextMark').classList.add('ready');onLineCompleted();scheduleAuto();return;
+ }
+ if(state.lineIndex<state.dialogue.length-1){
+  if(manual)playSE('advance');
+  state.lineIndex++;displayLine();return;
+ }
+ if(deduction)return;
  cancelTextTimers();state.lineIndex++;
- if(state.lineIndex<state.dialogue.length){displayLine();return}
  const next=state.afterDialogue;state.afterDialogue=null;
  const finish=()=>{resetCharacterExpressions();state.mode='exploration';if(next)next();else render();};
  if(state.pendingDeduction||deductionActive){finish();return}
@@ -649,6 +732,7 @@ function restoreSave(saved){if(typeof resetNotebookUI==='function')resetNotebook
  Object.assign(state,checked.progress,{mode:'exploration',selected:null,dialogue:[],lineIndex:0,
   afterDialogue:null,deductionStep:0,errors:0});
  textSettings.index=checked.settings.textSpeed;textSettings.auto=checked.settings.auto;textSettings.sound=checked.settings.sound;textSettings.se=checked.settings.se;
+ if(typeof syncNotebook==='function')Notebook.sync(SCENARIO,state,Events);
  updateTextControls();$('panel').classList.add('hidden');$('actions').classList.add('hidden');render();
 }
 
@@ -694,5 +778,20 @@ function showTopicChoices(choices){
 }
 
 for(const id of ['menu']){$(id+'Graphic').addEventListener('error',()=>{$(id).classList.add('asset-missing')})}
-$('menu').onclick=()=>menu();$('close').onclick=closePanel;$('dialogue').onclick=e=>{if(e.target.closest('button'))return;advance()};$('game').addEventListener('click',e=>{if(e.target===$('scene')||e.target===$('pixelScene')||e.target===$('targets')||e.target.classList.contains('grain')){state.selected=null;$('actions').classList.add('hidden');render()}});window.addEventListener('resize',()=>{if(state.mode==='exploration'){render();if(state.selected)showActions(state.selected)}else{drawScene(state.room);setSceneBackground(state.room)}});document.addEventListener('keydown',e=>{if(e.isComposing)return;if((e.key==='Enter'||e.key===' ')&&['dialogue','deduction'].includes(state.mode)){if(choicesPending&&e.target?.closest?.('#dialogueChoices button'))return;if(state.mode==='deduction'&&e.target?.closest?.('#panel button'))return;if(choicesPending){e.preventDefault();$('dialogueChoices').querySelector('button')?.focus?.({preventScroll:true});return}e.preventDefault();if(!e.repeat)advance()}else if(e.key==='Escape'&&state.mode==='exploration'&&typeof commandSelection!=='undefined'&&commandSelection){commandSelection=null;renderCommands()}else if(e.key==='Escape'&&state.mode==='menu')closePanel()});render();
+const isDialogueControl=target=>target?.closest?.('button,a,input,select,textarea,label,[role="button"],#panel,#notebook');
+$('menu').onclick=()=>menu();$('close').onclick=closePanel;
+$('game').addEventListener('click',event=>{
+ const target=event.target;
+ if(['dialogue','deduction'].includes(state.mode)){
+  const selection=window.getSelection?.();
+  if(event.defaultPrevented||choicesPending||isDialogueControl(target)||
+     (typeof notebookOpen!=='undefined'&&notebookOpen)||(selection&&!selection.isCollapsed))return;
+  if(state.mode==='dialogue'&&!deductionActive&&!$('panel').classList.contains('hidden')&&!$('panel').classList.contains('window-out'))return;
+  advance(true);return;
+ }
+ if(target===$('scene')||target===$('pixelScene')||target===$('targets')||target.classList?.contains('grain')){
+  state.selected=null;$('actions').classList.add('hidden');render();
+ }
+});
+window.addEventListener('resize',()=>{if(state.mode==='exploration'){render();if(state.selected)showActions(state.selected)}else{drawScene(state.room);setSceneBackground(state.room)}});document.addEventListener('keydown',e=>{if(e.isComposing)return;if((e.key==='Enter'||e.key===' ')&&['dialogue','deduction'].includes(state.mode)){if(isDialogueControl(e.target))return;if(choicesPending){e.preventDefault();$('dialogueChoices').querySelector('button')?.focus?.({preventScroll:true});return}e.preventDefault();if(!e.repeat)advance(true)}else if(e.key==='Escape'&&state.mode==='exploration'&&typeof commandSelection!=='undefined'&&commandSelection){commandSelection=null;renderCommands()}else if(e.key==='Escape'&&state.mode==='menu')closePanel()});render();
 </script><script src="data/lighting.js"></script><script src="data/presentation.js"></script><script src="data/commands.js"></script><script src="data/story-ui.js"></script><script src="data/notebook-doodles.js"></script><script src="data/notebook-relations-ui.js"></script><script src="data/notebook-ui.js"></script><script src="data/theme.js"></script><script src="data/command-motion.js"></script><script src="data/manga.js"></script><script src="data/deduction.js"></script></body></html>

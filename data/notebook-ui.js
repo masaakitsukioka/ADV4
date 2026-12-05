@@ -4,7 +4,7 @@ const Notebook=window.SaikachiNotebook;
 // Replace these two paths together when the author's PHS artwork arrives.
 const NOTEBOOK_PHS=Object.freeze({body:'assets/ui/phs-silver.svg',strap:'assets/ui/phs-strap.svg'});
 let notebookOpen=false,notebookSection='memo',notebookSpecial=null,notebookSelection=1,notebookReturnFocus=null,notebookSlot=1,notebookRecordAction='save';
-let mailQueue=[],mailToastTimer=null,mailToastActive=false,mailSelected=0,mailCurrent=null;
+let mailQueue=[],mailSelected=0,mailCurrent=null;
 const notebookSections=[['items','もちもの'],['memo','メモ'],['relations','相関図'],['mail','ＰＨＳ'],['save','記録']];
 const memoEntries=[['sketchFound','ナカコのスケッチブック','先週のクロ研で描いた1ページが破かれている。','作品棚を調べよう。'],['layoutChecked','モチーフの配置図','ナカコとオカボーは同じ果物を描いた。','机の配置図を確認しよう。'],['dutyChecked','クロ研の当番表','その日の当番はオカボー。スケッチブックとモチーフを管理する係だ。','旧校舎廊下で、掲示板の当番表を確認しよう。'],['okaboChecked','オカボーのスケッチブック','完成作には落書きがある。今週の描き途中の絵には落書きがない。','準備室の作品棚と手に入れた持ち物を調べよう。'],['deductionDone','解決','オカボーが自分の絵と間違ってナカコの絵に落書きし、そのページを破いて隠した。','']];
 function nbElement(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
@@ -28,10 +28,15 @@ function syncNotebook(){
  flushMailNotification();
 }
 function flushMailNotification(){
- const count=Notebook.unread(state).length,visible=count>0&&state.mode==='exploration'&&!notebookOpen&&!deductionActive;
- $('mailToast').classList.toggle('hidden',!visible);mailToastActive=visible;if(visible)$('mailToastText').textContent='PHS 着信 '+count;
+ const unread=Notebook.unread(state),count=unread.length,visible=count>0&&state.mode==='exploration'&&!notebookOpen&&!deductionActive;
+ mailQueue=mailQueue.filter(id=>unread.includes(id));
+ $('mailToast').classList.toggle('hidden',!visible);
+ if(visible){
+  $('mailToastText').textContent='PHS 着信 '+count;
+  if(mailQueue.length){mailQueue=[];playSE('phsMail')}
+ }
 }
-function resetNotebookUI(){if(notebookOpen)detachNotebook();mailQueue=[];clearTimeout(mailToastTimer);mailToastActive=false;$('mailToast')?.classList.add('hidden');mailCurrent=null;mailSelected=0;notebookSection='memo'}
+function resetNotebookUI(){if(notebookOpen)detachNotebook();mailQueue=[];$('mailToast')?.classList.add('hidden');mailCurrent=null;mailSelected=0;notebookSection='memo'}
 function openNotebook(section='memo',directMail=false){
  if(deductionActive||!['exploration','menu'].includes(state.mode))return;
  if(notebookOpen)return;

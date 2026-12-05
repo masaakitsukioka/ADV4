@@ -1,4 +1,5 @@
-/* The manuscript is filtered as a unit; red annotations are siblings outside the filter. */
+/* Keep the cast and the red annotations out of the manuscript color effect. */
+@property --deduce-gray{syntax:"<number>";inherits:true;initial-value:0}
 #mangaStage{background:none!important}
 #monoLayer{position:absolute;inset:0;background:none;isolation:isolate}
 #redLayer{position:absolute;inset:0;z-index:60;pointer-events:none}
@@ -19,8 +20,8 @@
 #mangaStage.deduce-active #pixelScene{visibility:hidden!important}
 #mangaStage.deduce-active #scene{display:block!important;visibility:visible!important;transform:scale(1.035) rotate(-1.4deg) translate(6px,4px)}
 #mangaStage.deduce-active #mangaHeader{display:block!important}
-#monoLayer::after{content:"";position:absolute;inset:0;z-index:40;background:#fff;mix-blend-mode:saturation;opacity:0;pointer-events:none}
-#mangaStage.deduce-active #monoLayer::after{opacity:1}
+#mangaStage.deduce-active #monoLayer{--deduce-gray:1}
+#mangaStage:is(.deduce-intro,.deduce-active,.deduce-correct,.deduce-finish) #monoLayer > :not(#characterStage){filter:grayscale(var(--deduce-gray))}
 #mangaStage.deduce-active:not(.deduce-intro) #commandWindows,#mangaStage.deduce-active #mangaArrow{visibility:hidden}
 #deduceSide{display:none;position:absolute;z-index:14;pointer-events:none;left:1490px;top:108px;width:360px;height:560px}
 #mangaStage.deduce-active #deduceSide,#mangaStage.deduce-resolved #deduceSide{display:block}
@@ -63,7 +64,7 @@
 @keyframes inkStamp{0%{opacity:0;transform:scale(1.7) rotate(-12deg)}65%{opacity:1;transform:scale(.97) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
 @keyframes inkLift{from{opacity:1;transform:rotate(-7deg)}to{opacity:0;transform:translateY(-8px) rotate(-7deg)}}
 /* Live entrance: exact timings and keyframes follow the approved HTML. */
-#mangaStage.deduce-intro #monoLayer{animation:shake1 .7s linear .5s both,shake2 .5s linear 1.5s forwards}
+#mangaStage.deduce-intro #monoLayer{animation:shake1 .7s linear .5s both,shake2 .5s linear 1.5s forwards,monoIn .35s ease-in .55s both}
 #mangaStage.deduce-intro #characterStage{animation:hop .5s cubic-bezier(.2,.8,.3,1) .5s both,hop .4s cubic-bezier(.2,.8,.3,1) 1.5s forwards!important}
 #mangaStage.deduce-intro #scene{animation:komaPunch .45s cubic-bezier(.2,.8,.3,1) .5s both,komaZoom .5s cubic-bezier(.2,1.5,.3,1) 1s forwards}
 #mangaStage.deduce-intro #menu{animation:menuJolt .5s ease-out .5s both}
@@ -77,8 +78,8 @@
 #mangaStage.deduce-question-in .deduce-question-strip,#mangaStage.deduce-intro .deduce-question-strip{animation:slap .28s cubic-bezier(.2,1.5,.4,1) calc(.15s + var(--strip-index,0)*.15s) both}
 #mangaStage.deduce-question-in .deduction-choice,#mangaStage.deduce-intro .deduction-choice{animation:pop .24s cubic-bezier(.2,1.6,.4,1) calc(.55s + var(--choice-index)*.1s) both}
 #mangaStage.deduce-question-out #panel{animation:fly .45s ease-in both;--dx:500px;--dy:-50px;--r:24deg}
-#mangaStage.deduce-correct #monoLayer::after{animation:monoCorrect 1.55s linear both}#mangaStage.deduce-correct #deduceWhite{animation:whiteFlash .3s ease-out both}#mangaStage.deduce-correct #deduceLines,#mangaStage.deduce-correct #deduceLinesMore{animation:linesOut .45s ease-out both,linesIn .45s ease-in 1.1s forwards}
-#mangaStage.deduce-finish #monoLayer::after{animation:monoFinish 1.8s ease-in-out both}
+#mangaStage.deduce-correct #deduceWhite{animation:whiteFlash .3s ease-out both}#mangaStage.deduce-correct #deduceLines,#mangaStage.deduce-correct #deduceLinesMore{animation:linesOut .45s ease-out both,linesIn .45s ease-in 1.1s forwards}
+#mangaStage.deduce-finish #monoLayer{animation:monoFinish 1.8s ease-in-out both}
 
 @media(prefers-reduced-motion:reduce){#mangaStage.deduce-intro *,#mangaStage.deduce-correct *,#mangaStage.deduce-finish *{animation:none!important;transition:none!important}}
 
@@ -86,9 +87,9 @@
 @keyframes shake1{0%{transform:translate(0,0)}6%{transform:translate(-48px,26px) rotate(-1.4deg) scale(1.03)}12%{transform:translate(42px,-34px) rotate(1.2deg) scale(1.03)}20%{transform:translate(-36px,22px) rotate(-.9deg)}28%{transform:translate(32px,24px) rotate(.8deg)}38%{transform:translate(-24px,-18px) rotate(-.5deg)}50%{transform:translate(18px,12px)}62%{transform:translate(-12px,-8px)}76%{transform:translate(7px,5px)}88%{transform:translate(-3px,2px)}100%{transform:translate(0,0)}}
 @keyframes shake2{0%{transform:translate(0,0)}8%{transform:translate(36px,-26px) rotate(1deg) scale(1.025)}18%{transform:translate(-34px,22px) rotate(-.9deg)}30%{transform:translate(26px,16px) rotate(.5deg)}44%{transform:translate(-18px,-12px)}60%{transform:translate(10px,7px)}78%{transform:translate(-5px,-3px)}100%{transform:translate(0,0)}}
 @keyframes shake3{0%{transform:none}15%{transform:translate(-22px,14px) rotate(-.6deg)}35%{transform:translate(18px,-12px)}60%{transform:translate(-8px,5px)}100%{transform:none}}
-@keyframes monoIn{from{opacity:0}to{opacity:1}}
-@keyframes monoCorrect{0%{opacity:1}8%,70%{opacity:0}100%{opacity:1}}
-@keyframes monoFinish{from{opacity:1}to{opacity:0}}
+@keyframes monoIn{from{--deduce-gray:0}to{--deduce-gray:1}}
+@keyframes monoCorrect{0%{--deduce-gray:1}8%,70%{--deduce-gray:0}100%{--deduce-gray:1}}
+@keyframes monoFinish{from{--deduce-gray:1}to{--deduce-gray:0}}
 @keyframes fly{0%{transform:none;opacity:1}12%{transform:translate(calc(var(--dx)*-.06),calc(var(--dy)*-.06 - 30px)) rotate(calc(var(--r)*-.15)) scale(1.25);opacity:1}100%{transform:translate(calc(var(--dx)*1.9),calc(var(--dy)*1.9)) rotate(calc(var(--r)*3.2)) scale(2.2);opacity:0}}
 @keyframes fade{to{opacity:0}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -123,7 +124,7 @@
 #mangaStage.deduce-correct #deductionResult{animation:inkStamp .26s cubic-bezier(.2,1.6,.4,1) both,inkLift .2s ease-in .9s forwards}
 @media(prefers-reduced-motion:reduce){#mangaStage.deduce-correct #deductionResult{animation:none!important}}
 #mangaStage.deduce-question-in #deduceLinesMore.visible{animation:linesIn .3s cubic-bezier(.1,.8,.3,1) both}
-#mangaStage.deduce-correct #monoLayer{animation:shake3 .35s linear .02s both}
+#mangaStage.deduce-correct #monoLayer{animation:shake3 .35s linear .02s both,monoCorrect 1.55s linear both}
 @media(orientation:landscape) and (max-height:460px){
  #game.deduction-layout #mangaStage #panel.deduce-compose{height:auto}
  #game.deduction-layout #mangaStage #panel.deduce-compose h2{height:auto}
@@ -145,7 +146,6 @@
 #mangaStage.deduce-resolved #scene{display:block!important;visibility:visible!important}
 #mangaStage.deduce-resolved #pixelScene{visibility:visible!important}
 #mangaStage.deduce-resolved #mangaHeader{display:block!important}
-#mangaStage.deduce-resolved #monoLayer::after{opacity:0}
 #mangaStage.deduce-resolved .deduce-side-title,#mangaStage.deduce-resolved .deduce-note{color:#3e6ea8}
 #game #mangaStage #panel.ending-card{position:absolute;inset:auto;width:740px;max-height:none;height:auto;padding:32px;border:2px solid #141414;background:#fff!important;box-shadow:7px 8px #14141430;z-index:14;color:#141414;text-align:center;font:26px var(--font-body)}
 #game #mangaStage #panel.ending-card .close{display:none}
@@ -176,8 +176,6 @@
  #game.deduction-layout #mangaStage #panel.deduce-compose .answer-confirm{align-self:center;width:max-content;margin:0!important}
 }
 
-#mangaStage.deduce-intro #monoLayer::after{animation:monoIn .35s ease-in .55s both}
-@media(prefers-reduced-motion:reduce){#mangaStage.deduce-intro #monoLayer::after,#mangaStage.deduce-correct #monoLayer::after,#mangaStage.deduce-finish #monoLayer::after{animation:none!important}}
 /* The ruled manuscript is outside the blended scene; recolor its SVG strokes directly. */
 #mangaStage.deduce-active:not(.deduce-correct):not(.deduce-finish) #paperGrid [stroke="#5087c4"]{stroke:#818181}
 #mangaStage.deduce-active:not(.deduce-correct):not(.deduce-finish) #paperGrid [stroke="#82aad6"]{stroke:#aaa}
