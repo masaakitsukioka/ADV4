@@ -162,7 +162,7 @@ async function checkScene(page){
 
  await move(page,'美術準備室');
  for(const name of ['窓','ドア','床','作品棚'])await clickInspect(page,name);
- await select(page,'investigate','オカボーのスケッチブック');await drain(page);
+ await select(page,'investigate','オカボーのスケッチブック');await drain(page);await page.keyboard.press('Escape');await waitCommandMotion(page);await page.locator('[data-command=deduce]').click();await page.waitForFunction(()=>state.mode==='dialogue');await drain(page);
  for(let i=0;i<4;i++){
   await page.waitForFunction(()=>state.mode==='deduction');
   const title=await page.locator('#panelTitle .deduce-question-strip').allTextContents();

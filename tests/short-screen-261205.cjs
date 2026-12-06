@@ -79,7 +79,7 @@ run(async page=>{
  const after=await choiceGap(page);
  assert(before.gap>0&&after.gap>0&&after.top<before.top,JSON.stringify({before,after}));
  await page.evaluate(()=>{
-  choicesPending=false;closeDialogueLayer();state.flags.okaboChecked=true;startDeduction();
+  choicesPending=false;closeDialogueLayer();SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction();
  });
  await page.waitForFunction(()=>state.mode==='deduction');
  const deduction=await dialogueGeometry(page);

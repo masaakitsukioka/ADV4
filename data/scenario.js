@@ -744,7 +744,7 @@ window.SAIKACHI_SCENARIO = {
         "lines": [
           [
             "サイジ",
-            "ヒントは全て出揃っている。「メニュー」から答え合わせを再開しよう。",
+            "ヒントは全て出揃っている。「推理する」で答え合わせをしよう。",
             "通常"
           ]
         ],
@@ -998,7 +998,7 @@ window.SAIKACHI_SCENARIO = {
             ],
             [
               "サイジ",
-              "なあハルキ、ヒントは全て出揃ったぜ。さあ、答え合わせをしよう。",
+              "なあハルキ、ヒントは全て出揃ったぜ。",
               "確信"
             ]
           ],
@@ -1006,8 +1006,7 @@ window.SAIKACHI_SCENARIO = {
           "once": true,
           "set": {
             "okaboChecked": true
-          },
-          "deduction": true
+          }
         },
         {
           "lines": [
@@ -2298,5 +2297,13 @@ window.SAIKACHI_SCENARIO = {
       "ナカコのスケッチブック": "ナカコの\nスケッチブック",
       "オカボーのスケッチブック": "オカボーの\nスケッチブック"
     }
+  },
+  "deduction": {
+    "requires": [
+      "sketchFound",
+      "layoutChecked",
+      "dutyChecked",
+      "okaboChecked"
+    ]
   }
 };

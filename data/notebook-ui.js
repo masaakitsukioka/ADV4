@@ -87,7 +87,7 @@ function notebookMemo(){
  const q=state.flags.deductionDone?'解決　破られたページの真相がわかった':'？　誰が、なぜページを破いたのか';nbAt(nbElement('div',q,'q'),880,170);
  const next=memoEntries.find(([flag])=>!state.flags[flag]&&flag!=='deductionDone');nbAt(nbElement('div',next?'→ 次：'+(next[0]==='dutyChecked'&&!state.flags.okaboWordHeard?'旧校舎廊下でナカコに話を聞こう。':next[3]):'→ 手がかりをノートで読み返そう','next'),880,290);
 
- if(state.flags.okaboChecked&&!state.flags.deductionDone)nbAt(nbButton('推理を再開する',()=>{closeNotebook();startDeduction()},'btn'),880,740);
+ if(deductionReady())nbAt(nbElement('div','ヒントが揃った。『推理する』で答え合わせができる。','next'),880,740);
  if(state.flags.deductionDone)nbAt(nbButton('エンディングを読み返す',()=>{closeNotebook();say(SCENARIO.ending,showEnding)},'btn'),880,740);
  renderNotebookDoodles('memo');state.notebook.seenMemo=memoEntries.filter(([f])=>state.flags[f]).map(([f])=>f);
 }

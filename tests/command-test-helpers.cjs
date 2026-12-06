@@ -9,7 +9,8 @@ async function openCommandList(page,kind){
 // Read-state/plot tests explicitly reopen the previous list after verifying the new close contract.
 async function readCommandResult(page,{reopen=true}={}){
  const before=await page.evaluate(()=>({kind:commandSelection,closing:typeof commandMotion!=='undefined'&&commandMotion.phase==='closing'}));
- await waitCommandMotion(page);
+ // Deduce roots stay locked until the confirmation line is sent.
+ await page.waitForFunction(()=>typeof commandMotion==='undefined'||!commandMotion.busy||(commandMotion.phase==='deducing'&&state.mode==='dialogue'));
  await page.evaluate(()=>{textSettings.index=3;for(let i=0;i<400&&state.mode==='dialogue';i++)advance()});
  if(await page.evaluate(()=>state.mode==='dialogue-out'))await page.waitForFunction(()=>state.mode!=='dialogue-out');
  await waitCommandMotion(page);

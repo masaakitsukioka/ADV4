@@ -62,7 +62,7 @@ async function listShot(page, file, expected) {
   });
  });
  assert.deepEqual(data.map(row=>row.text),[...expected,'戻る']);
- assert(data.every(row=>row.lines===(row.text.endsWith('スケッチブック')?2:1)&&row.nowrap==='nowrap'&&(row.lines===2?row.height>=80:row.height<=62)&&row.right<=row.edge+1),JSON.stringify(data));
+ assert(data.every(row=>row.lines===(row.text.endsWith('スケッチブック')?2:1)&&row.nowrap==='nowrap'&&(row.lines===2?row.height>=70&&row.height<=80:row.height<=62)&&row.right<=row.edge+1),JSON.stringify(data));
  await shot(page,file);
 }
 
@@ -139,7 +139,7 @@ async function checkScene(page) {
  await listShot(page,'08-list-prep',['机','作品棚','窓','ドア','床','配置図','ナカコのスケッチブック','オカボーのスケッチブック']);
  await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック','オカボーのスケッチブック']);
 
- await select(page,'investigate','オカボーのスケッチブック');await drain(page);
+ await select(page,'investigate','オカボーのスケッチブック');await drain(page);await page.keyboard.press('Escape');await waitCommandMotion(page);await page.locator('[data-command=deduce]').click();await page.waitForFunction(()=>state.mode==='dialogue');await drain(page);
  for(let i=0;i<4;i++){
   await page.waitForFunction(()=>state.mode==='deduction');
   const answer=await page.evaluate(()=>questions[state.deductionStep].correct);

@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path');const out=process.env.OUT||path.resolve(__dirname,'../design/deduce-polish-20261120');fs.mkdirSync(out,{recursive:true});
 require('./browser-harness.cjs')(async(page,assert)=>{
  const report={layouts:[],endingAudit:{}};const saved=await page.evaluate(()=>Saves.snapshot(state,textSettings));
- await page.evaluate(()=>{state.flags.okaboChecked=true;startDeduction()});
+ await page.evaluate(()=>{SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction()});
  for(const [width,height] of [[1920,1080],[1280,720],[1024,768],[768,1024],[844,390],[667,375],[390,844],[375,667],[360,640]]){
  await page.setViewportSize({width,height});if(height>width){await page.waitForTimeout(100);assert(await page.locator('#rotateNotice').isVisible());assert(await page.locator('#game').evaluate(e=>e.inert));await page.setViewportSize({width:844,height:390});await page.waitForTimeout(100);continue}
  for(let q=0;q<5;q++){

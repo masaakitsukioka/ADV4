@@ -2,6 +2,25 @@
 let commandSelection=null,commandListKey=null,commandListContext=null;
 let deductionActive=false,lastConversationId=null;
 const dailyConversationHistory=new Map();
+// Discovery is per play session; it adds no fields to save data.
+let deductionCommandSeen=[];
+function deductionReady(){return !state.flags.deductionDone&&SCENARIO.deduction.requires.every(flag=>state.flags[flag]===true)}
+function resetDeductionCommandDiscovery(loaded=false){
+ deductionCommandSeen=loaded&&deductionReady()?['deduce']:[];
+ if(loaded){
+  const button=[...$('commandRoots').children].find(b=>b.dataset.command==='deduce');
+  if(button){button.classList.remove('new-command-paper');button.classList.remove('new-command-settled');for(const effect of button.querySelectorAll?.('.new-command-effects')||[])effect.remove();button.onanimationstart=null;button.onanimationend=null}
+ }
+}
+function syncDeductionCommand(){
+ const box=$('commandRoots');let button=[...box.children].find(b=>b.dataset.command==='deduce');
+ if(!deductionReady()){if(button)button.remove();box.classList.remove('has-deduce');return}
+ if(!button&&state.mode==='exploration'&&!commandSelection){
+  button=createBaseCommand('deduce','推理する');button.classList.add('command-deduce');button.dataset.entryKey='deduce';box.appendChild(button);
+ }
+ box.classList.toggle('has-deduce',!!button);
+ if(button&&!commandSelection)markNewCommandPapers(box,'base',[{key:'deduce'}],false,deductionCommandSeen);
+}
 function learnCommandNames(text){
  for(const person of SCENARIO.commands.people)if(text.includes(person.name))state.flags[person.flag]=true;
 }
@@ -82,11 +101,11 @@ function updateCommandOrder(){
   }
  }
 }
-function markNewCommandPapers(box,scope,entries,enter){
+function markNewCommandPapers(box,scope,entries,enter,seenOverride=null){
  if(state.mode!=='exploration')return;
  const pending=entries.filter(entry=>!entry.base);
  if(!pending.length)return;
- const seen=state.commandSeen[scope]??=[];
+ const seen=seenOverride||(state.commandSeen[scope]??=[]);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const keys=new Set(pending.map(entry=>entry.key));
  let sounded=false;
@@ -159,7 +178,8 @@ function searchPerson(person){
 function chooseCommand(kind,focusFirst=true){
  if(!commandCanClick())return;
  commandSelection=null;
- if(kind==='chat'){randomConversation();return}
+ if(kind==='deduce'){if(deductionReady()){if(typeof beginDeductionCommand==='function')return beginDeductionCommand();commandSpeak([['サイジ','さあ、答え合わせをしよう。','確信']],startDeduction)}return}
+ if(kind==='chat'){if(deductionReady())commandSpeak([['サイジ','さあ、答え合わせの時間だ。','確信']]);else randomConversation();return}
  if(kind==='search'&&!commandPeople().length){renderCommands();commandSpeak([['','まだ探す相手がいない。']]);return}
  if(kind==='show'&&!state.inventory.length){renderCommands();commandSpeak([['','見せられるアイテムをまだ持っていない。']]);return}
  if(kind==='listen'&&!roomOccupants().length){renderCommands();commandSpeak([['','ここには誰もいない。']]);return}
@@ -172,6 +192,7 @@ function renderCommands(){
  renderCommandsContent();
 }
 function renderCommandsContent(){
+ syncDeductionCommand();
  if(state.flags.introSeen)updateCommandOrder();
  const visible=((['exploration','dialogue'].includes(state.mode)&&!deductionActive)||state.mode==='deduction-transition')&&state.flags.introSeen;
  showWindow('commandWindows',visible);
@@ -204,6 +225,7 @@ function renderCommandsContent(){
 function commandCanClick(){
  return state.mode==='exploration'&&(typeof commandMotion==='undefined'||!commandMotion.busy);
 }
-for(const [kind,label] of [['move','移動'],['listen','聞く'],['investigate','調べる'],['search','探す'],['show','見せる'],['chat','会話']]){
- const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.command=kind;b.setAttribute('aria-controls','commandDetail');b.onclick=event=>{if(!commandCanClick())return;playSE('commandClick');return chooseCommand(kind,!event||event.detail===0)};$('commandRoots').appendChild(b);
+function createBaseCommand(kind,label){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.command=kind;b.setAttribute('aria-controls','commandDetail');b.onclick=event=>{if(!commandCanClick())return;playSE('commandClick');return chooseCommand(kind,!event||event.detail===0)};return b;
 }
+for(const [kind,label] of [['move','移動'],['listen','聞く'],['investigate','調べる'],['search','探す'],['show','見せる'],['chat','会話']])$('commandRoots').appendChild(createBaseCommand(kind,label));

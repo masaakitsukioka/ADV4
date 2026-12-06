@@ -44,6 +44,7 @@ const beforeChat=run('JSON.stringify({inventory:state.inventory,room:state.room,
 const chats=new Set();for(let i=0;i<10;i++){click('会話');check('state.mode==="dialogue"');chats.add(run('lastConversationId'));if(i===9)assert(run('!SCENARIO.commands.conversations.find(t=>t.id===lastConversationId).eventRelated'));end()}
 assert(chats.size>1);assert.equal(run('JSON.stringify({inventory:state.inventory,room:state.room,layoutChecked:state.flags.layoutChecked})'),beforeChat);
 click('調べる');click('オカボーの\nスケッチブック');end();
+check('state.mode==="exploration"');run('commandSelection=null;renderCommands()');click('推理する');end();
 check('state.mode==="deduction" && deductionActive');
 assert(!elements.characterStage.classList.contains('hidden'));assert(!elements.dialogue.classList.contains('hidden'));
 assert(!allButtons().some(b=>b.textContent==='調査にもどる'));
@@ -75,7 +76,7 @@ run('function openNotebook(){panel("捜査手帳",[])};menu()');assert(!allButto
 const pages=JSON.parse(run('JSON.stringify(splitMessageText("あ".repeat(100),100,10))'));
 assert.equal(pages.join('').replace(/\n/g,''),'あ'.repeat(100));assert(pages.every(p=>p.split('\n').length<=3));
 // Production transition timers preserve the dialogue and defer the problem until after the announcement.
-run('closePanel();deductionActive=false;state.flags.okaboChecked=true;state.mode="dialogue"');
+run('closePanel();deductionActive=false;SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);state.mode="dialogue"');
 const timed=[];sandbox.matchMedia=()=>({matches:false});sandbox.setTimeout=(fn,ms)=>{timed.push({fn,ms});return timed.length};
 run('startDeduction()');check('state.mode==="deduction-transition"');assert(!elements.dialogue.classList.contains('hidden'));assert(!elements.characterStage.classList.contains('hidden'));
 for(const ms of [650,850,3330]){const task=timed.find(t=>t.ms===ms);assert(task);task.fn()}

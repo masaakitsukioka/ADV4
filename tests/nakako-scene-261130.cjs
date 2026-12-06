@@ -145,7 +145,7 @@ async function checkCommands(page) {
  await set(page, {okaboChecked:true});
  await show(okaboBook, 1, '03-show-okabo-open', '激怒');
 
- await page.evaluate(() => startDeduction());
+ await page.evaluate(() => {SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction()});
  for (let i = 0; i < 4; i++) {
   await page.waitForFunction(() => state.mode === 'deduction');
   const correct = await page.evaluate(() => questions[state.deductionStep].correct);

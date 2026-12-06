@@ -23,7 +23,7 @@ require('./browser-harness.cjs')(async(page,assert)=>{
  const choices=await page.locator('#dialogueChoices button').evaluateAll(bs=>bs.map(b=>({border:getComputedStyle(b).borderWidth,turn:getComputedStyle(b).transform,shadow:getComputedStyle(b).boxShadow,selected:b.classList.contains('choice-selected')})));
  assert(choices.every(c=>c.border==='0px'&&c.turn!=='none'&&c.shadow!=='none'));assert(choices.at(-1).selected);
  await page.screenshot({path:path.join(output,'conversation-choices.png')});
- await page.evaluate(()=>{choicesPending=false;closeDialogueLayer();state.mode='exploration';state.flags.okaboChecked=true;startDeduction()});
+ await page.evaluate(()=>{choicesPending=false;closeDialogueLayer();state.mode='exploration';SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction()});
  for(let q=0;q<5;q++){
   await page.evaluate(q=>{state.deductionStep=q;buildDeduction()},q);
   const original=await page.evaluate(()=>questions[state.deductionStep].lead||''),text=[];

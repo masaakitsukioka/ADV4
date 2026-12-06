@@ -28,6 +28,6 @@ require('./browser-harness.cjs')(async(page,assert)=>{
  const lightStats=await page.evaluate(()=>{const result=lightCases.map(({room,time,c})=>{const data=c.getContext('2d').getImageData(0,0,1920,1080).data;let lum=0;for(let i=0;i<data.length;i+=4)lum+=.299*data[i]+.587*data[i+1]+.114*data[i+2];return{room,time,mean:lum/(1920*1080)}});$('lightingComparison').remove();return result});
  for(let i=0;i<8;i+=4){assert(lightStats[i].mean>lightStats[i+1].mean);assert(lightStats[i+3].mean<lightStats[i+1].mean*.7)}
  fs.writeFileSync(path.join(out,'lighting-stats.json'),JSON.stringify(lightStats,null,2));
- await page.evaluate(()=>{state.flags.okaboChecked=true;state.mode='exploration';startDeduction()});await shot('08-deduction-start');
+ await page.evaluate(()=>{SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);state.mode='exploration';startDeduction()});await shot('08-deduction-start');
  assert.deepEqual(errors,[]);console.log('PASS: examination mark, speaker/name/body/inline advance, choices, notebook, movement, rotated cover coordinates, 8 time/place renders, light cache and screenshots');
 },{viewport:{width:1920,height:1080}}).catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,10 @@
+#commandRoots .command-deduce b{background:#b8322a!important;color:#fff!important;box-shadow:2px 3px 0 rgba(0,0,0,.25)!important}
+#commandRoots .command-deduce b.s1{background:#141414!important;color:#fff!important}
+#commandRoots .command-deduce .command-ink{transform-origin:left center;animation:deduceBeat 1.4s cubic-bezier(.3,0,.3,1) infinite}
+#commandRoots .command-deduce b{animation:deduceHop 1.4s cubic-bezier(.3,0,.3,1) infinite}
+#commandRoots .command-deduce b:nth-child(1){animation-delay:0s}
+#commandRoots .command-deduce b:nth-child(2){animation-delay:.08s}
+#commandRoots .command-deduce b:nth-child(3){animation-delay:.16s}
+#commandRoots .command-deduce b:nth-child(4){animation-delay:.24s}
+@keyframes deduceBeat{0%,100%{transform:scale(1.12)}10%{transform:scale(1.2)}20%{transform:scale(1.1)}30%{transform:scale(1.17)}42%{transform:scale(1.12)}}
+@keyframes deduceHop{0%,40%,100%{translate:0 0;rotate:0deg}12%{translate:0 -9px;rotate:-5deg}24%{translate:0 2px;rotate:3deg}32%{translate:0 -3px;rotate:-1deg}}

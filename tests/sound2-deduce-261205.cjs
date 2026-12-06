@@ -153,7 +153,7 @@ async function checkColors(page){
 async function checkDeductionFallback(page){
  await clear(page);
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.evaluate(()=>{state.flags.okaboChecked=true;startDeduction()});
+ await page.evaluate(()=>{SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction()});
  const intro=await events(page);
  assert.deepEqual(intro.filter(n=>n.kind==='tone').map(n=>n.hz),[110,110,220]);
  assert.equal(intro[2].start-intro[0].start,1);

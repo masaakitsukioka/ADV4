@@ -65,7 +65,7 @@ async function run(){
   await page.waitForFunction(()=>seDecoded.size===6);
   await page.emulateMedia({reducedMotion:'no-preference'});
   const intro=await page.evaluate(()=>{
-   seEvents.length=0;state.flags.okaboChecked=true;startDeduction();
+   SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);syncNotebook();seEvents.length=0;startDeduction();
    return seEvents.slice();
   });
   assert.deepEqual(intro.map(event=>event.name),['deduceHit','deduceHit','deduceRiser']);
@@ -100,7 +100,7 @@ async function run(){
 
   const fallback=await prepare(browser,true);
   const sounds=await fallback.evaluate(()=>{
-   seEvents.length=0;state.flags.okaboChecked=true;startDeduction();
+   SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);syncNotebook();seEvents.length=0;startDeduction();
    const intro=seEvents.slice();
    seEvents.length=0;
    $('panelBody').querySelectorAll('.deduction-choice')[questions[0].correct].click();

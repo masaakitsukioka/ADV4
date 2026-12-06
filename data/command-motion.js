@@ -45,7 +45,7 @@ function subStyles(text,index){
 function cutoutLetters(row,text,styles,index,turns=transforms){
  Array.from(text).forEach((char,i)=>{
   const letter=document.createElement('b');
-  letter.textContent=char;letter.className=styles[i]||'s3';letter.style.transform=turns[(index+i)%turns.length];
+  letter.style.setProperty('--letter-index',i);letter.textContent=char;letter.className=styles[i]||'s3';letter.style.transform=turns[(index+i)%turns.length];
   row.appendChild(letter);
  });
 }
@@ -83,7 +83,7 @@ function layoutCommandCutouts(){
 }
 function decorateCommandCutouts(enter=false){
  const roots=[...$('commandRoots').children];
- roots.forEach((b,i)=>{if(!b.dataset.collage)cutoutCommand(b,b.textContent,commandStyles[i],i);b.onmouseenter=()=>selectCommandVisual(b);b.onfocus=()=>selectCommandVisual(b);b.classList.toggle('on',i===commandMotion.focus&&(!commandSelection||commandMotion.phase==='opening'))});
+ roots.forEach((b,i)=>{if(!b.dataset.collage)cutoutCommand(b,b.textContent,b.dataset.command==='deduce'?['s1','s3','s3','s3']:commandStyles[i],i);for(const effect of b.querySelectorAll(':scope > .new-command-effects'))b.querySelector('.command-discovery')?.appendChild(effect);b.onmouseenter=()=>selectCommandVisual(b);b.onfocus=()=>selectCommandVisual(b);b.classList.toggle('on',i===commandMotion.focus&&(!commandSelection||commandMotion.phase==='opening'))});
  for(const [i,b] of [...$('commandChildren').children].entries()){
   if(b.tagName!=='BUTTON')continue;
   if(b.classList.contains('command-back')){
@@ -149,4 +149,20 @@ function resetCommandMotion(enter=false){
  commandMotion.generation++;commandMotion.busy=false;commandMotion.phase='base';commandMotion.pendingRender=false;mangaStage.style.removeProperty('--command-base-z');
  for(const el of [$('commandTitle'),...$('commandRoots').children,...$('commandChildren').children])for(const a of el.getAnimations())if(a.id.startsWith('command-motion-'))a.cancel();
  $('commandChildren').replaceChildren();$('commandRoots').inert=false;
+}
+
+async function beginDeductionCommand(){
+ if(commandMotion.busy||!deductionReady())return;
+ const generation=++commandMotion.generation;
+ commandMotion.focus=6;commandMotion.busy=true;commandMotion.phase='deducing';
+ mangaStage.style.setProperty('--command-base-z','1');
+ await animateCommandRows('commandRoots','baseOut',460,0,42);
+ if(generation!==commandMotion.generation)return;
+ // Keep roots occluded during the confirmation line; no subcommand is created.
+ $('commandRoots').inert=true;$('commandRoots').setAttribute('aria-hidden','true');
+ commandSpeak([['サイジ','さあ、答え合わせをしよう。','確信']],()=>{
+  if(generation!==commandMotion.generation)return;
+  commandMotion.busy=false;commandMotion.pendingRender=false;
+  startDeduction();showWindow('commandWindows',false);
+ });
 }

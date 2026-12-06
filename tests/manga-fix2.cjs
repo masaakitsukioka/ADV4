@@ -12,7 +12,7 @@ require('./browser-harness.cjs')(async(page,assert)=>{
  // A command button that retains focus must never consume dialogue Enter/Space.
  await page.locator('[data-command="chat"]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'dialogue');
  await page.evaluate(()=>{textSettings.index=1;$('commandRoots').querySelector('button').focus();displayLine()});await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>typingDone),true);
- await page.evaluate(()=>$('commandRoots').querySelector('button').focus());const before=await page.evaluate(()=>state.lineIndex);await page.keyboard.press('Space');assert(await page.evaluate(n=>state.lineIndex>n||state.mode==='exploration',before));
+ await page.evaluate(()=>$('commandRoots').querySelector('button').focus());const before=await page.evaluate(()=>state.lineIndex);await page.keyboard.press('Space');await page.waitForFunction(n=>state.lineIndex>n||state.mode==='exploration',before);assert(await page.evaluate(n=>state.lineIndex>n||state.mode==='exploration',before));
  await page.evaluate(()=>{textSettings.index=3;for(let i=0;i<200&&state.mode==='dialogue';i++)advance()});
  // Measure the normal typewriter with real time and no reduced-motion shortcut.
  assert.deepEqual(await page.evaluate(()=>textSettings.speeds),[60,26,13,0]);

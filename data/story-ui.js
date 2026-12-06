@@ -62,7 +62,7 @@ function startNewGame(){
   inventory:[],visits:{[SCENARIO.initial.room]:1},completedEvents:{},examined:{},listened:{},commandOrder:{},commandSeen:{},selected:null,
   dialogue:[],lineIndex:0,afterDialogue:null,deductionStep:0,errors:0});
  $('dialogueChoices').replaceChildren();$('panelBody').replaceChildren();
- openingPage(0);
+ resetDeductionCommandDiscovery();openingPage(0);
 }
 function showTitle(){if(typeof resetNotebookUI==='function')resetNotebookUI();resetPresentation();openingView('消えたスケッチ','サイカチADV / 試作版',[['最初から',startNewGame],['途中から',openingLoad]])}
 function menu(){
@@ -91,10 +91,10 @@ function memo(){
  let nextShown=false;
  for(const [done,text,hint] of entries){if(done)note('✓ '+text);else if(!nextShown){note('次の調査：'+hint);nextShown=true}}
  if(state.flags.deductionDone)note('解決：オカボーが自分の絵と間違ってナカコの絵に落書きし、そのページを破いて隠した。');
- else if(state.flags.okaboChecked)note('ヒントが揃った。メニューから推理を再開できる。');
+ else if(deductionReady())note('ヒントが揃った。『推理する』で答え合わせができる。');
 }
 function startDeduction(){
- if(!state.flags.okaboChecked||deductionActive)return;
+ if(!deductionReady()||deductionActive)return;
  recordDeductionTransition();
  if(typeof releaseLighting==='function')releaseLighting();
  cancelTextTimers();hideItemGraphic();deductionActive=true;state.deductionStep=0;state.errors=0;state.mode='deduction-transition';

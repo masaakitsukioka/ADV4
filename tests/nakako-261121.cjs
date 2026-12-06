@@ -34,6 +34,7 @@ const {chromium}=require('playwright'),assert=require('assert');
   assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
   await page.evaluate(()=>{say([['ナカコ','仮の台詞','通常']]);advance()});
   assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
+  await page.waitForFunction(()=>state.mode==='exploration');
   await page.evaluate(()=>{const saved=Saves.snapshot(state,textSettings);moveTo('classroom');restoreSave(saved)});
   assert.deepEqual(await cast(), ['haruki','saiji','nakako']);
   await page.evaluate(()=>moveTo('classroom'));

@@ -93,7 +93,7 @@ async function run(){
   });
   assert.equal(await page.evaluate(()=>bgmRecords.length),1);
 
-  await page.evaluate(()=>{window.introAt=performance.now();state.flags.okaboChecked=true;startDeduction()});
+  await page.evaluate(()=>{window.introAt=performance.now();SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction()});
   assert.equal(await page.evaluate(()=>bgmRecords.length),1);
   await page.waitForFunction(()=>bgmRecords.length===2);
   const timing=await page.evaluate(()=>{
