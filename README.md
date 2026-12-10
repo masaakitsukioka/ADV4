@@ -1,4 +1,25 @@
 # ADV4
+
+## サイジの「からかい」（2026-12-10 更新）
+
+作者が描き直した、こちらを見て穏やかに笑う表情を採用しました。感情タグは「からかい」です。5枚とも元ファイルとバイト単位で一致し、ブラウザーで 1280×1440 の透過 PNG として読み込めることを確認しました。
+
+| 元ファイル | ゲーム内のファイル |
+| --- | --- |
+| `saiji-tease-game_261210.png` | [通常のからかい顔](assets/characters/saiji_tease.png) |
+| `saiji-tease-eyes-half_261210.png` | [瞬き・半目](assets/characters/blink/saiji-tease-eyes-1.png) |
+| `saiji-tease-eyes-closed_261210.png` | [瞬き・閉じ目](assets/characters/blink/saiji-tease-eyes-2.png) |
+| `saiji-tease-mouth-half_261210.png` | [口パク・半開き](assets/characters/talk/saiji-tease-mouth-1.png) |
+| `saiji-tease-mouth-open_261210.png` | [口パク・開き](assets/characters/talk/saiji-tease-mouth-2.png) |
+
+確認素材はすべて 1920×1080 です。撮影用の仮の台詞を使用しています。
+
+- [会話画面](design/saiji-tease-20261210/saiji-tease-dialogue.png)
+- [瞬きの録画（約5秒）](design/saiji-tease-20261210/saiji-tease-blink.webm)
+- [口パクの録画（約4秒）](design/saiji-tease-20261210/saiji-tease-mouth.webm)
+
+素材登録、立ち絵アニメーション、会話、短い横画面、推理への遷移を含む既存テスト11本が通過しました。
+
 ## ナカコの立ち絵（2026-11-30 更新）
 
 ナカコが話すと右側のサイジと入れ替わり、サイジが話すと戻ります。ハルキの台詞と地の文では右側の人物を維持します。場所の移動、新しい日、会話終了後の探索、セーブデータの読み込みではサイジに戻ります。動きを抑える設定では入れ替えは即時です。右側の人物は `index.html` の `RIGHT_ACTORS` にまとめています。仮の台詞はテスト用で、シナリオには追加していません。
