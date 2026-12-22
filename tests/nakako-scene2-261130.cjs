@@ -120,7 +120,7 @@ async function checkScene(page) {
   delete record.progress.examined['corridor:dutyRoster'];delete record.progress.examined['corridor:notice'];
   restoreSave(record);
   const migrated=Saves.validate(record).progress;
-  record.progress.flags.dutyChecked=false;
+  record.progress.flags.dutyChecked=false;record.progress.nameCards=record.progress.nameCards.filter(id=>id!=='card-duty');
   return {heard:migrated.flags.okaboWordHeard, early:Saves.validate(record).progress.flags.okaboWordHeard,
    desk:state.examined['classroom:desk'], notice:state.examined['corridor:dutyRoster']};
  });
@@ -140,21 +140,8 @@ async function checkScene(page) {
  await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック','オカボーのスケッチブック']);
 
  await select(page,'investigate','オカボーのスケッチブック');await drain(page);await page.keyboard.press('Escape');await waitCommandMotion(page);await page.locator('[data-command=deduce]').click();await page.waitForFunction(()=>state.mode==='dialogue');await drain(page);
- for(let i=0;i<4;i++){
-  await page.waitForFunction(()=>state.mode==='deduction');
-  const answer=await page.evaluate(()=>questions[state.deductionStep].correct);
-  await page.locator('.deduction-choice').nth(answer).click();
-  await page.waitForFunction(()=>state.mode==='dialogue');
-  await drain(page);
- }
- await page.waitForFunction(()=>state.mode==='deduction');
- for(let i=0;i<3;i++){
-  await page.locator('.answer-slot').nth(i).click();
-  const answer=await page.evaluate(i=>questions[4].groups[i].opts[questions[4].groups[i].correct],i);
-  await page.locator('.answer-option').getByText(answer,{exact:true}).click();
- }
- await page.locator('.answer-confirm').click();
- await page.waitForFunction(()=>state.mode==='dialogue');
+ await require('./name-test-helpers.cjs').drain(page);
+ await require('./name-test-helpers.cjs').submitName(page);
  const longest=scenario.ending.reduce((max,line)=>line[1].length>max[1].length?line:max);
  const opening=longest[1].slice(0,8);
  while(!(await page.evaluate(()=>state.dialogue[state.lineIndex]?.[1].replace(/\s/g,'')))?.startsWith(opening)){

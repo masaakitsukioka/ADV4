@@ -12,7 +12,7 @@
    out[id]={hotspots:[...r.hotspots],diffs:[...r.diffs],done:r.done};
    if(r.done&&(!complete(id,r)||!cards.includes(p.card.id)))fail();
   }
-  if(cards.some(c=>!Object.entries(catalog()).some(([id,p])=>p.card.id===c&&out[id]?.done)))fail();
+  if(cards.some(c=>!Object.entries(catalog()).some(([id,p])=>p.card.id===c&&out[id]?.done)&&!(global.NAME_CARDS&&Object.hasOwn(global.NAME_CARDS,c)&&!Object.values(catalog()).some(p=>p.card.id===c))))fail();
   return {portraits:out,nameCards:[...cards]};
  }
  function complete(id,r){const p=catalog()[id];return !!p&&p.required.hotspots.every(x=>r.hotspots.includes(x))&&p.required.diffs.every(x=>r.diffs.includes(x))}

@@ -1,3 +1,5 @@
+// Preserve the previous four-choice deduction regression under its explicit compatibility URL.
+process.env.ADV_URL=(process.env.ADV_URL||'http://127.0.0.1:8783/')+((process.env.ADV_URL||'').includes('?')?'&':'?')+'legacyDeduce=1';
 const fs=require('fs'),path=require('path');const out=process.env.OUT||path.resolve(__dirname,'../design/deduce-polish-20261120');fs.mkdirSync(out,{recursive:true});
 require('./browser-harness.cjs')(async(page,assert)=>{
  const report={layouts:[],endingAudit:{}};const saved=await page.evaluate(()=>Saves.snapshot(state,textSettings));

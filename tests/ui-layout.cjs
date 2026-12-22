@@ -1,3 +1,5 @@
+// Preserve the previous four-choice deduction regression under its explicit compatibility URL.
+process.env.ADV_URL=(process.env.ADV_URL||'http://127.0.0.1:8783/')+((process.env.ADV_URL||'').includes('?')?'&':'?')+'legacyDeduce=1';
 // UI_DEBUG A1-A5の回帰検証。ADV_URL / CHROME_PATH / OUT を指定できる。
 const{chromium}=require('playwright'),assert=require('assert'),fs=require('fs'),path=require('path');
 const {MEASURE}=require('./ui-audit.cjs');

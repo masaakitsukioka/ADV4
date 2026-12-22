@@ -1,3 +1,5 @@
+// Preserve the previous four-choice deduction regression under its explicit compatibility URL.
+process.env.ADV_URL=(process.env.ADV_URL||'http://127.0.0.1:8783/')+((process.env.ADV_URL||'').includes('?')?'&':'?')+'legacyDeduce=1';
 const {chromium,webkit}=require('playwright'),assert=require('assert'),fs=require('fs'),path=require('path');
 const URL=process.env.ADV_URL||'http://127.0.0.1:8795/',OUT=process.env.OUT||path.resolve(__dirname,'../design/qa-fix1-261121');fs.mkdirSync(OUT,{recursive:true});
 const cases=[[852,340,59,21],[912,356,62,21],[667,375,0,0],[812,375,0,0],[852,393,59,21],[912,420,62,21],[1180,820,0,0],[1920,1080,0,0]];

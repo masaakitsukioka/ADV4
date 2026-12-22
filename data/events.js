@@ -30,6 +30,8 @@
   if(event.once)state.completedEvents[event.id]=true;
   Object.assign(state.flags,event.set||{});
   for(const item of event.give||[])if(!state.inventory.includes(item))state.inventory.push(item);
+  if(event.card){state.nameCards||=[];if(!state.nameCards.includes(event.card))state.nameCards.push(event.card)}
+  if(global.SaikachiNames)global.SaikachiNames.acquire(state);
   return true;
  }
  function enter(room,state){

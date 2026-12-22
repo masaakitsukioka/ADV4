@@ -146,21 +146,8 @@ async function checkCommands(page) {
  await show(okaboBook, 1, '03-show-okabo-open', '激怒');
 
  await page.evaluate(() => {SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction()});
- for (let i = 0; i < 4; i++) {
-  await page.waitForFunction(() => state.mode === 'deduction');
-  const correct = await page.evaluate(() => questions[state.deductionStep].correct);
-  await page.locator('.deduction-choice').nth(correct).click();
-  await page.waitForFunction(() => state.mode === 'dialogue');
-  await drain(page);
- }
- await page.waitForFunction(() => state.mode === 'deduction');
- for (let i = 0; i < 3; i++) {
-  await page.locator('.answer-slot').nth(i).click();
-  const option = await page.evaluate(i => questions[4].groups[i].opts[questions[4].groups[i].correct], i);
-  await page.locator('.answer-option').getByText(option, {exact:true}).click();
- }
- await page.locator('.answer-confirm').click();
- await page.waitForFunction(() => state.mode === 'dialogue');
+ await require('./name-test-helpers.cjs').drain(page);
+ await require('./name-test-helpers.cjs').submitName(page);
  for(const [speaker,,tag] of await page.evaluate(()=>state.dialogue)){
   if(speaker===nakako)seen.add(tag);
  }

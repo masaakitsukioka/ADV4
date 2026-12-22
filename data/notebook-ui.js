@@ -217,9 +217,11 @@ document.addEventListener('keydown',e=>{
 
 // A memo subpage keeps the five existing navigation tabs and their keyboard order.
 function notebookPortraitCards(){
- const cards=(state.nameCards||[]).map(id=>Object.values(window.PORTRAITS||{}).find(p=>p.card.id===id)).filter(Boolean);
+ if(window.SaikachiNames)SaikachiNames.acquire(state);
+ const cards=(state.nameCards||[]).map(id=>{const c=window.NAME_CARDS?.[id]||Object.values(window.PORTRAITS||{}).find(p=>p.card.id===id)?.card;return c&&{...c,id}}).filter(Boolean);
  startNotebookView('cards','手がかりのコマ',cards.length+'枚');
+ for(const [i,id] of (state.completedNames||[]).entries())nbAt(nbButton('完成したネーム：'+NAME_DECKS[id].title,()=>reviewNameDeck(id),'btn'),60,800+i*60);
  nbAt(nbButton('メモにもどる',()=>selectNotebook('memo'),'btn'),1240,110);
  if(!cards.length)nbAt(nbElement('div','肖像を読み解くと、手がかりのコマがここに残る。','memo'),60,240);
- cards.forEach((p,i)=>{const c=nbAt(nbElement('article',undefined,'nb-portrait-card'),60+(i%2)*820,230+Math.floor(i/2)*370),image=nbElement('img');image.src=p.card.image||p.image;image.alt=p.card.title;c.dataset.card=p.card.id;c.appendChild(image);c.appendChild(nbElement('strong',p.card.title));c.appendChild(nbElement('p',p.card.text))});
+ cards.forEach((p,i)=>{const c=nbAt(nbElement('article',undefined,'nb-portrait-card'),60+(i%2)*820,210+Math.floor(i/2)*190),image=nbElement('img');const source=p.image||Object.values(window.PORTRAITS||{}).find(x=>x.card.id===p.id)?.image;if(source){image.src=source;image.alt=p.title;c.appendChild(image)}c.dataset.card=p.id;c.appendChild(nbElement('strong',p.title));c.appendChild(nbElement('p',p.text))});
 }

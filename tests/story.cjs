@@ -10,7 +10,7 @@ class Element{
 const elements={},storage=new Map(),document={getElementById:id=>elements[id]||(elements[id]=new Element()),createElement:()=>new Element(),addEventListener(){},querySelector:()=>new Element(),body:new Element()};
 const sandbox={document,window:{addEventListener(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}},Image:class{},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:f=>f(),matchMedia:()=>({matches:true}),console,Blob,URL};
 vm.createContext(sandbox);const run=c=>vm.runInContext(c,sandbox);const check=c=>assert(run(c),c);
-for(const f of ['scenario.js','portraits.js','portrait-model.js','events.js','notebook-model.js','saves.js'])run(fs.readFileSync(root+'/data/'+f,'utf8'));
+for(const f of ['scenario.js','portraits.js','portrait-model.js','name-decks.js','name-model.js','events.js','notebook-model.js','saves.js'])run(fs.readFileSync(root+'/data/'+f,'utf8'));
 const html=fs.readFileSync(root+'/index.html','utf8');for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))run(m[1]);
 run(fs.readFileSync(root+'/data/presentation.js','utf8'));
 run(fs.readFileSync(root+'/data/commands.js','utf8'));
@@ -65,7 +65,7 @@ run('closePanel();textSettings.index=3;textSettings.auto=true;Saves.write(3,Save
 for(const slot of [1,2,3]){
  const expected=JSON.parse(run(`JSON.stringify(Saves.read(${slot}))`));run('showTitle()');click('途中から');
  const b=elements.panelBody.children.find(b=>b.textContent.startsWith('記録'+slot+'：'));assert(b);b.onclick();click('再開する');
- assert.deepEqual(JSON.parse(run('JSON.stringify({recordRevision:state.recordRevision,portraits:state.portraits,nameCards:state.nameCards,room:state.room,flags:state.flags,inventory:state.inventory,visits:state.visits,completedEvents:state.completedEvents,examined:state.examined,listened:state.listened,commandOrder:state.commandOrder,commandSeen:state.commandSeen,notebook:state.notebook})')),expected.progress);
+ assert.deepEqual(JSON.parse(run('JSON.stringify({recordRevision:state.recordRevision,portraits:state.portraits,nameCards:state.nameCards,nameDeduction:state.nameDeduction,completedNames:state.completedNames,room:state.room,flags:state.flags,inventory:state.inventory,visits:state.visits,completedEvents:state.completedEvents,examined:state.examined,listened:state.listened,commandOrder:state.commandOrder,commandSeen:state.commandSeen,notebook:state.notebook})')),expected.progress);
  assert.deepEqual(JSON.parse(run('JSON.stringify({textSpeed:textSettings.index,auto:textSettings.auto,sound:textSettings.sound,se:textSettings.se,bgm:textSettings.bgm})')),expected.settings);
 }
 const storageBefore=Array.from(storage.entries());begin();assert.deepEqual(Array.from(storage.entries()),storageBefore);

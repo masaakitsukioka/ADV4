@@ -674,7 +674,8 @@
         },
         "give": [
           "ナカコのスケッチブック"
-        ]
+        ],
+        "card": "card-nakako-sketch"
       },
       {
         "lines": [
@@ -812,7 +813,8 @@
         "set": {
           "layoutChecked": true,
           "layoutSeen": true
-        }
+        },
+        "card": "card-layout"
       },
       {
         "lines": [
@@ -911,7 +913,8 @@
             "",
             "ナカコは先に準備室へ走っていった。"
           ]
-        ]
+        ],
+        "card": "card-duty"
       },
       {
         "when": {
@@ -1023,7 +1026,8 @@
           "once": true,
           "set": {
             "okaboChecked": true
-          }
+          },
+          "card": "card-okabo"
         },
         {
           "lines": [
@@ -2327,7 +2331,8 @@
       "layoutChecked",
       "dutyChecked",
       "okaboChecked"
-    ]
+    ],
+    "name": "sketch"
   },
   "portraitDisplays": [
     {

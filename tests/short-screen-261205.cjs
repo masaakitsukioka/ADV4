@@ -81,7 +81,7 @@ run(async page=>{
  await page.evaluate(()=>{
   choicesPending=false;closeDialogueLayer();SCENARIO.deduction.requires.forEach(f=>state.flags[f]=true);startDeduction();
  });
- await page.waitForFunction(()=>state.mode==='deduction');
+ await page.waitForFunction(()=>state.mode==='dialogue'&&!!NameDeduction.state());
  const deduction=await dialogueGeometry(page);
  checkClearance(deduction);
  assert.deepEqual(deduction.positions,(await page.evaluate(line=>{say([line]);return [

@@ -163,47 +163,8 @@ async function checkScene(page){
  await move(page,'美術準備室');
  for(const name of ['窓','ドア','床','作品棚'])await clickInspect(page,name);
  await select(page,'investigate','オカボーのスケッチブック');await drain(page);await page.keyboard.press('Escape');await waitCommandMotion(page);await page.locator('[data-command=deduce]').click();await page.waitForFunction(()=>state.mode==='dialogue');await drain(page);
- for(let i=0;i<4;i++){
-  await page.waitForFunction(()=>state.mode==='deduction');
-  const title=await page.locator('#panelTitle .deduce-question-strip').allTextContents();
-  assert.equal(title.join(''),scenario.questions[i].q);
-  if(i){
-   assert(await page.locator('#dialogue').isHidden());
-   assert.equal(await text(page),'');
-   assert(await normalCast(page));
-  }
-  assert.equal(await page.locator('#nakakoCard').evaluate(el=>getComputedStyle(el).opacity),'1');
-  if(out)await page.waitForTimeout(260);
-  await shot(page,'04-question-'+(i+1));
-  const correct=scenario.questions[i].correct;
-  await page.locator('.deduction-choice').nth(correct).click();
-  await page.waitForFunction(()=>state.mode==='dialogue');
-  if(i===0){
-   while(await page.evaluate(()=>state.dialogue[state.lineIndex]?.[0])!=='ナカコ')await next(page);
-   assert.equal(await page.locator('#nakakoCard .character-body').evaluate(el=>getComputedStyle(el).filter),'brightness(1)');
-   assert.equal(await page.locator('#saijiCard .character-body').evaluate(el=>getComputedStyle(el).filter),'brightness(0.62)');
-  }
-  if(i===0)await page.emulateMedia({reducedMotion:'no-preference'});
-  await drain(page);
-  if(i===0){
-   await page.waitForFunction(()=>state.mode==='deduction');
-   await page.emulateMedia({reducedMotion:'reduce'});
-  }
- }
- await page.waitForFunction(()=>state.mode==='deduction');
- const headings=page.locator('.answer-headings .deduce-question-strip');
- assert.deepEqual(await headings.allTextContents(),['A：誰が','B：どうして','C：何をした']);
- assert((await headings.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).backgroundColor))).every(color=>color==='rgb(251, 250, 246)'));
- if(out)await page.waitForTimeout(260);
- await shot(page,'04-question-5');
- if(out)await headings.last().locator('..').screenshot({path:path.join(out,'05-question-5-headings.png')});
- for(let i=0;i<3;i++){
-  await page.locator('.answer-slot').nth(i).click();
-  const group=scenario.questions[4].groups[i];
-  await page.locator('.answer-option').getByText(group.opts[group.correct],{exact:true}).click();
- }
- await page.locator('.answer-confirm').click();
- await page.waitForFunction(()=>state.mode==='dialogue');
+ await require('./name-test-helpers.cjs').drain(page);
+ await require('./name-test-helpers.cjs').submitName(page);
  while(await page.evaluate(()=>state.dialogue[state.lineIndex]?.[0])!=='ナカコ')await next(page);
  if(out)await page.waitForTimeout(260);
  await shot(page,'06-nakako-hears-the-truth');
@@ -279,7 +240,7 @@ async function main(){
     await page.waitForTimeout(1500);
    });
   }
-  console.log('PASS: roster, direct PHS, wrapping, closed move lists, Nakako name, shared and item checkmarks, neutral expressions, and all five deduction questions');
+  console.log('PASS: roster, direct PHS, wrapping, closed move lists, Nakako name, shared and item checkmarks, neutral expressions, and seven-panel name deduction');
  }finally{await browser.close()}
 }
 main().catch(error=>{console.error(error);process.exitCode=1});

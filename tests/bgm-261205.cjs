@@ -1,3 +1,5 @@
+// Preserve the previous four-choice deduction regression under its explicit compatibility URL.
+process.env.ADV_URL=(process.env.ADV_URL||'http://127.0.0.1:8783/')+((process.env.ADV_URL||'').includes('?')?'&':'?')+'legacyDeduce=1';
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const url=process.env.ADV_URL||'http://127.0.0.1:8777/';

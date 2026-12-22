@@ -1,3 +1,5 @@
+// Preserve the previous four-choice deduction regression under its explicit compatibility URL.
+process.env.ADV_URL=(process.env.ADV_URL||'http://127.0.0.1:8783/')+((process.env.ADV_URL||'').includes('?')?'&':'?')+'legacyDeduce=1';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {installPortraitInkCheck}=require('./command-test-helpers.cjs');
 const out=process.env.OUT||path.resolve(__dirname,'../design/layout-20261205');fs.mkdirSync(out,{recursive:true});

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const root=path.resolve(__dirname,'..'),context={window:{}};vm.createContext(context);
-for(const file of ['scenario.js','portraits.js','portrait-model.js','events.js','notebook-model.js','saves.js'])vm.runInContext(fs.readFileSync(path.join(root,'data',file),'utf8'),context);
+for(const file of ['scenario.js','portraits.js','portrait-model.js','name-decks.js','name-model.js','events.js','notebook-model.js','saves.js'])vm.runInContext(fs.readFileSync(path.join(root,'data',file),'utf8'),context);
 const scenario=context.window.SAIKACHI_SCENARIO,E=context.window.SaikachiEvents,N=context.window.SaikachiNotebook;
 assert.deepStrictEqual(JSON.parse(JSON.stringify(scenario)),JSON.parse(fs.readFileSync(path.join(root,'data/scenario.json'))));
 const state={mode:'exploration',room:scenario.initial.room,flags:{...scenario.initial.flags,introSeen:true},inventory:[],visits:{classroom:1},completedEvents:{},notebook:N.empty()};

@@ -1,3 +1,5 @@
+// Preserve the previous four-choice deduction regression under its explicit compatibility URL.
+process.env.ADV_URL=(process.env.ADV_URL||'http://127.0.0.1:8783/')+((process.env.ADV_URL||'').includes('?')?'&':'?')+'legacyDeduce=1';
 const fs=require('fs'),path=require('path'),{MEASURE}=require('./ui-audit.cjs');
 const output=process.env.OUT||path.resolve(__dirname,'../design/manga-fix1-20261110');fs.mkdirSync(output,{recursive:true});
 require('./browser-harness.cjs')(async(page,assert)=>{
