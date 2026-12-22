@@ -120,3 +120,6 @@
 #portraitDebugPlace{display:none;position:absolute;left:calc(1080px + var(--half-extra-x));top:4px;height:44px;font:700 30px/44px var(--font-head);color:#141414;pointer-events:none;z-index:4}
 #mangaStage.portrait-debug #portraitDebugPlace{display:block}
 #mangaStage.portrait-debug #placeStamp{visibility:hidden}
+
+/* Keep the tall first portrait’s title plate inside the panel; the square portrait is unchanged. */
+#portraitInspect[data-portrait="portrait-1father"] .pi-plate{bottom:-34px}

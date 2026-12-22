@@ -1,0 +1,46 @@
+肖像の調査・ネームの直し / CODEX_TASK_INSPECT_NAME_FIX_261222
+開始コミット: 0620dd2。DEVELOPMENT.mdを読んでExtreme SSD/ADV4で実装。
+既存の未コミット変更があるためpullせず、今回の指示書・実装・新規テスト・報告だけをコミット対象にした。pushしない。
+
+修正1: 四枚目の比4-3
+box [0.68,0.57,0.93,0.91]を削除し、line [0.30,0.80,0.56,0.97]、width 0.05に変更。左下の白い筋で発見でき、従来の右側の位置では見つからない。
+赤丸は線に沿う斜めの細長い丸になる。図版が未着の仮表示（同じ肖像）の赤丸も同じ線の座標を使い、赤い手書きもその中点の近くへ移した。本番図版でrefBoxを指定した時の動作は維持。
+新規テストは当たり判定データを固定値と照合し、実際のポインターで旧位置の非発見→左下の発見、左右両方の赤丸中心(0.43,0.885)、角度、手書きの位置を確認。
+写真: *-school-compare-line.png。
+
+修正2: 七コマ目の説明
+sketchのp7.captionを「真相は――」へ変更し、元の文をcaptionAfterInkへ移した。
+ペン入れの共通処理inkNamePanelが、対象コマのペン入れを始める時にcaptionAfterInkへ差し替える。通常のcaptionだけのコマはそのまま。sampleなど他deckでも使え、コマ番号の特別扱いはない。
+完成ネームの読み返しも同じ共通処理を使用し、元の真相の文を表示する。
+編集画面全体のDOMに答えがないこと、置き終えた時と採点中も伏せられること、通常速度で先のコマがペン入れされてもp7は伏せられ、p7自身のペン入れで切り替わることを確認。完成後のノートでの読み返しと、sampleへのデータ追加も検証。
+写真: *-name-before-ink.png / *-name-after-ink.png、p7だけの *-panel7-before.png / *-panel7-after.png、*-completed-review.png。
+
+修正3: 右の列の説明
+PORTRAITSの2枚にdescriptionを追加し、「拡大鏡で細部を調べ、画集と見比べよう。」を指定。
+初めに開く時の説明はこのデータを読む。「花飾りは任意です。」を削除。
+データだけを差し替えて開き直すと説明が変わることもテスト。既存の発見・完了・読み込みエラーの状態表示はそのまま。
+
+修正4: 一枚目の題札
+一枚目だけbottom -62px→-34pxとして28px上へ。書体・色・大きさは同じ。四枚目の札の位置は変更していない。
+コマ内に題札全体が収まり、安全余白の内側にあることを実測。
+chromium 1920×1080: 題札下端1032.81px / コマ下端1058.44px
+chromium 852×340: 題札下端305.06px / コマ下端313.36px
+webkit 1920×1080: 題札下端1032.81px / コマ下端1058.44px
+webkit 852×340: 題札下端305.06px / コマ下端313.36px
+写真: *-first-title.png。
+
+変更ファイル
+・data/portraits.js
+・data/portrait-inspect.js / portrait-inspect.css
+・data/name-decks.js / name-deduction.js
+・tests/inspect-name-fix-261222.cjs
+・CODEX_TASK_INSPECT_NAME_FIX_261222.md
+・design/inspect-name-fix-20261222/ の写真・結果・本報告
+完全な一覧はCHANGED_FILES.txt。
+
+テスト
+既存62本＋新規1本＝63本、最終結果はすべてPASS。TEST_RESULTS.txtに全出力を収録。
+新規はChromium/WebKit × 1920×1080・852×340（左右59・下21）。1920では通常速度のペン入れも確認し、852ではreduced-motionでも同じ結果になることを確認。
+既存の肖像・ネームのChromium/WebKitテスト、全編通し（Chromium19サイズ＋WebKit2サイズ）、保存・旧4択・PHS・レイアウト・音・待機・メモリのテストも実行。
+実機iPhone/iPadではなくPlaywrightでの検証。画面写真はゲーム画面の撮影で、画像の生成・加工・素材追加は行っていない。
+指示書と異なる実装、未実装の項目はなし。既存の無関係な未コミットファイルは変更・コミット対象にしていない。

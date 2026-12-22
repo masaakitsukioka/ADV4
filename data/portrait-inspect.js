@@ -48,10 +48,10 @@
    circle(marks,s,w,h,s.id===freshId);const [x,y]=model.center(s),g=geometry(s,w,h),sticky=document.createElement('div');sticky.className='pi-sticky';if(s.id!==freshId)sticky.style.animation='none';sticky.textContent=s.id.split('-').at(-1);sticky.dataset.spot=s.id;const base=[Math.min(w-70,x*w+g.w/2-14),Math.max(0,y*h-Math.min(g.h/2,60)-40)],candidates=[[0,0],[-80,0],[80,0],[0,72],[0,-72],[-80,72],[80,72]].map(([dx,dy])=>[Math.max(0,Math.min(w-70,base[0]+dx)),Math.max(0,Math.min(h-62,base[1]+dy))]),pos=candidates.find(([sx,sy])=>occupied.every(([ox,oy])=>sx+78<ox||sx>ox+78||sy+70<oy||sy>oy+70))||candidates[0];occupied.push(pos);sticky.style.left=pos[0]+'px';sticky.style.top=pos[1]+'px';sticky.style.transform=`rotate(${(ui.p.hotspots.indexOf(s)%3-1)*6}deg)`;marks.appendChild(sticky);
   }
   ui.p.compare.diffs.forEach((d,i)=>{if(!r.diffs.includes(d.id))return;circle(marks,d,w,h,d.id===freshId);
-   const rb=d.refBox||(ui.p.compare.ref.image?null:d.box);
-   if(rb)circle(refMarks,{id:d.id,box:rb},ui.refW,ui.refH,d.id===freshId);
+   const refShape=d.refBox?{id:d.id,box:d.refBox}:(ui.p.compare.ref.image?null:d);
+   if(refShape)circle(refMarks,refShape,ui.refW,ui.refH,d.id===freshId);
    const n=document.createElement('div');n.className='pi-note';if(d.id!==freshId)n.style.animation='none';n.textContent=d.note;n.dataset.diff=d.id;
-   const point=rb?model.center({box:rb}):[.1,.25+i*.22];n.style.left=Math.max(-10,Math.min(210,point[0]*ui.refW-80))+'px';n.style.top=Math.max(0,Math.min(ui.refH-48,point[1]*ui.refH-40+i*12))+'px';refMarks.appendChild(n);
+   const point=refShape?model.center(refShape):[.1,.25+i*.22];n.style.left=Math.max(-10,Math.min(210,point[0]*ui.refW-80))+'px';n.style.top=Math.max(0,Math.min(ui.refH-48,point[1]*ui.refH-40+i*12))+'px';refMarks.appendChild(n);
   });
  }
  function rebuildTargets(){
@@ -157,7 +157,7 @@
   root.style.setProperty('--pi-image-h',dimensions()[1]+'px');root.dataset.portrait=id;root.dataset.mode='loupe';root.hidden=false;card.hidden=true;el('.pi-oblique').hidden=true;el('.pi-plate').textContent=p.title;painting.style.backgroundImage=`url("${p.image}")`;
   const pic=el('.pi-card-pic');pic.style.backgroundImage=`url("${p.card.image||p.image}")`;pic.style.backgroundSize='cover';pic.style.backgroundPosition='center';
   if(!p.card.image&&p.card.crop){const [x0,y0,x1,y1]=p.card.crop,[iw,ih]=p.size,k=Math.min(294/(iw*(x1-x0)),374/(ih*(y1-y0)));pic.style.backgroundSize=`${iw*k}px ${ih*k}px`;pic.style.backgroundPosition=`${147-(x0+x1)/2*iw*k}px ${187-(y0+y1)/2*ih*k}px`;}el('.pi-card-text').replaceChildren(document.createTextNode(p.card.title));const detail=document.createElement('small');detail.textContent=p.card.text;el('.pi-card-text').appendChild(detail);
-  state.mode='portrait';render();progress();configureReference();setMode('loupe',false);root.getBoundingClientRect();mangaStage.classList.add('portrait-color-transition','portrait-active');requestAnimationFrame(()=>{if(ui.active)mangaStage.classList.add('portrait-mono')});status(record().done?'読み解き済み。付せんと赤丸を見返せます。':'拡大鏡で細部を調べ、画集と見比べよう。花飾りは任意です。');root.tabIndex=-1;root.focus({preventScroll:true});return true;
+  state.mode='portrait';render();progress();configureReference();setMode('loupe',false);root.getBoundingClientRect();mangaStage.classList.add('portrait-color-transition','portrait-active');requestAnimationFrame(()=>{if(ui.active)mangaStage.classList.add('portrait-mono')});status(record().done?'読み解き済み。付せんと赤丸を見返せます。':p.description||'');root.tabIndex=-1;root.focus({preventScroll:true});return true;
  }
  function cleanup(animate=false){
   ui.generation++;ui.busy=false;ui.active=false;for(const [id,resolve] of timers){clearTimeout(id);resolve(false)}timers.clear();releaseFull();el('.pi-oblique').hidden=true;el('.pi-oblique').removeAttribute('src');delete root.dataset.special;

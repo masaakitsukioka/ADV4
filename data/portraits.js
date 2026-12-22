@@ -220,7 +220,8 @@ window.PORTRAITS = {
         "比1-4",
         "比1-2"
       ]
-    }
+    },
+    "description": "拡大鏡で細部を調べ、画集と見比べよう。"
   },
   "portrait-4school": {
     "title": "その四「石膏の少女」",
@@ -399,12 +400,6 @@ window.PORTRAITS = {
         },
         {
           "id": "比4-3",
-          "box": [
-            0.68,
-            0.57,
-            0.93,
-            0.91
-          ],
           "refBox": null,
           "note": "髑髏を鳥かごに",
           "lines": [
@@ -413,7 +408,14 @@ window.PORTRAITS = {
               "emotion": "確信",
               "text": "（仮）髑髏の代わりに、鳥かごがある。"
             }
-          ]
+          ],
+          "line": [
+            0.3,
+            0.8,
+            0.56,
+            0.97
+          ],
+          "width": 0.05
         }
       ],
       "sameLine": {
@@ -447,6 +449,7 @@ window.PORTRAITS = {
         "比4-2",
         "比4-3"
       ]
-    }
+    },
+    "description": "拡大鏡で細部を調べ、画集と見比べよう。"
   }
 };

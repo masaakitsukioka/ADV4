@@ -147,7 +147,8 @@ window.NAME_DECKS = {
         ],
         "kind": "drawn",
         "image": "assets/backgrounds/classroom.png",
-        "caption": "真相：オカボーの勘違い。ナカコの絵を自分の絵だと思い込んだ"
+        "caption": "真相は――",
+        "captionAfterInk": "真相：オカボーの勘違い。ナカコの絵を自分の絵だと思い込んだ"
       }
     ],
     "cards": [
