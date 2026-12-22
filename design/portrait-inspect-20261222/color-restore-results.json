@@ -1,0 +1,12 @@
+[
+  {
+    "engine": "chromium",
+    "middle": "grayscale(0.591481) contrast(1.02957)",
+    "end": "none"
+  },
+  {
+    "engine": "webkit",
+    "middle": "grayscale(0.577764) contrast(1.028888)",
+    "end": "none"
+  }
+]

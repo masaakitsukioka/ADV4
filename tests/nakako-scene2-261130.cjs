@@ -107,7 +107,7 @@ async function checkScene(page) {
 
  await select(page,'investigate','当番表');await drain(page);
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),true);
- await root(page,'investigate');await listShot(page,'09-list-corridor',['掲示板','扉','当番表']);
+ await root(page,'investigate');await listShot(page,'09-list-corridor',['掲示板','扉','肖像画','当番表']);
  await root(page,'search');await listShot(page,'10-list-search',['ナカコ','オカボー','犯人']);
  await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック']);
 

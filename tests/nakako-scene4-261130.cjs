@@ -121,7 +121,7 @@ async function checkScene(page){
  await entry(page,'掲示板').click();await waitCommandMotion(page);
  assert.equal(await text(page),'掲示板に、クロ研の当番表が貼ってある。');
  await drain(page);
- assert.deepEqual(await page.locator('#commandChildren button').allTextContents(),['掲示板','扉','当番表','戻る']);
+ assert.deepEqual(await page.locator('#commandChildren button').allTextContents(),['掲示板','扉','肖像画','当番表','戻る']);
  await select(page,'investigate','当番表');
  assert((await text(page)).startsWith('クロ研の当番表だ。'));await drain(page);
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),false);

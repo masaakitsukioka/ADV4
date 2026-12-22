@@ -18,6 +18,7 @@
    Object.values(value).forEach(collect);
   }
   collect(scenario);
+  for(const p of Object.values(global.PORTRAITS||{}))flagTypes.set(p.doneFlag,'boolean');
   function validateCommandHistory(value){
    const history={};
    if(value===undefined)return history;
@@ -113,18 +114,20 @@
     }
    }
    if(p.inventory.some(i=>typeof i!=='string'||!items.has(i))||new Set(p.inventory).size!==p.inventory.length)fail();
+   const portraitProgress=global.SaikachiPortraits?global.SaikachiPortraits.validate(p.portraits,p.nameCards):{portraits:{},nameCards:[]};
+   for(const [id,portrait] of Object.entries(global.PORTRAITS||{})){const done=portraitProgress.portraits[id]?.done===true;if(flags[portrait.doneFlag]===true&&!done)fail();if(done){if(own(flags,portrait.doneFlag)&&flags[portrait.doneFlag]!==true)fail();flags[portrait.doneFlag]=true}}
    const deductionStep=p.deductionStep;
    if(deductionStep!==undefined&&(!flags.okaboChecked||flags.deductionDone||!Number.isInteger(deductionStep)||deductionStep<0||deductionStep>=scenario.questions.length))fail();
    if(!Number.isInteger(settings.textSpeed)||settings.textSpeed<0||settings.textSpeed>3||typeof settings.auto!=='boolean'||(settings.sound!==undefined&&typeof settings.sound!=='boolean')||(settings.se!==undefined&&typeof settings.se!=='boolean')||(settings.bgm!==undefined&&typeof settings.bgm!=='boolean'))fail();
    return {format:FORMAT,scenarioId:data.scenarioId,saveRevision:data.saveRevision,savedAt:data.savedAt,
-    progress:{recordRevision,room:p.room,...(deductionStep===undefined?{}:{deductionStep}),flags,inventory:[...p.inventory],visits,completedEvents,examined,listened,commandOrder,commandSeen,notebook:global.SaikachiNotebook.validate(p.notebook,scenario)},
+    progress:{recordRevision,...portraitProgress,room:p.room,...(deductionStep===undefined?{}:{deductionStep}),flags,inventory:[...p.inventory],visits,completedEvents,examined,listened,commandOrder,commandSeen,notebook:global.SaikachiNotebook.validate(p.notebook,scenario)},
     settings:{textSpeed:settings.textSpeed,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false,bgm:settings.bgm!==false}};
   }
   function snapshot(state,settings){
    const inDeduction=state.mode==='deduction'&&state.flags.okaboChecked&&!state.flags.deductionDone;
    if(!inDeduction&&!['exploration','menu'].includes(state.mode))throw new Error('会話や推理を終えてから保存してください。');
    return validate({format:FORMAT,scenarioId:scenario.meta.id,saveRevision:scenario.meta.saveRevision,
-    savedAt:new Date().toISOString(),progress:{recordRevision:2,room:state.room,...(inDeduction?{deductionStep:state.deductionStep}:{}),flags:state.flags,inventory:state.inventory,
+    savedAt:new Date().toISOString(),progress:{recordRevision:2,portraits:state.portraits||{},nameCards:state.nameCards||[],room:state.room,...(inDeduction?{deductionStep:state.deductionStep}:{}),flags:state.flags,inventory:state.inventory,
      visits:state.visits,completedEvents:state.completedEvents,examined:state.examined||{},listened:state.listened||{},commandOrder:state.commandOrder||{},commandSeen:state.commandSeen||{},notebook:state.notebook},settings:{textSpeed:settings.index,auto:settings.auto,sound:settings.sound!==false,se:settings.se!==false,bgm:settings.bgm!==false}});
   }
   function key(slot){if(!Number.isInteger(slot)||slot<1||slot>3)throw new Error('保存枠が正しくありません。');return PREFIX+scenario.meta.id+'.'+slot;}

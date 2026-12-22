@@ -67,7 +67,7 @@ function renderNotebookDoodles(key){
 function selectNotebook(key){
  if(key==='relations'&&notebookSection!=='relations'){relationGroup='all';relationFresh=null;relationPage=0}
  notebookSection=key;notebookSelection=Math.max(0,notebookSections.findIndex(s=>s[0]===key));notebookSpecial=null;$('notebook').classList.remove('nb-mail-dialogue');
- if(key==='items')notebookInventory();else if(key==='memo')notebookMemo();else if(key==='relations')showNotebookRelations();else if(key==='mail')showNotebookMail();else if(key==='help')notebookHelp();else notebookRecords(key==='load'?'load':'save');
+ if(key==='items')notebookInventory();else if(key==='memo')notebookMemo();else if(key==='relations')showNotebookRelations();else if(key==='mail')showNotebookMail();else if(key==='cards')notebookPortraitCards();else if(key==='help')notebookHelp();else notebookRecords(key==='load'?'load':'save');
  updateNotebookNav();
 }
 function enterNotebookSection(){($('panelBody').querySelector('button')||$('nbTabs').querySelector('[aria-current="page"]'))?.focus()}
@@ -87,6 +87,7 @@ function notebookMemo(){
  const q=state.flags.deductionDone?'解決　破られたページの真相がわかった':'？　誰が、なぜページを破いたのか';nbAt(nbElement('div',q,'q'),880,170);
  const next=memoEntries.find(([flag])=>!state.flags[flag]&&flag!=='deductionDone');nbAt(nbElement('div',next?'→ 次：'+(next[0]==='dutyChecked'&&!state.flags.okaboWordHeard?'旧校舎廊下でナカコに話を聞こう。':next[3]):'→ 手がかりをノートで読み返そう','next'),880,290);
 
+ nbAt(nbButton('手がかりのコマ　'+(state.nameCards||[]).length+'枚',()=>selectNotebook('cards'),'btn'),880,630);
  if(deductionReady())nbAt(nbElement('div','ヒントが揃った。『推理する』で答え合わせができる。','next'),880,740);
  if(state.flags.deductionDone)nbAt(nbButton('エンディングを読み返す',()=>{closeNotebook();say(SCENARIO.ending,showEnding)},'btn'),880,740);
  renderNotebookDoodles('memo');state.notebook.seenMemo=memoEntries.filter(([f])=>state.flags[f]).map(([f])=>f);
@@ -213,3 +214,12 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'){document.activeElement?.click();return}
  const list=[...$('panelBody').querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.disabled);if(list.length){const i=list.indexOf(document.activeElement);list[(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus()}
 },true);
+
+// A memo subpage keeps the five existing navigation tabs and their keyboard order.
+function notebookPortraitCards(){
+ const cards=(state.nameCards||[]).map(id=>Object.values(window.PORTRAITS||{}).find(p=>p.card.id===id)).filter(Boolean);
+ startNotebookView('cards','手がかりのコマ',cards.length+'枚');
+ nbAt(nbButton('メモにもどる',()=>selectNotebook('memo'),'btn'),1240,110);
+ if(!cards.length)nbAt(nbElement('div','肖像を読み解くと、手がかりのコマがここに残る。','memo'),60,240);
+ cards.forEach((p,i)=>{const c=nbAt(nbElement('article',undefined,'nb-portrait-card'),60+(i%2)*820,230+Math.floor(i/2)*370),image=nbElement('img');image.src=p.card.image||p.image;image.alt=p.card.title;c.dataset.card=p.card.id;c.appendChild(image);c.appendChild(nbElement('strong',p.card.title));c.appendChild(nbElement('p',p.card.text))});
+}

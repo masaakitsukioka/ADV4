@@ -934,6 +934,23 @@ window.SAIKACHI_SCENARIO = {
           ]
         ]
       }
+    ],
+    "portrait-corridor": [
+      {
+        "portrait": "portrait-4school",
+        "lines": [
+          [
+            "ハルキ",
+            "（仮）こんな所に、肖像画なんてあったっけ",
+            "思案"
+          ],
+          [
+            "サイジ",
+            "（仮）昔の卒業生の絵らしい。……妙に目が離せないな",
+            "思案"
+          ]
+        ]
+      }
     ]
   },
   "items": {
@@ -1334,6 +1351,12 @@ window.SAIKACHI_SCENARIO = {
         "when": {
           "noticeSeen": true
         }
+      },
+      {
+        "label": "肖像画",
+        "room": "corridor",
+        "target": "portrait-corridor",
+        "base": true
       }
     ],
     "conversations": [
@@ -2305,5 +2328,17 @@ window.SAIKACHI_SCENARIO = {
       "dutyChecked",
       "okaboChecked"
     ]
-  }
+  },
+  "portraitDisplays": [
+    {
+      "room": "corridor",
+      "portrait": "portrait-4school",
+      "box": [
+        1084,
+        300,
+        80,
+        80
+      ]
+    }
+  ]
 };

@@ -118,6 +118,7 @@ function presentDialogueLine(line){
  startTalking(speaker,emotion||'通常',text);
 }
 function resetPresentation(){
+ if(typeof resetPortraitInspect==='function')resetPortraitInspect();
  if(typeof resetCommandMotion==='function')resetCommandMotion();
  if(typeof resetMangaDeduction==='function')resetMangaDeduction();
  presentationGeneration++;stopTalking();hideItemGraphic(true);state.itemPresentation=null;

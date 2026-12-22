@@ -50,7 +50,7 @@ function commandInvestigations(roomId){
  ).map(target=>({key:commandEntryKey('target',target.id),base:true,id:target.id,label:target.name,run:()=>examine(target.id)}));
  for(const extra of SCENARIO.commands.investigations){
   if(extra.room===roomId&&Events.matches(extra.when,progress))entries.push({
-   key:commandEntryKey('extra',extra.target,extra.label),id:extra.target,label:extra.label,run:()=>examine(extra.target)
+   key:commandEntryKey('extra',extra.target,extra.label),base:!!extra.base,id:extra.target,label:extra.label,run:()=>examine(extra.target)
   });
  }
  for(const item of state.inventory.filter(item=>SCENARIO.items[item]?.room===roomId))entries.push({

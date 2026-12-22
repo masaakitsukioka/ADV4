@@ -1,0 +1,470 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "geometry": {
+      "scene": [
+        1480,
+        986
+      ],
+      "painting": {
+        "x": 486.36279296875,
+        "y": 259.91949462890625,
+        "width": 605.213134765625,
+        "height": 605.2130737304688,
+        "top": 259.91949462890625,
+        "right": 1091.575927734375,
+        "bottom": 865.132568359375,
+        "left": 486.36279296875
+      },
+      "tools": {
+        "x": 1548,
+        "y": 0,
+        "width": 360,
+        "height": 1080,
+        "top": 0,
+        "right": 1908,
+        "bottom": 1080,
+        "left": 1548
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "left": 0
+      },
+      "loupe": [
+        300,
+        300
+      ],
+      "scale": 1,
+      "filters": {
+        "paper": "grayscale(1) contrast(1.05)",
+        "header": "grayscale(1) contrast(1.05)",
+        "frame": "grayscale(1) brightness(0.9)",
+        "paint": "none",
+        "actor": "grayscale(1) contrast(1.05) brightness(1)"
+      },
+      "cast": [
+        "haruki",
+        "saiji",
+        "nakako"
+      ],
+      "shift": "0px 300px"
+    },
+    "corridor": {
+      "rect": {
+        "x": 897.91357421875,
+        "y": 272.09197998046875,
+        "width": 71.14447021484375,
+        "height": 72.00369262695312,
+        "top": 272.09197998046875,
+        "right": 969.0580444335938,
+        "bottom": 344.0956726074219,
+        "left": 897.91357421875
+      },
+      "time": "yu",
+      "filter": "sepia(0.28) saturate(0.8) brightness(0.85)"
+    },
+    "oblique": [
+      "assets/portraits/portrait-4school-oblique.webp",
+      "assets/portraits/portrait-4school-oblique-zoom.webp"
+    ],
+    "status": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 720,
+    "geometry": {
+      "scene": [
+        1480,
+        986
+      ],
+      "painting": {
+        "x": 324.24188232421875,
+        "y": 173.2796630859375,
+        "width": 403.47540283203125,
+        "height": 403.47540283203125,
+        "top": 173.2796630859375,
+        "right": 727.71728515625,
+        "bottom": 576.7550659179688,
+        "left": 324.24188232421875
+      },
+      "tools": {
+        "x": 1032,
+        "y": 0,
+        "width": 240,
+        "height": 720,
+        "top": 0,
+        "right": 1272,
+        "bottom": 720,
+        "left": 1032
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "loupe": [
+        300,
+        300
+      ],
+      "scale": 0.6666666666666666,
+      "filters": {
+        "paper": "grayscale(1) contrast(1.05)",
+        "header": "grayscale(1) contrast(1.05)",
+        "frame": "grayscale(1) brightness(0.9)",
+        "paint": "none",
+        "actor": "grayscale(1) contrast(1.05) brightness(1)"
+      },
+      "cast": [
+        "haruki",
+        "saiji",
+        "nakako"
+      ],
+      "shift": "0px 300px"
+    },
+    "corridor": {
+      "rect": {
+        "x": 598.6090698242188,
+        "y": 181.3946533203125,
+        "width": 47.42962646484375,
+        "height": 48.002471923828125,
+        "top": 181.3946533203125,
+        "right": 646.0386962890625,
+        "bottom": 229.39712524414062,
+        "left": 598.6090698242188
+      },
+      "time": "yu",
+      "filter": "sepia(0.28) saturate(0.8) brightness(0.85)"
+    },
+    "oblique": [
+      "assets/portraits/portrait-4school-oblique.webp",
+      "assets/portraits/portrait-4school-oblique-zoom.webp"
+    ],
+    "status": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "width": 852,
+    "height": 340,
+    "geometry": {
+      "scene": [
+        2045,
+        986
+      ],
+      "painting": {
+        "x": 286.1015930175781,
+        "y": 76.77251434326172,
+        "width": 178.76202392578125,
+        "height": 178.76202392578125,
+        "top": 76.77251434326172,
+        "right": 464.8636169433594,
+        "bottom": 255.53453826904297,
+        "left": 286.1015930175781
+      },
+      "tools": {
+        "x": 683.1221923828125,
+        "y": 0,
+        "width": 106.3333740234375,
+        "height": 319,
+        "top": 0,
+        "right": 789.45556640625,
+        "bottom": 319,
+        "left": 683.1221923828125
+      },
+      "stage": {
+        "x": 59,
+        "y": 0,
+        "width": 734,
+        "height": 319,
+        "top": 0,
+        "right": 793,
+        "bottom": 319,
+        "left": 59
+      },
+      "loupe": [
+        300,
+        300
+      ],
+      "scale": 0.2953703703703704,
+      "filters": {
+        "paper": "grayscale(1) contrast(1.05)",
+        "header": "grayscale(1) contrast(1.05)",
+        "frame": "grayscale(1) brightness(0.9)",
+        "paint": "none",
+        "actor": "grayscale(1) contrast(1.05) brightness(1)"
+      },
+      "cast": [
+        "haruki",
+        "saiji",
+        "nakako"
+      ],
+      "shift": "0px 300px"
+    },
+    "corridor": {
+      "rect": {
+        "x": 350.3228454589844,
+        "y": 74.6744155883789,
+        "width": 22.940704345703125,
+        "height": 23.217758178710938,
+        "top": 74.6744155883789,
+        "right": 373.2635498046875,
+        "bottom": 97.89217376708984,
+        "left": 350.3228454589844
+      },
+      "time": "yu",
+      "filter": "sepia(0.28) saturate(0.8) brightness(0.85)"
+    },
+    "oblique": [
+      "assets/portraits/portrait-4school-oblique.webp",
+      "assets/portraits/portrait-4school-oblique-zoom.webp"
+    ],
+    "status": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "width": 1920,
+    "height": 1080,
+    "geometry": {
+      "scene": [
+        1480,
+        986
+      ],
+      "painting": {
+        "x": 486.36279296875,
+        "y": 259.91949462890625,
+        "width": 605.213134765625,
+        "height": 605.2130737304688,
+        "top": 259.91949462890625,
+        "right": 1091.575927734375,
+        "bottom": 865.132568359375,
+        "left": 486.36279296875
+      },
+      "tools": {
+        "x": 1548,
+        "y": 0,
+        "width": 360,
+        "height": 1080,
+        "top": 0,
+        "right": 1908,
+        "bottom": 1080,
+        "left": 1548
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "left": 0
+      },
+      "loupe": [
+        300,
+        300
+      ],
+      "scale": 1,
+      "filters": {
+        "paper": "grayscale(1) contrast(1.05)",
+        "header": "grayscale(1) contrast(1.05)",
+        "frame": "grayscale(1) brightness(0.9)",
+        "paint": "none",
+        "actor": "grayscale(1) contrast(1.05) brightness(1)"
+      },
+      "cast": [
+        "haruki",
+        "saiji",
+        "nakako"
+      ],
+      "shift": "0px 300px"
+    },
+    "corridor": {
+      "rect": {
+        "x": 897.9149780273438,
+        "y": 272.0928649902344,
+        "width": 71.14276123046875,
+        "height": 72.00192260742188,
+        "top": 272.0928649902344,
+        "right": 969.0577392578125,
+        "bottom": 344.09478759765625,
+        "left": 897.9149780273438
+      },
+      "time": "yu",
+      "filter": "sepia(0.28) saturate(0.8) brightness(0.85)"
+    },
+    "oblique": [
+      "assets/portraits/portrait-4school-oblique.webp",
+      "assets/portraits/portrait-4school-oblique-zoom.webp"
+    ],
+    "status": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "height": 720,
+    "geometry": {
+      "scene": [
+        1480,
+        986
+      ],
+      "painting": {
+        "x": 324.24188232421875,
+        "y": 173.27967834472656,
+        "width": 403.475341796875,
+        "height": 403.47540283203125,
+        "top": 173.27967834472656,
+        "right": 727.7172241210938,
+        "bottom": 576.7550811767578,
+        "left": 324.24188232421875
+      },
+      "tools": {
+        "x": 1032,
+        "y": 0,
+        "width": 240,
+        "height": 720,
+        "top": 0,
+        "right": 1272,
+        "bottom": 720,
+        "left": 1032
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      },
+      "loupe": [
+        300,
+        300
+      ],
+      "scale": 0.6666666666666666,
+      "filters": {
+        "paper": "grayscale(1) contrast(1.05)",
+        "header": "grayscale(1) contrast(1.05)",
+        "frame": "grayscale(1) brightness(0.9)",
+        "paint": "none",
+        "actor": "grayscale(1) contrast(1.05) brightness(1)"
+      },
+      "cast": [
+        "haruki",
+        "saiji",
+        "nakako"
+      ],
+      "shift": "0px 300px"
+    },
+    "corridor": {
+      "rect": {
+        "x": 598.6099853515625,
+        "y": 181.39523315429688,
+        "width": 47.42852783203125,
+        "height": 48.00128173828125,
+        "top": 181.39523315429688,
+        "right": 646.0385131835938,
+        "bottom": 229.39651489257812,
+        "left": 598.6099853515625
+      },
+      "time": "yu",
+      "filter": "sepia(0.28) saturate(0.8) brightness(0.85)"
+    },
+    "oblique": [
+      "assets/portraits/portrait-4school-oblique.webp",
+      "assets/portraits/portrait-4school-oblique-zoom.webp"
+    ],
+    "status": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "width": 852,
+    "height": 340,
+    "geometry": {
+      "scene": [
+        2045,
+        986
+      ],
+      "painting": {
+        "x": 286.1039123535156,
+        "y": 76.77254486083984,
+        "width": 178.76202392578125,
+        "height": 178.76199340820312,
+        "top": 76.77254486083984,
+        "right": 464.8659362792969,
+        "bottom": 255.53453826904297,
+        "left": 286.1039123535156
+      },
+      "tools": {
+        "x": 683.12451171875,
+        "y": 0,
+        "width": 106.3333740234375,
+        "height": 319,
+        "top": 0,
+        "right": 789.4578857421875,
+        "bottom": 319,
+        "left": 683.12451171875
+      },
+      "stage": {
+        "x": 59.002315521240234,
+        "y": 0,
+        "width": 734,
+        "height": 319,
+        "top": 0,
+        "right": 793.0023155212402,
+        "bottom": 319,
+        "left": 59.002315521240234
+      },
+      "loupe": [
+        300,
+        300
+      ],
+      "scale": 0.2953703703703704,
+      "filters": {
+        "paper": "grayscale(1) contrast(1.05)",
+        "header": "grayscale(1) contrast(1.05)",
+        "frame": "grayscale(1) brightness(0.9)",
+        "paint": "none",
+        "actor": "grayscale(1) contrast(1.05) brightness(1)"
+      },
+      "cast": [
+        "haruki",
+        "saiji",
+        "nakako"
+      ],
+      "shift": "0px 300px"
+    },
+    "corridor": {
+      "rect": {
+        "x": 350.3232421875,
+        "y": 74.6731948852539,
+        "width": 22.943115234375,
+        "height": 23.22022247314453,
+        "top": 74.6731948852539,
+        "right": 373.266357421875,
+        "bottom": 97.89341735839844,
+        "left": 350.3232421875
+      },
+      "time": "yu",
+      "filter": "sepia(0.28) saturate(0.8) brightness(0.85)"
+    },
+    "oblique": [
+      "assets/portraits/portrait-4school-oblique.webp",
+      "assets/portraits/portrait-4school-oblique-zoom.webp"
+    ],
+    "status": "PASS"
+  }
+]
