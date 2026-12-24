@@ -1,0 +1,98 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "status": "PASS",
+    "shape": {
+      "w": 200,
+      "h": 200,
+      "margin": "-100px",
+      "handle": [
+        "18px",
+        "100px",
+        "9px -107px"
+      ],
+      "hint": "40px",
+      "shadow": "rgb(119, 119, 119) 0px 0px 0px 7px, rgb(51, 51, 51) 0px 0px 0px 9px, rgba(0, 0, 0, 0.6) 0px 14px 30px 0px, rgba(0, 0, 0, 0.4) 0px 0px 30px 0px inset"
+    },
+    "lift": {
+      "left": 385,
+      "top": 85,
+      "bg": "-742.4px -22.4px",
+      "size": "1440px 1440px"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 852,
+    "height": 340,
+    "status": "PASS",
+    "shape": {
+      "w": 200,
+      "h": 200,
+      "margin": "-100px",
+      "handle": [
+        "18px",
+        "100px",
+        "9px -107px"
+      ],
+      "hint": "40px",
+      "shadow": "rgb(119, 119, 119) 0px 0px 0px 7px, rgb(51, 51, 51) 0px 0px 0px 9px, rgba(0, 0, 0, 0.6) 0px 14px 30px 0px, rgba(0, 0, 0, 0.4) 0px 0px 30px 0px inset"
+    },
+    "lift": {
+      "left": 385,
+      "top": 85,
+      "bg": "-742.4px -22.4px",
+      "size": "1440px 1440px"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1920,
+    "height": 1080,
+    "status": "PASS",
+    "shape": {
+      "w": 200,
+      "h": 200,
+      "margin": "-100px",
+      "handle": [
+        "18px",
+        "100px",
+        "9px -107px"
+      ],
+      "hint": "40px",
+      "shadow": "rgb(119, 119, 119) 0px 0px 0px 7px, rgb(51, 51, 51) 0px 0px 0px 9px, rgba(0, 0, 0, 0.6) 0px 14px 30px 0px, rgba(0, 0, 0, 0.4) 0px 0px 30px 0px inset"
+    },
+    "lift": {
+      "left": 385,
+      "top": 85,
+      "bg": "-742.4px -22.4px",
+      "size": "1440px 1440px"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 852,
+    "height": 340,
+    "status": "PASS",
+    "shape": {
+      "w": 200,
+      "h": 200,
+      "margin": "-100px",
+      "handle": [
+        "18px",
+        "100px",
+        "9px -107px"
+      ],
+      "hint": "40px",
+      "shadow": "rgb(119, 119, 119) 0px 0px 0px 7px, rgb(51, 51, 51) 0px 0px 0px 9px, rgba(0, 0, 0, 0.6) 0px 14px 30px 0px, rgba(0, 0, 0, 0.4) 0px 0px 30px 0px inset"
+    },
+    "lift": {
+      "left": 385,
+      "top": 85,
+      "bg": "-742.4px -22.4px",
+      "size": "1440px 1440px"
+    }
+  }
+]

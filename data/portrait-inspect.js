@@ -5,7 +5,11 @@
  $('monoLayer').appendChild(root);
  const el=s=>root.querySelector(s),painting=el('.pi-painting'),frame=el('.pi-frame'),marks=el('.pi-marks'),loupe=el('.pi-loupe'),book=el('.pi-book'),ref=el('.pi-reference'),refMarks=el('.pi-ref-marks'),targets=el('.pi-targets'),card=el('.pi-card');
  const ui={active:false,id:null,p:null,mode:'loupe',busy:false,generation:0,fullImage:null,fullPromise:null,hot:null,x:.5,y:.5,refW:484,refH:648,lastFocus:null,returnFocus:null};
+ const LOUPE={radius:100,zoom:2.4,touchLift:110};
+ root.style.setProperty('--pi-loupe-size',LOUPE.radius*2+'px');
+ root.style.setProperty('--pi-loupe-radius',LOUPE.radius+'px');
  const timers=new Map();
+ function available(s){return model.available(s,record().hotspots.filter(id=>id!==ui.pendingSpot))}
  function reduced(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
  function wait(ms,token=ui.generation){return new Promise(resolve=>{const id=setTimeout(()=>{timers.delete(id);resolve(ui.active&&token===ui.generation)},reduced()?0:ms);timers.set(id,resolve)})}
  function record(){state.portraits??={};state.nameCards??=[];return state.portraits[ui.id]??={hotspots:[],diffs:[],done:false}}
@@ -23,14 +27,14 @@
   return ui.fullPromise;
  }
  function controls(){
-  for(const b of root.querySelectorAll('button'))b.disabled=ui.busy;
+  for(const b of root.querySelectorAll('button'))b.disabled=ui.busy||b.dataset.locked==='true'||(b.classList.contains('pi-sticky')&&ui.mode!=='loupe');
   $('portraitLoupeTool').setAttribute('aria-pressed',String(ui.mode==='loupe'));$('portraitCompareTool').setAttribute('aria-pressed',String(ui.mode==='compare'));
  }
  function progress(){
   const r=record();
   for(const [id,list,key] of [['portraitSpotSlots',ui.p.hotspots,'hotspots'],['portraitDiffSlots',ui.p.compare.diffs,'diffs']]){
    $(id).replaceChildren();for(const [i,s] of list.entries()){
-    const n=document.createElement('span'),got=r[key].includes(s.id);n.className='pi-slot'+(key==='diffs'?' rc':'')+(got?' got':'');n.textContent=got?(key==='diffs'?'○':s.id.split('-').at(-1)):'';n.title=s.label||s.note;n.setAttribute('aria-label',(s.label||s.note)+(s.optional?'（ご褒美・任意）':'')+(got?'：発見済み':'：未発見'));$(id).appendChild(n);
+    const n=document.createElement('span'),got=r[key].includes(s.id);n.className='pi-slot'+(key==='diffs'?' rc':'')+(got?' got':'');n.textContent=got?(key==='diffs'?'○':s.id.split('-').at(-1)):'';const label=key==='hotspots'&&!got&&!available(s)?'？':s.label||s.note;if(label==='？')n.textContent='？';n.title=label;n.setAttribute('aria-label',label+(s.optional?'（ご褒美・任意）':'')+(got?'：発見済み':'：未発見'));$(id).appendChild(n);
    }
   }
  }
@@ -45,7 +49,7 @@
  function renderMarks(freshId=null){
   marks.replaceChildren();refMarks.replaceChildren();const r=record(),[w,h]=dimensions(),occupied=[];
   for(const s of ui.p.hotspots.filter(s=>r.hotspots.includes(s.id))){
-   circle(marks,s,w,h,s.id===freshId);const [x,y]=model.center(s),g=geometry(s,w,h),sticky=document.createElement('div');sticky.className='pi-sticky';if(s.id!==freshId)sticky.style.animation='none';sticky.textContent=s.id.split('-').at(-1);sticky.dataset.spot=s.id;const base=[Math.min(w-70,x*w+g.w/2-14),Math.max(0,y*h-Math.min(g.h/2,60)-40)],candidates=[[0,0],[-80,0],[80,0],[0,72],[0,-72],[-80,72],[80,72]].map(([dx,dy])=>[Math.max(0,Math.min(w-70,base[0]+dx)),Math.max(0,Math.min(h-62,base[1]+dy))]),pos=candidates.find(([sx,sy])=>occupied.every(([ox,oy])=>sx+78<ox||sx>ox+78||sy+70<oy||sy>oy+70))||candidates[0];occupied.push(pos);sticky.style.left=pos[0]+'px';sticky.style.top=pos[1]+'px';sticky.style.transform=`rotate(${(ui.p.hotspots.indexOf(s)%3-1)*6}deg)`;marks.appendChild(sticky);
+   circle(marks,s,w,h,s.id===freshId);const [x,y]=model.center(s),g=geometry(s,w,h),sticky=document.createElement('button');sticky.className='pi-sticky';sticky.type='button';sticky.setAttribute('aria-label',s.label+'の会話を読み返す');sticky.disabled=ui.busy||ui.mode!=='loupe';sticky.onclick=()=>{if(ui.mode==='loupe')inspectSpot(s,true)};if(s.id!==freshId)sticky.style.animation='none';sticky.textContent=s.id.split('-').at(-1);sticky.dataset.spot=s.id;const base=[Math.min(w-70,x*w+g.w/2-14),Math.max(0,y*h-Math.min(g.h/2,60)-40)],candidates=[[0,0],[-80,0],[80,0],[0,72],[0,-72],[-80,72],[80,72]].map(([dx,dy])=>[Math.max(0,Math.min(w-70,base[0]+dx)),Math.max(0,Math.min(h-62,base[1]+dy))]),pos=candidates.find(([sx,sy])=>occupied.every(([ox,oy])=>sx+78<ox||sx>ox+78||sy+70<oy||sy>oy+70))||candidates[0];occupied.push(pos);sticky.style.left=pos[0]+'px';sticky.style.top=pos[1]+'px';sticky.style.transform=`rotate(${(ui.p.hotspots.indexOf(s)%3-1)*6}deg)`;marks.appendChild(sticky);
   }
   ui.p.compare.diffs.forEach((d,i)=>{if(!r.diffs.includes(d.id))return;circle(marks,d,w,h,d.id===freshId);
    const refShape=d.refBox?{id:d.id,box:d.refBox}:(ui.p.compare.ref.image?null:d);
@@ -56,23 +60,25 @@
  }
  function rebuildTargets(){
   targets.replaceChildren();const [w,h]=dimensions(),list=ui.mode==='loupe'?ui.p.hotspots:ui.p.compare.diffs;
-  list.forEach(s=>{const b=document.createElement('button'),g=geometry(s,w,h),[x,y]=model.center(s);b.className='pi-target';b.type='button';b.dataset[ui.mode==='loupe'?'hotspot':'diff']=s.id;b.setAttribute('aria-label',(ui.mode==='loupe'?'細部：':'違い：')+(s.label||s.note)+(s.optional?'（任意）':''));
+  list.forEach(s=>{const b=document.createElement('button'),g=geometry(s,w,h),[x,y]=model.center(s);b.className='pi-target';b.type='button';b.dataset[ui.mode==='loupe'?'hotspot':'diff']=s.id;const locked=ui.mode==='loupe'&&(!available(s)||record().hotspots.includes(s.id));b.dataset.locked=String(locked);b.setAttribute('aria-label',(ui.mode==='loupe'?'細部：':'違い：')+(ui.mode==='loupe'&&!available(s)?'？':s.label||s.note)+(s.optional?'（任意）':''));
    Object.assign(b.style,{left:g.x+'px',top:g.y+'px',width:Math.max(12,g.w)+'px',height:Math.max(12,g.h)+'px',transform:`rotate(${g.turn}deg)`});
-   b.onfocus=()=>{ui.lastFocus=s.id;if(ui.mode==='loupe')setLoupe(x,y)};b.onclick=()=>{if(ui.mode==='loupe')inspectSpot(s);else inspectDiff(s)};targets.appendChild(b);
+   if(ui.mode==='loupe'&&!available(s)){b.textContent='？';b.classList.add('pi-locked')}
+   if(ui.debug&&ui.mode==='loupe'){const zone=model.bounds(s,w,h),reach=model.LOUPE_HIT.reach,halo=document.createElement('div');halo.className='pi-hit-range'+(s.line?' line':'');halo.dataset.range=s.id;halo.dataset.locked=String(!available(s));if(!available(s))halo.textContent='？';Object.assign(halo.style,{left:zone.x-reach-(s.line?zone.h/2:0)+'px',top:zone.y-reach+'px',width:zone.w+reach*2+(s.line?zone.h:0)+'px',height:zone.h+reach*2+'px',transform:`rotate(${zone.turn}deg)`});targets.appendChild(halo)}
+   b.onfocus=()=>{ui.lastFocus=s.id;if(ui.mode==='loupe')setLoupe(x,y)};b.onclick=()=>{if(ui.mode==='loupe'&&!locked)inspectSpot(s);else if(ui.mode==='compare') inspectDiff(s)};targets.appendChild(b);
   });controls();
  }
  function setLoupe(x,y){
   const [w,h]=dimensions();ui.x=Math.max(0,Math.min(1,x));ui.y=Math.max(0,Math.min(1,y));
-  loupe.style.left=(34+ui.x*w)+'px';loupe.style.top=(34+ui.y*h)+'px';loupe.style.backgroundImage=`url("${ui.fullImage?.naturalWidth?ui.p.full:ui.p.image}")`;loupe.style.backgroundSize=`${w*2.4}px ${h*2.4}px`;loupe.style.backgroundPosition=`${150-ui.x*w*2.4}px ${150-ui.y*h*2.4}px`;
-  ui.hot=model.hit(ui.p.hotspots,ui.x,ui.y,h/w,record().hotspots);loupe.classList.toggle('hot',!!ui.hot);loupe.dataset.hotspot=ui.hot?.id||'';
+  loupe.style.left=(34+ui.x*w)+'px';loupe.style.top=(34+ui.y*h)+'px';loupe.style.backgroundImage=`url("${ui.fullImage?.naturalWidth?ui.p.full:ui.p.image}")`;loupe.style.backgroundSize=`${w*LOUPE.zoom}px ${h*LOUPE.zoom}px`;loupe.style.backgroundPosition=`${LOUPE.radius-ui.x*w*LOUPE.zoom}px ${LOUPE.radius-ui.y*h*LOUPE.zoom}px`;
+  ui.hot=model.hit(ui.p.hotspots,ui.x,ui.y,h/w,record().hotspots,ui.hot,w);loupe.classList.toggle('hot',!!ui.hot);loupe.dataset.hotspot=ui.hot?.id||'';
  }
  function pointer(e){
   const r=painting.getBoundingClientRect(),[w,h]=dimensions(),a=.5*Math.PI/180,c=Math.cos(a),sn=Math.sin(a),scale=r.width/(w*c+h*sn),dx=e.clientX-(r.left+r.right)/2,dy=e.clientY-(r.top+r.bottom)/2;
-  return [((dx*c+dy*sn)/scale+w/2)/w,((-dx*sn+dy*c)/scale+h/2)/h-(e.pointerType==='touch'&&ui.mode==='loupe'?130/h:0)];
+  return [((dx*c+dy*sn)/scale+w/2)/w,((-dx*sn+dy*c)/scale+h/2)/h-(e.pointerType==='touch'&&ui.mode==='loupe'?LOUPE.touchLift/h:0)];
  }
  painting.addEventListener('click',e=>{if(ui.consumeClick){ui.consumeClick=false;e.stopPropagation();e.preventDefault()}});
- painting.addEventListener('pointermove',e=>{if(!ui.active||ui.busy||ui.mode!=='loupe')return;const [x,y]=pointer(e);setLoupe(x,y)});
- painting.addEventListener('pointerdown',e=>{ui.consumeClick=false;if(ui.busy)return;ui.consumeClick=true;e.preventDefault();painting.setPointerCapture(e.pointerId);const [x,y]=pointer(e);if(ui.mode==='loupe'){setLoupe(x,y);if(e.pointerType!=='touch'&&ui.hot)inspectSpot(ui.hot)}else inspectDiff(model.hit(ui.p.compare.diffs,x,y,dimensions()[1]/600,record().diffs))});
+ frame.addEventListener('pointermove',e=>{if(!ui.active||ui.busy||ui.mode!=='loupe')return;const [x,y]=pointer(e);setLoupe(x,y)});
+ painting.addEventListener('pointerdown',e=>{ui.consumeClick=false;if(ui.busy)return;ui.consumeClick=true;e.preventDefault();painting.setPointerCapture(e.pointerId);if(e.pointerType==='touch')ui.hot=null;const [x,y]=pointer(e);if(ui.mode==='loupe'){setLoupe(x,y);if(e.pointerType!=='touch'&&ui.hot)inspectSpot(ui.hot)}else inspectDiff(model.compareHit(ui.p.compare.diffs,x,y,dimensions()[1]/600,record().diffs))});
  painting.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&!ui.busy&&ui.mode==='loupe'){const [x,y]=pointer(e);setLoupe(x,y);if(ui.hot)inspectSpot(ui.hot)}});
  function burst(s){
   if(reduced())return;const [w,h]=dimensions(),[nx,ny]=model.center(s),x=nx*w,y=ny*h,svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','-260 -260 520 520');svg.classList.add('pi-burst');svg.style.left=x+'px';svg.style.top=y+'px';let d='';
@@ -99,15 +105,15 @@
   if(!await wait(1000,token))return;image.src=ui.p.oblique[1];image.dataset.step='zoom';await image.decode().catch(()=>{});
   if(!await wait(1200,token))return;image.hidden=true;image.removeAttribute('src');delete root.dataset.special;
  }
- async function inspectSpot(s){
-  if(!s||ui.busy||!ui.active)return;const token=ui.generation;ui.busy=true;controls();ui.lastFocus=s.id;
-  const r=record(),fresh=!r.hotspots.includes(s.id);if(fresh){r.hotspots.push(s.id);playSE('newCommand')}
+ async function inspectSpot(s,replay=false){
+  if(!s||ui.busy||!ui.active||ui.mode!=='loupe'||(!replay&&(!available(s)||record().hotspots.includes(s.id))))return;const token=ui.generation;ui.busy=true;controls();ui.lastFocus=s.id;
+  const r=record(),fresh=!r.hotspots.includes(s.id);ui.pendingSpot=fresh?s.id:null;if(fresh){r.hotspots.push(s.id);playSE('newCommand')}
   renderMarks(fresh?s.id:null);progress();if(fresh){burst(s);playSE('commandClick')}
   loupe.classList.add('off');if(!await wait(650,token))return;await loadFull();if(!ui.active||token!==ui.generation)return;zoom(s);
   if(!await talk(s.lines,token))return;
   if(s.special==='oblique'&&ui.p.oblique)await oblique(token);
   if(!ui.active||token!==ui.generation)return;
-  zoom();painting.style.backgroundImage=`url("${ui.p.image}")`;renderMarks();ui.busy=false;controls();loupe.classList.toggle('off',ui.mode!=='loupe');await checkDone(token);focusTarget();
+  ui.pendingSpot=null;zoom();painting.style.backgroundImage=`url("${ui.p.image}")`;renderMarks();ui.busy=false;progress();rebuildTargets();controls();loupe.classList.toggle('off',ui.mode!=='loupe');setLoupe(ui.x,ui.y);if(!replay)await checkDone(token);focusTarget();
  }
  async function inspectDiff(d){
   if(ui.busy||!ui.active)return;const token=ui.generation;ui.busy=true;controls();
@@ -116,7 +122,7 @@
   renderMarks(fresh?d.id:null);progress();if(fresh)burst(d);if(!await wait(500,token))return;
   if(!await talk(d.lines,token))return;renderMarks();ui.busy=false;controls();await checkDone(token);focusTarget();
  }
- function focusTarget(){if(!ui.active||ui.busy)return;const b=[...targets.children].find(b=>(b.dataset.hotspot||b.dataset.diff)===ui.lastFocus);(b||$('portraitBack')).focus({preventScroll:true})}
+ function focusTarget(){if(!ui.active||ui.busy)return;const b=[...targets.children].find(b=>(b.dataset.hotspot||b.dataset.diff)===ui.lastFocus);(b&&!b.disabled?b:marks.querySelector(`[data-spot="${ui.lastFocus}"]`)||$('portraitBack')).focus({preventScroll:true})}
  async function checkDone(token){
   const r=record();if(r.done||!model.complete(ui.id,r))return;
   ui.busy=true;controls();if(!await wait(400,token))return;
@@ -129,7 +135,7 @@
  }
  async function setMode(mode,introduce=true){
   if(!ui.active||ui.busy)return;ui.mode=mode;root.dataset.mode=mode;book.classList.toggle('open',mode==='compare');frame.style.left=mode==='compare'?'690px':'400px';frame.style.transform=mode==='compare'?'scale(.9)':'';loupe.classList.toggle('off',mode!=='loupe');painting.style.cursor=mode==='loupe'?'none':'pointer';
-  $('portraitLoupeTool').classList.toggle('on',mode==='loupe');$('portraitCompareTool').classList.toggle('on',mode==='compare');rebuildTargets();
+  $('portraitLoupeTool').classList.toggle('on',mode==='loupe');$('portraitCompareTool').classList.toggle('on',mode==='compare');rebuildTargets();controls();
   if(mode==='loupe'){await loadFull();if(ui.active&&ui.mode==='loupe')setLoupe(ui.x,ui.y)}else{
    releaseFull();playSE('commandClick');
    if(introduce&&!record().diffs.length){const token=ui.generation;ui.busy=true;controls();if(!await wait(650,token))return;await talk([{speaker:'ハルキ',emotion:'通常',text:'（仮）元の絵と並べて、違う所を探そう。'}],token);if(ui.active&&token===ui.generation){ui.busy=false;controls()}}
@@ -153,14 +159,14 @@
  function open(id,options={}){
   const p=window.PORTRAITS[id];if(!Object.hasOwn(window.PORTRAITS,id)||!p||deductionActive)return false;
   if(notebookOpen)closeNotebook();
-  resetPortraitInspect();resetCommandMotion();closeDialogueLayer();ui.active=true;ui.id=id;ui.p=p;ui.debug=!!options.debug;mangaStage.classList.toggle('portrait-debug',ui.debug);ui.generation++;ui.busy=false;ui.mode='loupe';ui.returnFocus=document.activeElement;ui.lastFocus=null;record();
+  resetPortraitInspect();resetCommandMotion();closeDialogueLayer();ui.active=true;ui.id=id;ui.p=p;ui.debug=!!options.debug;mangaStage.classList.toggle('portrait-debug',ui.debug);ui.generation++;ui.busy=false;ui.mode='loupe';ui.returnFocus=document.activeElement;ui.lastFocus=null;ui.hot=null;ui.pendingSpot=null;record();
   root.style.setProperty('--pi-image-h',dimensions()[1]+'px');root.dataset.portrait=id;root.dataset.mode='loupe';root.hidden=false;card.hidden=true;el('.pi-oblique').hidden=true;el('.pi-plate').textContent=p.title;painting.style.backgroundImage=`url("${p.image}")`;
   const pic=el('.pi-card-pic');pic.style.backgroundImage=`url("${p.card.image||p.image}")`;pic.style.backgroundSize='cover';pic.style.backgroundPosition='center';
   if(!p.card.image&&p.card.crop){const [x0,y0,x1,y1]=p.card.crop,[iw,ih]=p.size,k=Math.min(294/(iw*(x1-x0)),374/(ih*(y1-y0)));pic.style.backgroundSize=`${iw*k}px ${ih*k}px`;pic.style.backgroundPosition=`${147-(x0+x1)/2*iw*k}px ${187-(y0+y1)/2*ih*k}px`;}el('.pi-card-text').replaceChildren(document.createTextNode(p.card.title));const detail=document.createElement('small');detail.textContent=p.card.text;el('.pi-card-text').appendChild(detail);
   state.mode='portrait';render();progress();configureReference();setMode('loupe',false);root.getBoundingClientRect();mangaStage.classList.add('portrait-color-transition','portrait-active');requestAnimationFrame(()=>{if(ui.active)mangaStage.classList.add('portrait-mono')});status(record().done?'読み解き済み。付せんと赤丸を見返せます。':p.description||'');root.tabIndex=-1;root.focus({preventScroll:true});return true;
  }
  function cleanup(animate=false){
-  ui.generation++;ui.busy=false;ui.active=false;for(const [id,resolve] of timers){clearTimeout(id);resolve(false)}timers.clear();releaseFull();el('.pi-oblique').hidden=true;el('.pi-oblique').removeAttribute('src');delete root.dataset.special;
+  ui.generation++;ui.busy=false;ui.active=false;ui.hot=null;ui.pendingSpot=null;for(const [id,resolve] of timers){clearTimeout(id);resolve(false)}timers.clear();releaseFull();el('.pi-oblique').hidden=true;el('.pi-oblique').removeAttribute('src');delete root.dataset.special;
   zoom();frame.style.transform='';card.hidden=true;card.className='pi-card';mangaStage.classList.remove('portrait-active','portrait-mono','portrait-talk','portrait-debug');if(!animate)mangaStage.classList.remove('portrait-color-transition');$('menu').classList.remove('pi-bump');
  }
  function close(){

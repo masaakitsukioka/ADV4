@@ -1,0 +1,409 @@
+assets.cjs: PASS (0.4s)
+PASS: 126 PNG dimensions (70 existing + 54 Nakako portraits + 2 backgrounds), masks and aligned frame registrations, asset definitions, target coordinate transforms at 3 sizes, image success/failure and stale image callbacks
+
+bgm-261205.cjs: PASS (12.9s)
+PASS chromium: title and real AAC loops, crossfade, persistent exploration music, deduction timing, continuous deduction and resolution fade, saved BGM settings, visibility and failed fetch
+
+char-bleed-261205.cjs: PASS (1.6s)
+PASS 912×420: three portraits and both bottom corners of each sheet
+PASS 844×390: three portraits and both bottom corners of each sheet
+PASS 1366×1024: three portraits and both bottom corners of each sheet
+PASS 1920×1080: three portraits and both bottom corners of each sheet
+
+cmd-261120.cjs: PASS (5.3s)
+PASS: retained portrait frames, 9 viewport/rotation checks, shared zone, fixed base rows, eight single-line targets, stamp return, no arrow, reset
+
+apple-layout-261121.cjs: PASS (24.7s)
+PASS iphone-se 667 375
+PASS iphone-mini 812 375
+PASS iphone-16 852 393
+PASS iphone-17 874 402
+PASS iphone-air 912 420
+PASS iphone-plus 932 430
+PASS iphone-max 956 440
+PASS ipad-mini 1133 744
+PASS ipad-11 1180 820
+PASS ipad-pro-11 1210 834
+PASS ipad-air-13 1366 1024
+PASS ipad-13 1376 1032
+PASS mac-air 1470 830
+PASS macbook 1512 860
+PASS fhd 1920 1080
+PASS monitor 2560 1305
+PASS air-safari 912 356
+PASS 16-safari 852 340
+PASS ipad-safari 1180 760
+PASS asymmetric left-only safe area and bottom-only home bar
+
+cmd-twoline-261205.cjs: PASS (7.3s)
+PASS 1920×1080: show and crowded investigation
+PASS 1280×720: show and crowded investigation
+PASS 852×340: show and crowded investigation
+PASS 1180×820: show and crowded investigation
+
+conditions.cjs: PASS (0.1s)
+PASS: condition/effect/once/visit unit tests; scenario JS/JSON equality
+
+debug-261118.cjs: PASS (14.5s)
+PASS 1920x1080
+PASS 1280x720
+PASS 390x844: rotation notice
+
+debug-dialogue.cjs: PASS (2.3s)
+PASS 1920x1080: 267 dialogue entries
+PASS 1280x720: 267 dialogue entries
+PASS 390x844: rotation notice
+
+deduce-261118.cjs: PASS (15.5s)
+PASS 1920x1080
+PASS 1280x720
+PASS 390x844: rotation notice
+
+cmd-motion-261205.cjs: PASS (47.5s)
+START 1920 1080
+BASE 1920
+OPEN 1920
+CLOSED 1920
+PASS 1920 1080 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only
+START 1280 720
+BASE 1280
+OPEN 1280
+CLOSED 1280
+PASS 1280 720 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only
+START 852 340
+BASE 852
+OPEN 852
+CLOSED 852
+PASS 852 340 per-item exact timing, scene occlusion, shared zone, busy input, selected hold, close/back/Esc, move reset, stamp gaps, 8 one-line cutouts, reduced opacity only
+
+deduce-command-261206.cjs: PASS (16.7s)
+PASS 1920 1080 readiness, one discovery, travel/load, fixed chat, full heartbeat, keyboard, confirmation and entry, completed save
+PASS 1280 720 readiness, one discovery, travel/load, fixed chat, full heartbeat, keyboard, confirmation and entry, completed save
+PASS 852 340 readiness, one discovery, travel/load, fixed chat, full heartbeat, keyboard, confirmation and entry, completed save
+
+deduce-crash-recovery-261121.cjs: PASS (21.5s)
+PASS chromium automatic save, interrupted recovery, marker cleared, storage denial, manual slot preserved
+PASS webkit automatic save, interrupted recovery, marker cleared, storage denial, manual slot preserved
+
+deduce-polish.cjs: PASS (13.4s)
+PASS: questions at nine sizes with compact compose inside scene, q3/q4 no overlap, varied sidebar/no duplicate number, accessible stamp artwork, solved reveal/hold/fade timing, live ending scene and reset
+
+expr-a.cjs: PASS (2.6s)
+PASS: six expression images, full-image blink/mouth frames, character-specific mappings and missing-tag fallbacks
+
+idle.cjs: PASS (53.4s)
+PASS: real 15s exploration/10s dialogue waits, 70ms blink frames, 400ms separation, 180ms double blink, choices/deduction, reduced-motion blink/mouth, shared breathing and expression hop
+
+deduce-name-261222.cjs: PASS (98.9s)
+PASS chromium 1920 1080 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium 1280 720 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium 852 340 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium sample debug cards and seven panels
+PASS webkit 1920 1080 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit 1280 720 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit 852 340 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit sample debug cards and seven panels
+
+ios-audio-261205.cjs: PASS (2.4s)
+PASS chromium: failed resume, gesture retry, interrupted/suspended recovery, audio session, and independent settings
+PASS webkit: failed resume, gesture retry, interrupted/suspended recovery, audio session, and independent settings
+
+inspect-name-fix-261222.cjs: PASS (32.4s)
+PASS chromium 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS chromium 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+
+landscape-only-261121.cjs: PASS (10.9s)
+PASS 1920 1080
+PASS 1280 720
+PASS 912 356
+PASS 912 420
+PASS 844 390
+PASS 667 375
+PASS 915 412
+PASS 1180 820
+PASS portrait pause/resume, manifest and 50px safe areas
+
+logic.cjs: PASS (2.4s)
+PASS: room-local commands, once-only acquisition, current movement and visits
+
+manga-fix1.cjs: PASS (7.0s)
+PASS: six enlarged command rows have operable letter centres; corridor targets on arrival/click; no orphan arrow; paper choices; all five deduction leads readable; audit rejects narrow/clipped text
+
+manga-fix2.cjs: PASS (12.0s)
+PASS: permanent paper/actors; retained expressions; normal 26ms typing; stale command focus Enter/Space; per-item cutout transition; returns to base after dialogue; listener completion/save/legacy/validation; room/new-game reset
+
+layout-261205.cjs: PASS (28.6s)
+PASS fhd scene A, anchors, stamp gaps, enlarged five-character ruler clearance, dialogue, five deduction layouts, Nakako
+PASS hd scene A, anchors, stamp gaps, enlarged five-character ruler clearance, dialogue, five deduction layouts, Nakako
+PASS iphone scene A, anchors, stamp gaps, enlarged five-character ruler clearance, dialogue, five deduction layouts, Nakako
+PASS ipad scene A, anchors, stamp gaps, enlarged five-character ruler clearance, dialogue, five deduction layouts, Nakako
+
+manga-rebuild.cjs: PASS (10.1s)
+PASS: examination mark, speaker/name/body/inline advance, choices, notebook, movement, rotated cover coordinates, 8 time/place renders, light cache and screenshots
+
+memo-split-model-261222.cjs: PASS (0.1s)
+PASS closed pickup, in-place open replacement and NEW reset, all show branches, legacy inventory migration, ordered mysteries and notebook validation
+
+menu-note-261120.cjs: PASS (11.0s)
+PASS: five tabs/keyboard, P from every page, persistent arrival/read/reaction, inline PHS selection, 3-slot save/load/settings/legacy, 5-person original chart and 17-person grouped views/no overlap, unchanged five-person labels, ArmedLemon swap, empty doodles, deduction lock, 1920/1280 screenshots
+
+menu-phs-browser.cjs: PASS (6.3s)
+PASS: persistent/deferred arrival, five-tab navigation, inline PHS/reactions/read state, actual 3-slot save/load/title/legacy, unscrolled relation chart at three sizes, memo full text, focus trap, touch, deduction lock
+
+menu-phs.cjs: PASS (0.1s)
+PASS: conditional one-time receipt, unread/read, undiscovered nodes, conditional real names, hinted/deceased records, relation update tokens, save roundtrip, old saves, invalid notebook rejection, scenario equality.
+
+mobile-landscape-261120.cjs: PASS (3.7s)
+PASS 1280x720: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 14.7px
+PASS 912x356: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 17.3px
+PASS 912x420: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 16.1px
+PASS 844x390: stage positions, both characters, dialogue and deduction
+  8 entries: smallest hit area 15.4px
+PASS 667x375: stage positions, both characters, dialogue and deduction
+PASS: visual viewport resize/scroll, offsets and asymmetric safe-area protection
+
+nakako-261121.cjs: PASS (23.2s)
+PASS: persistent room cast, expressions, wet animation, reduced motion, conversation and save restore
+
+nakako-animation-unit.cjs: PASS (0.0s)
+PASS: brow sequence/timing, blink and talk priority, cancellation, wet cycle, reduced motion
+
+memo-split-261222.cjs: PASS (88.0s)
+PASS chromium 1920 1080 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves
+PASS chromium 852 340 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves
+PASS webkit 1920 1080 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves
+PASS webkit 852 340 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves
+
+nakako-scene-261130.cjs: PASS (49.2s)
+PASS: first meeting, persistent room cast, search, six listening stages, checkmarks, all show variants, deduction return, promise mail, ten emotions and legacy save.
+
+nakako-scene2-261130.cjs: PASS (43.4s)
+Longest ending line: 2 page(s)
+PASS: clue prerequisite and old checkmarks, room cast, speaker lighting, eight list items and ending pagination
+
+nakako-scene3-261130.cjs: PASS (62.1s)
+PASS: discovery order, one-time and reduced-motion animation, save persistence, room transfer, search, listening and showing
+
+name-model-261222.cjs: PASS (0.1s)
+PASS normalized name drafts, invalid decks/cards/answers, duplicate placement, old saves, idempotent acquisition, all acquisition flags and readiness
+[
+  {
+    "route": ".investigations.shelf.0",
+    "flag": "sketchFound",
+    "card": "card-nakako-sketch"
+  },
+  {
+    "route": ".investigations.desk.0",
+    "flag": "layoutChecked",
+    "card": "card-layout"
+  },
+  {
+    "route": ".investigations.dutyRoster.0",
+    "flag": "dutyChecked",
+    "card": "card-duty"
+  },
+  {
+    "route": ".items.オカボーのスケッチブック.events.0",
+    "flag": "okaboChecked",
+    "card": "card-okabo"
+  }
+]
+PASS all nine sample images are exact copies of supplied reference bytes
+
+nakako-scene4-261130.cjs: PASS (33.9s)
+Checked 267 scripted lines for kinsoku; full-width row 17 → 21 characters
+Ending line lengths: [ 21, 22, 21 ]
+PASS: roster, direct PHS, wrapping, closed move lists, Nakako name, shared and item checkmarks, neutral expressions, and seven-panel name deduction
+
+portrait-animation.cjs: PASS (8.9s)
+PASS: closed/half/open mouth cycle, immediate close after reveal, idle half/closed/open blink and no simultaneous speaking blink
+
+portrait-model-261222.cjs: PASS (0.1s)
+PASS: normalized boxes/line distance, overlapping optional reward, required completion, save/card validation, old-save defaults, optional corridor detour
+
+presentation-resolution.cjs: PASS (0.1s)
+PASS: aligned full-portrait replacement, closed base, missing/invalid fallback, no stacked image
+
+qa-deduction-hit-261121.cjs: PASS (14.0s)
+PASS chromium 852x340: deduction text tap and confirmation
+PASS chromium 912x356: deduction text tap and confirmation
+PASS chromium 667x375: deduction text tap and confirmation
+PASS webkit 852x340: deduction text tap and confirmation
+PASS webkit 912x356: deduction text tap and confirmation
+PASS webkit 667x375: deduction text tap and confirmation
+
+qa-fix1-261121.cjs: PASS (25.4s)
+PASS chromium 852 340 partial, filled, wrong
+PASS chromium 912 356 partial, filled, wrong
+PASS chromium 667 375 partial, filled, wrong
+PASS chromium 812 375 partial, filled, wrong
+PASS chromium 852 393 partial, filled, wrong
+PASS chromium 912 420 partial, filled, wrong
+PASS chromium 1180 820 partial, filled, wrong
+PASS chromium 1920 1080 partial, filled, wrong
+PASS webkit 852 340 partial, filled, wrong
+PASS webkit 912 356 partial, filled, wrong
+PASS webkit 667 375 partial, filled, wrong
+PASS webkit 812 375 partial, filled, wrong
+PASS webkit 852 393 partial, filled, wrong
+PASS webkit 912 420 partial, filled, wrong
+PASS webkit 1180 820 partial, filled, wrong
+PASS webkit 1920 1080 partial, filled, wrong
+
+qa-fix1-notebook-261121.cjs: PASS (12.5s)
+PASS chromium 852 340 tabs, real names, toast and dialogue
+PASS chromium 912 356 tabs, real names, toast and dialogue
+PASS chromium 667 375 tabs, real names, toast and dialogue
+PASS chromium 812 375 tabs, real names, toast and dialogue
+PASS chromium 852 393 tabs, real names, toast and dialogue
+PASS chromium 912 420 tabs, real names, toast and dialogue
+PASS chromium 1180 820 tabs, real names, toast and dialogue
+PASS chromium 1920 1080 tabs, real names, toast and dialogue
+PASS webkit 852 340 tabs, real names, toast and dialogue
+PASS webkit 912 356 tabs, real names, toast and dialogue
+PASS webkit 667 375 tabs, real names, toast and dialogue
+PASS webkit 812 375 tabs, real names, toast and dialogue
+PASS webkit 852 393 tabs, real names, toast and dialogue
+PASS webkit 912 420 tabs, real names, toast and dialogue
+PASS webkit 1180 820 tabs, real names, toast and dialogue
+PASS webkit 1920 1080 tabs, real names, toast and dialogue
+
+qa-lifetime-261121.cjs: PASS (3.0s)
+[{"virtualMinutes":0,"cycles":0,"heapBytes":2221324,"heapTotalBytes":2949120,"nodes":3633,"documents":3,"listeners":96},{"virtualMinutes":10,"cycles":20,"heapBytes":2376068,"heapTotalBytes":3211264,"nodes":3675,"documents":3,"listeners":122},{"virtualMinutes":20,"cycles":40,"heapBytes":2404708,"heapTotalBytes":3211264,"nodes":3681,"documents":3,"listeners":122},{"virtualMinutes":30,"cycles":60,"heapBytes":2417960,"heapTotalBytes":3211264,"nodes":3675,"documents":3,"listeners":122}]
+
+qa-loading-261121.cjs: FAIL (10.3s)
+PASS chromium: slow font shows loading and falls back after 8s
+page.waitForFunction: ReferenceError: Can't find variable: $
+    at /Volumes/Extreme SSD/ADV4/tests/qa-loading-261121.cjs:2:574 {
+  log: []
+}
+
+qa-notebook-layout-261121.cjs: PASS (3.5s)
+PASS 844x390: relation labels and PHS instructions
+PASS 667x375: relation labels and PHS instructions
+PASS 912x420: relation labels and PHS instructions
+PASS 956x440: relation labels and PHS instructions
+PASS 852x340: relation labels and PHS instructions
+
+portrait-inspect-261222.cjs: PASS (76.9s)
+PASS chromium 1920 1080 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS chromium 1280 720 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS chromium 852 340 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS chromium debug first portrait and normalized cord
+PASS chromium 0.8s monochrome, 650ms discovery, 1.55 zoom, raised cast, oblique sequence and color/resource restore
+PASS webkit 1920 1080 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS webkit 1280 720 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS webkit 852 340 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS webkit debug first portrait and normalized cord
+PASS webkit 0.8s monochrome, 650ms discovery, 1.55 zoom, raised cast, oblique sequence and color/resource restore
+
+qa-settings-261121.cjs: PASS (6.4s)
+PASS chromium: five settings, three slots, overwrite and reload restored
+PASS webkit: five settings, three slots, overwrite and reload restored
+
+qa-ui-261121.cjs: PASS (84.2s)
+PASS chromium-852x340 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-912x356 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-667x375 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-912x420 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-956x440 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1180x820 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1376x1032 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1512x860 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS chromium-1920x1080 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-852x340 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-912x356 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-667x375 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-912x420 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-956x440 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1180x820 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1376x1032 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1512x860 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+PASS webkit-1920x1080 guide, 5 and 17 people, groups, NEW, keyboard, overflow
+
+qa-webkit-261121.cjs: PASS (7.4s)
+PASS WebKit 912x420: tap, keyboard, menu, rotation pause/resume
+PASS WebKit 1180x820: tap, keyboard, menu, rotation pause/resume
+PASS WebKit: denied storage on load and save shows an error without crashing
+
+qa-worker-261121.cjs: PASS (6.5s)
+PASS chromium worker: [{"label":"朝","ms":675,"frames":41,"bitmap":{"width":1920,"height":1080}},{"label":"昼","ms":0,"frames":0,"bitmap":null},{"label":"放課後","ms":351,"frames":20,"bitmap":{"width":1920,"height":1080}},{"label":"夜","ms":356,"frames":22,"bitmap":{"width":1920,"height":1080}}]
+PASS webkit worker: [{"label":"朝","ms":1470,"frames":44,"bitmap":{"width":1920,"height":1080}},{"label":"昼","ms":0,"frames":0,"bitmap":null},{"label":"放課後","ms":654,"frames":20,"bitmap":{"width":1920,"height":1080}},{"label":"夜","ms":635,"frames":19,"bitmap":{"width":1920,"height":1080}}]
+
+saves.cjs: PASS (1.2s)
+PASS: examination save/restore, old-save migration, rejection of malformed keys, new-game reset and retained slot
+
+scene-transfers.cjs: PASS (1.4s)
+PASS: place stamp/background transition, shared manuscript dialogue and exit guard, restart restores manga stage
+
+se-261118.cjs: PASS (1.2s)
+PASS: real movement and item acquisition timing, no repeat/show/load sounds, multiple items, separate OFF setting and legacy saves
+
+se-deduce-files-261205.cjs: PASS (6.4s)
+PASS chromium: six deduction samples, cue timing and gain, reduced motion, mute and synthesized fallback
+
+short-screen-261205.cjs: PASS (1.6s)
+PASS 912×356: speaker, three lines, print clearance, and paper bleed
+PASS 844×340: speaker, three lines, print clearance, and paper bleed
+PASS 740×360: speaker, three lines, print clearance, and paper bleed
+PASS 1920×1080: speaker, three lines, print clearance, and paper bleed
+PASS choice positioning on resize and deduction dialogue
+
+sound2-deduce-261205.cjs: PASS (8.1s)
+PASS: narration, gain, manual advance, control exclusion, discovery, command and mail sounds, deduction fallback timing and color
+
+stability.cjs: PASS (7.8s)
+PASS: reveal/advance, IME and repeated-key guards, native button activation, choice cancels automatic advance, stale dialogue stays closed
+
+story.cjs: PASS (0.1s)
+PASS: command-only story, room-local discovery, random chat, transition ordering, no deduction exit, persistent problem window, ABC replacement/swapping, three saves, restart, legacy saves, three-line message pagination.
+PASS: no-repeat incident priority then ten daily chats per scene, saveable chat history, show excludes Saiji, item discovery/inspection/show variants, narration portraits, instant writing dismissal with persistent actors, success/reveal choreography.
+
+transfers.cjs: PASS (1.4s)
+PASS: retired file-transfer UI absent; three current save slots and denied/quota storage handled
+
+ui-layout.cjs: PASS (10.5s)
+PASS 1920x1080: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 1280x720: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 1024x768: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 768x1024: rotation notice and input disabled
+PASS 844x390: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 667x375: all dialogue pages, q5, five notebook tabs, relation labels, populated title saves
+PASS 390x844: rotation notice and input disabled
+PASS 375x667: rotation notice and input disabled
+PASS 360x640: rotation notice and input disabled
+
+qa-playthrough-261121.cjs: PASS (297.8s)
+PASS chromium iphone-se warnings 0
+PASS chromium iphone-mini warnings 0
+PASS chromium iphone-16 warnings 0
+PASS chromium iphone-17 warnings 0
+PASS chromium iphone-air warnings 0
+PASS chromium iphone-plus warnings 0
+PASS chromium iphone-max warnings 0
+PASS chromium ipad-mini warnings 0
+PASS chromium ipad-11 warnings 0
+PASS chromium ipad-pro-11 warnings 0
+PASS chromium ipad-air-13 warnings 0
+PASS chromium ipad-13 warnings 0
+PASS chromium mac-air warnings 0
+PASS chromium macbook warnings 0
+PASS chromium fhd warnings 0
+PASS chromium monitor warnings 0
+PASS chromium air-safari warnings 0
+PASS chromium 16-safari warnings 0
+PASS chromium ipad-safari warnings 0
+PASS webkit iphone-air warnings 0
+PASS webkit ipad-11 warnings 0
+
+deduce-crash-measure-261121.cjs: PASS (63.8s)
+PASS webkit iphone-air warnings 0
+
+deduce-crash-memory-261121.cjs: PASS (4.6s)
+PASS chromium bounded portrait cache/canvas, single lighting bitmap, worker release, deduction layer
+PASS webkit bounded portrait cache/canvas, single lighting bitmap, worker release, deduction layer

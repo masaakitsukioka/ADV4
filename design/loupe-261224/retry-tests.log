@@ -1,0 +1,3 @@
+qa-loading-261121.cjs: PASS (22.5s)
+PASS chromium: slow font shows loading and falls back after 8s
+PASS webkit: slow font shows loading and falls back after 8s

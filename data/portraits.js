@@ -250,6 +250,11 @@ window.PORTRAITS = {
             "speaker": "サイジ",
             "emotion": "確信",
             "text": "（仮）描き手が残したものかもしれない。"
+          },
+          {
+            "speaker": "ハルキ",
+            "emotion": "通常",
+            "text": "（仮）……髪に、何か付いてる。"
           }
         ],
         "box": [
@@ -261,6 +266,7 @@ window.PORTRAITS = {
       },
       {
         "id": "4-2",
+        "after": "4-1",
         "label": "花飾り",
         "sfx": "キラ",
         "lines": [

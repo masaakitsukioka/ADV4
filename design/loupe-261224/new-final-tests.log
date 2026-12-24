@@ -1,0 +1,5 @@
+PASS model: 36/56/12 geometry, gating, nearest overlap, first-portrait line, found exclusion, compare unchanged, old records
+PASS chromium 1920 1080 size/touch, face-gated flower +30px, found exclusion, sticky replay without SE/NEW/count changes, old save
+PASS chromium 852 340 size/touch, face-gated flower +30px, found exclusion, sticky replay without SE/NEW/count changes, old save
+PASS webkit 1920 1080 size/touch, face-gated flower +30px, found exclusion, sticky replay without SE/NEW/count changes, old save
+PASS webkit 852 340 size/touch, face-gated flower +30px, found exclusion, sticky replay without SE/NEW/count changes, old save

@@ -11,7 +11,7 @@ for(const [id,p] of Object.entries(P)){
 }
 assert(M.contains({box:[.4,.2,.6,.4]},.5,.3));assert(!M.contains({box:[.4,.2,.6,.4]},.61,.3));
 const cord=P['portrait-1father'].hotspots.find(s=>s.line);assert(M.contains(cord,...M.center(cord),2048/1530));assert(!M.contains(cord,.4,.8,2048/1530));
-const p4=P['portrait-4school'],flower=p4.hotspots.find(s=>s.optional);assert.equal(M.hit(p4.hotspots,...M.center(flower),1).id,'4-2');
+const p4=P['portrait-4school'],flower=p4.hotspots.find(s=>s.optional);assert.equal(M.hit(p4.hotspots,...M.center(flower),1).id,'4-1');assert.equal(M.hit(p4.hotspots,...M.center(flower),1,['4-1']).id,'4-2');
 const scenario=context.window.SAIKACHI_SCENARIO,saves=context.window.SaikachiSaves.create(scenario,()=>({})),state={mode:'exploration',room:scenario.initial.room,flags:{...scenario.initial.flags},inventory:[],visits:{[scenario.initial.room]:1},completedEvents:{}};
 let save=plain(saves.snapshot(state,{index:3,auto:false}));delete save.progress.portraits;delete save.progress.nameCards;assert.deepEqual(plain(saves.validate(save).progress.portraits),{});assert.deepEqual(plain(saves.validate(save).progress.nameCards),[]);
 state.portraits={'portrait-4school':{hotspots:[...p4.required.hotspots],diffs:[...p4.required.diffs],done:true}};state.nameCards=[p4.card.id];state.flags[p4.doneFlag]=true;save=plain(saves.snapshot(state,{index:3,auto:false}));assert.equal(saves.validate(save).progress.portraits['portrait-4school'].done,true);

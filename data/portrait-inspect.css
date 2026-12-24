@@ -29,11 +29,11 @@
 #portraitInspect .pi-target{position:absolute;opacity:0;border:0;background:none;pointer-events:none;padding:0}
 #portraitInspect .pi-target:focus-visible{opacity:1;outline:4px dashed var(--pi-red);background:#ffffff22}
 #portraitInspect .pi-plate{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);background:linear-gradient(#b69a5c,#8c7038);color:#2a1c0a;font:700 15px var(--font-head);padding:5px 18px;border-radius:2px;box-shadow:0 2px 4px #0008;letter-spacing:.1em;white-space:nowrap;transition:filter .8s ease}
-#portraitInspect .pi-loupe{position:absolute;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;z-index:5;background-repeat:no-repeat;box-shadow:0 0 0 10px #8a6a2a,0 0 0 13px #3b2a10,0 14px 30px #0009,inset 0 0 30px #0006;transition:box-shadow .2s}
+#portraitInspect .pi-loupe{position:absolute;width:var(--pi-loupe-size);height:var(--pi-loupe-size);margin:calc(-1 * var(--pi-loupe-radius)) 0 0 calc(-1 * var(--pi-loupe-radius));border-radius:50%;pointer-events:none;z-index:5;background-repeat:no-repeat;box-shadow:0 0 0 7px #8a6a2a,0 0 0 9px #3b2a10,0 14px 30px #0009,inset 0 0 30px #0006;transition:box-shadow .2s}
 #portraitInspect .pi-loupe::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffff59,transparent 32%)}
-#portraitInspect .pi-loupe::after{content:"";position:absolute;left:50%;top:100%;width:26px;height:150px;margin-left:-13px;margin-top:10px;background:linear-gradient(90deg,#2a1d0c,#6b4f22,#2a1d0c);border-radius:6px;transform-origin:50% -160px;transform:rotate(-35deg)}
-#portraitInspect .pi-loupe.hot{box-shadow:0 0 0 10px var(--pi-red),0 0 0 13px #5a120c,0 14px 30px #0009,inset 0 0 30px #0006}
-#portraitInspect .pi-loupe .pi-hint{position:absolute;right:-6px;top:-30px;font:900 54px var(--font-head);color:var(--pi-red);transform:rotate(12deg);opacity:0;transition:opacity .15s;text-shadow:0 0 6px #fff}
+#portraitInspect .pi-loupe::after{content:"";position:absolute;left:50%;top:100%;width:18px;height:100px;margin-left:-9px;margin-top:7px;background:linear-gradient(90deg,#2a1d0c,#6b4f22,#2a1d0c);border-radius:6px;transform-origin:50% -107px;transform:rotate(-35deg)}
+#portraitInspect .pi-loupe.hot{box-shadow:0 0 0 7px var(--pi-red),0 0 0 9px #5a120c,0 14px 30px #0009,inset 0 0 30px #0006}
+#portraitInspect .pi-loupe .pi-hint{position:absolute;right:-4px;top:-20px;font:900 40px var(--font-head);color:var(--pi-red);transform:rotate(12deg);opacity:0;transition:opacity .15s;text-shadow:0 0 6px #fff}
 #portraitInspect .pi-loupe.hot .pi-hint{opacity:1;animation:piHint .5s ease-in-out infinite alternate}
 @keyframes piHint{to{transform:rotate(12deg) translateY(-6px)}}
 #portraitInspect .pi-loupe.off{display:none}
@@ -111,7 +111,7 @@
 #mangaStage.portrait-mono #portraitInspect .pi-tool{filter:grayscale(1)}
 #portraitInspect .pi-reference{filter:grayscale(1)}
 #mangaStage.portrait-mono #portraitInspect .pi-frame::after{filter:grayscale(1)}
-#mangaStage.portrait-mono #portraitInspect .pi-loupe:not(.hot){box-shadow:0 0 0 10px #777,0 0 0 13px #333,0 14px 30px #0009,inset 0 0 30px #0006}
+#mangaStage.portrait-mono #portraitInspect .pi-loupe:not(.hot){box-shadow:0 0 0 7px #777,0 0 0 9px #333,0 14px 30px #0009,inset 0 0 30px #0006}
 #portraitInspect .pi-loupe::after{filter:grayscale(1)}
 
 #portraitInspect:focus{outline:none}
@@ -123,3 +123,13 @@
 
 /* Keep the tall first portrait’s title plate inside the panel; the square portrait is unchanged. */
 #portraitInspect[data-portrait="portrait-1father"] .pi-plate{bottom:-34px}
+
+/* Found details are replayed from their sticky, never rediscovered through the loupe. */
+#portraitInspect .pi-sticky{border:0;padding:0;pointer-events:auto;cursor:pointer}
+#portraitInspect[data-mode="compare"] .pi-sticky{pointer-events:none;cursor:default}
+#portraitInspect .pi-sticky:focus-visible{outline:4px dashed var(--pi-red);outline-offset:4px}
+#portraitInspect .pi-hit-range{position:absolute;border:1px solid #83d0eaaa;background:#83d0ea18;border-radius:36px;pointer-events:none;box-sizing:border-box;font:700 24px var(--font-head);color:#fff;display:grid;place-items:center}
+#portraitInspect .pi-hit-range.line{border-radius:999px}
+#portraitInspect .pi-hit-range[data-locked="true"]{border-style:dashed;background:#ffffff0c}
+#mangaStage.portrait-debug .pi-target{opacity:1;border:1px dashed #ffffff99}
+#mangaStage.portrait-debug .pi-target.pi-locked{color:#fff;font:700 22px var(--font-head)}
