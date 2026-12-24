@@ -1,0 +1,48 @@
+{
+  "baseCommit": "be4c74e3e2ed4cc350bac6939806bc06233d729c",
+  "unchangedCoreFunctions": {
+    "record": "f68d2d5f685b6f31e23e931054e10a162d002a7678bcab7de683a027c7f40461",
+    "controls": "4524ac76aeb7235a2697d4819dd3e285495749871b3ab90a954c6ad60016a8da",
+    "unlockTechniques": "1c3dd6f90201c7d1880bdae4555cfa7b9661f3435bd9e0b6439dc2d063c1232d",
+    "geometry": "ae0d35a021c579661492f66975098dd7475706321263f3541ae54ec1af341138",
+    "circle": "199ec2bc3ed2ecb156d5ca6a8ee8cdd665c1ec2e3e17a112c859b93e5f576ac0",
+    "sticky": "f6433402bec601bf0345ce0eb96ac04cfd567b509545eb13f78f50790dc24c3a",
+    "arch": "c4bc1077b3677ad331cbbe725cc00db01669d0e484a482d936dfc7aa83dd1ab9",
+    "rebuildTargets": "b54eb52eec2a0a2a17ae89b93d15a26fa59922881e67ead6ef0a560a20597693",
+    "setLoupe": "fd2a5ada5a30baf5712fc6f0973ba3dd99cf8f36f7cfbbf05c0b039fc692dc25",
+    "pointer": "6c115877b70302640ecb2c047f15d6965d1df74d8b34510f47c1e7597c424d44",
+    "burst": "7629b28189992e022fc26b5693970d4c25f0c6c9b4add628029560f3d49db72e",
+    "zoom": "a83f30d192dbcc06a83355cd079f09fd686f4e3c6adde8b7e7808b8edde309cf",
+    "talk": "247cc3261039ff4b653989ef8279eb00a261ec50bcc61c091aef0f6cd0002cd7",
+    "oblique": "1ba4427edaba8aa6a067385514225ee7ec8c29853902980f5d2929f97837aae4",
+    "inspectSpot": "78252577708fa1cf15ad862c38cf7b3fc32b9336357247e1c6bf512ef8dac737",
+    "techniqueMessage": "2f2ca4366ea09c7bf7af878a5035b348cf450f4b6903a9780d2d4818aa05064c",
+    "applyTechniqueAt": "a4dafecbe8820f9d6f1dbc2afce0e7217e1f4026b5479505a28ad431f713c8a8",
+    "inspectTechnique": "9d4d0630f9bacbbd4b2c853710c1516541d07813f9c4ce2189177c7935613f4f",
+    "focusTarget": "e4da98c82321e7442712b7d66334067c3da2e119cd150e7445677e24aaaf2df2",
+    "checkDone": "2052214df08b06417b784ff8b71cd947114e500fa2de6196181709d4cb063dfc",
+    "setMode": "6ec3dd6fc928c65d175c3112aa77ee5e2f5292346e7de5c4aa0896a2337a2dbb",
+    "open": "916ec7307df97d1da3d6f87c8a3e07aff71ca351c9d25569ca124dee61d99dc6",
+    "cleanup": "48ea8ce5bd27753a3bb0791d1caa352f31f8417bb9bb34ed2287de334e29826a",
+    "close": "4644909b06b6eeaf780afc715e0f25affbff6d420d82edc36ad018e8513fcb9e"
+  },
+  "unchangedDataFiles": {
+    "data/portrait-model.js": "a7203bd148dc9299ad5cdc655a3e992291acbc54a1b9e6ea7c3f721e138babda",
+    "data/portraits.js": "5e4ebe50abebac8d55e3808438c3eb69a57f250fe05785d91bc8f3726ac97011",
+    "data/saves.js": "98cdd4762017912955d3a95b068931e13dd33447d0073b1f182e59ceee376b26",
+    "data/name-decks.js": "1d9ddb680eb87847dd7238ef79b226cddf4982e449f812aa36984c6f4a65a5fd",
+    "data/name-deduction.js": "f945240b943e0edf4275e0d9f87adcb98d63801949f27931d391709e0a03479d"
+  },
+  "unrelatedChangesPreserved": [
+    "CODEX_TASK_IDLE_261120.md",
+    "CODEX_TASK_MANGA_FIX2_DEMO.md",
+    "CODEX_TASK_MENU_PHS.md",
+    "art_sources/generated/backgrounds/classroom.json",
+    "art_sources/generated/backgrounds/corridor.json",
+    "design/layout-261205/fonts/NotoSansJP-Bold.woff",
+    "design/layout-261205/fonts/NotoSerifJP-Bold.woff",
+    "design/layout-261205/index.html",
+    "design/menu-phs-relations/SPEC.md",
+    "tests/record-manga-fix2.cjs"
+  ]
+}

@@ -1,0 +1,6 @@
+PASS chromium 1920 1080 unbroken names, labels/status, x420/upper band, papers/tape/contrast/collisions, rounded boxes, mode dimming, actors unchanged
+PASS chromium 852 340 unbroken names, labels/status, x420/upper band, papers/tape/contrast/collisions, rounded boxes, mode dimming, actors unchanged
+PASS chromium paper 150ms, original ink 600ms after paper
+PASS webkit 1920 1080 unbroken names, labels/status, x420/upper band, papers/tape/contrast/collisions, rounded boxes, mode dimming, actors unchanged
+PASS webkit 852 340 unbroken names, labels/status, x420/upper band, papers/tape/contrast/collisions, rounded boxes, mode dimming, actors unchanged
+PASS webkit paper 150ms, original ink 600ms after paper

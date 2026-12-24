@@ -13,7 +13,7 @@
  function reduced(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
  function wait(ms,token=ui.generation){return new Promise(resolve=>{const id=setTimeout(()=>{timers.delete(id);resolve(ui.active&&token===ui.generation)},reduced()?0:ms);timers.set(id,resolve)})}
  function record(){state.portraits??={};state.nameCards??=[];let r=state.portraits[ui.id]??={hotspots:[],techniques:[],done:false};if(!r.techniques)r=state.portraits[ui.id]=model.validate({[ui.id]:r},state.nameCards).portraits[ui.id];return r}
- function status(text){el('.pi-status').textContent=text}
+ function status(text){const selected=ui.mode==='technique'&&window.PORTRAIT_TECHNIQUES[ui.selected];el('.pi-status').textContent=selected?selected.name+'：'+selected.text:text}
  function dimensions(){return [600,Math.round(600*ui.p.size[1]/ui.p.size[0])]}
  function releaseFull(){
   if(ui.fullImage)ui.fullImage.removeAttribute('src');ui.fullImage=null;ui.fullPromise=null;
@@ -43,16 +43,27 @@
  }
  function chooseTechnique(id){
   if(ui.busy||!model.known(state).some(t=>t.id===id))return;ui.selected=ui.selected===id?null:id;
-  for(const b of bookmarks.querySelectorAll('button')){const on=b.dataset.techniqueChoice===ui.selected;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on)}tag.hidden=true;
+  for(const b of bookmarks.querySelectorAll('button')){const on=b.dataset.techniqueChoice===ui.selected;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on)}tag.hidden=true;fitBookmarkNames();status(record().done?'読み解き済み。付せんと赤丸を見返せます。':ui.p.description);
  }
  function renderBookmarks(){
   const known=model.known(state);if(!known.some(t=>t.id===ui.selected))ui.selected=null;
   bookmarks.replaceChildren();bookmarks.classList.toggle('dense',known.length>3);bookmarks.hidden=ui.mode!=='technique'&&!ui.unlocking;
   known.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='pi-technique-card'+(t.id===ui.selected?' selected':'');b.dataset.techniqueChoice=t.id;b.setAttribute('aria-pressed',String(t.id===ui.selected));b.setAttribute('aria-label',t.name+'：'+t.text);b.style.setProperty('--pi-tilt',[-1.5,1,-.5][i%3]+'deg');b.style.setProperty('--pi-gain-delay',i*140+'ms');
    const figure=document.createElement('span');figure.className='pi-technique-figure';if(t.figure){const img=document.createElement('img');img.src=t.figure;img.alt=t.name+'の模式図';figure.appendChild(img)}else{figure.textContent='図';figure.setAttribute('aria-label','模式図は準備中')}
-   const head=document.createElement('span');head.className='pi-technique-name';head.textContent=t.name;const desc=document.createElement('span');desc.className='pi-technique-summary';desc.textContent=t.text;const header=document.createElement('span');header.className='pi-technique-head';header.append(figure,head);b.append(header,desc);b.onclick=()=>chooseTechnique(t.id);bookmarks.appendChild(b);
-  });controls();
+   const head=document.createElement('span');head.className='pi-technique-name';head.textContent=t.name;head.dataset.name=t.name;const desc=document.createElement('span');desc.className='pi-technique-summary';desc.textContent=t.text;const header=document.createElement('span');header.className='pi-technique-head';header.append(figure,head);b.append(header,desc);b.onclick=()=>chooseTechnique(t.id);bookmarks.appendChild(b);
+  });controls();fitBookmarkNames();if(ui.selected)status(record().done?'読み解き済み。付せんと赤丸を見返せます。':ui.p.description);
  }
+ function fitBookmarkNames(){
+  const small=matchMedia('(max-width:1279px),(max-height:650px)').matches,compact=small||bookmarks.classList.contains('dense');bookmarks.classList.toggle('compact',compact);
+  const phrases={'物に意味を込める':['物に','意味を込める'],'上が丸い画面':['上が丸い','画面'],'まなざしの約束事':['まなざしの','約束事'],'覗き見の構図':['覗き見の','構図'],'寓意の人の姿':['寓意の','人の姿']},scale=parseFloat(mangaStage.style.getPropertyValue('--manga-scale'))||1;
+  for(const n of bookmarks.querySelectorAll('.pi-technique-name')){
+   n.classList.remove('wrap');n.textContent=n.dataset.name;if(!n.getClientRects().length)continue;
+   const minimum=compact?12.5/scale:20;let fits=false;
+   for(const size of [28,24,20]){n.style.fontSize=Math.max(size,minimum)+'px';if(n.scrollWidth<=n.clientWidth+1){fits=true;break}}
+   if(!fits&&compact){n.classList.add('wrap');n.replaceChildren();const parts=phrases[n.dataset.name]||[n.dataset.name];parts.forEach((text,i)=>{if(i)n.appendChild(document.createElement('wbr'));const part=document.createElement('span');part.className='pi-technique-word';part.textContent=text;n.appendChild(part)})}
+  }
+ }
+ window.addEventListener('resize',()=>{if(ui.active)fitBookmarkNames()});
  async function unlockTechniques(token){
   const unlock=window.PORTRAIT_TECHNIQUE_UNLOCK,had=!!state.flags[unlock.known];model.syncFlags(state);
   if(had||!state.flags[unlock.known])return;
@@ -78,14 +89,27 @@
   const corners=document.createElementNS(ns,'path');corners.classList.add('pi-arch-corners');corners.setAttribute('fill-rule','evenodd');corners.setAttribute('d',`M0 0H${w}V${h}H0Z M0 120Q${w/2} -120 ${w} 120V${h-24}Q${w} ${h} ${w-24} ${h}H24Q0 ${h} 0 ${h-24}Z`);
   const stroke=document.createElementNS(ns,'path');stroke.classList.add('pi-arch-stroke');stroke.setAttribute('d',`M0 120Q${w/2} -120 ${w} 120`);svg.append(corners,stroke);marks.appendChild(svg);stroke.style.setProperty('--pi-arch-length',stroke.getTotalLength());if(!fresh)for(const n of [corners,stroke])n.style.animation='none';
  }
+ function markBounds(e,pad=0){
+  const w=e.offsetWidth,h=e.offsetHeight,style=getComputedStyle(e),m=new DOMMatrix(style.transform==='none'?undefined:style.transform),[ox,oy]=style.transformOrigin.split(' ').map(parseFloat),points=[[0,0],[w,0],[w,h],[0,h]].map(([x,y])=>({x:e.offsetLeft+ox+m.a*(x-ox)+m.c*(y-oy)+m.e,y:e.offsetTop+oy+m.b*(x-ox)+m.d*(y-oy)+m.f})),xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+  return{x:Math.min(...xs)-pad,y:Math.min(...ys)-pad,w:Math.max(...xs)-Math.min(...xs)+pad*2,h:Math.max(...ys)-Math.min(...ys)+pad*2};
+ }
+ function meaningPaper(s,w,h,fresh,occupied){
+  const paper=document.createElement('div');paper.className='pi-meaning-paper';paper.dataset.paper=s.id;const ink=document.createElement('div');ink.className='pi-meaning-note';ink.dataset.note=s.id;ink.textContent='→ '+s.note;if(!fresh){paper.style.animation='none';ink.style.animation='none'}paper.appendChild(ink);marks.appendChild(paper);
+  const g=geometry(s,w,h),pw=paper.offsetWidth,ph=paper.offsetHeight,base=[Math.max(20,Math.min(w-pw-20,g.x+g.w+14)),Math.max(24,Math.min(h-ph-24,g.y+g.h*.45))],candidates=[[0,0],[-80,0],[80,0],[0,72],[0,-72],[-80,72],[80,72],[-160,0],[0,144],[-160,72],[0,-144],[-160,-72]].map(([dx,dy])=>[Math.max(20,Math.min(w-pw-20,base[0]+dx)),Math.max(24,Math.min(h-ph-24,base[1]+dy))]);
+  for(let y=24;y<=h-ph-24;y+=36)for(let x=20;x<=w-pw-20;x+=36)candidates.push([x,y]);
+  const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  for(const [x,y] of candidates){paper.style.left=x+'px';paper.style.top=y+'px';const bounds=markBounds(paper,12);if(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.w<=w&&bounds.y+bounds.h<=h&&!occupied.some(b=>overlaps(bounds,b))){occupied.push(bounds);return}}
+ }
  function renderMarks(freshId=null){
   marks.replaceChildren();const r=record(),[w,h]=dimensions(),occupied=[];
-  for(const s of ui.p.hotspots.filter(s=>r.hotspots.includes(s.id))){circle(marks,s,w,h,s.id===freshId);sticky(s,'hotspots',occupied,w,h)}
-  for(const s of ui.p.techniques.filter(s=>r.techniques.includes(s.id)||s.id===ui.preview)){
-   if(s.reveal==='arch')arch(s,w,h,s.id===freshId);else circle(marks,s,w,h,s.id===freshId);
-   if(s.reveal==='meaning'){const g=geometry(s,w,h),n=document.createElement('div');n.className='pi-meaning-note';n.dataset.note=s.id;n.textContent='→ '+s.note;n.style.left=(g.x+g.w+14)+'px';n.style.top=Math.max(8,g.y+g.h*.45)+'px';if(s.id!==freshId)n.style.animation='none';marks.appendChild(n)}
+  for(const s of ui.p.hotspots.filter(s=>r.hotspots.includes(s.id))){circle(marks,s,w,h,s.id===freshId);marks.lastElementChild.classList.add('pi-loupe-mark');sticky(s,'hotspots',occupied,w,h)}
+  const shown=ui.p.techniques.filter(s=>r.techniques.includes(s.id)||s.id===ui.preview);
+  for(const s of shown){
+   if(s.reveal==='arch'){arch(s,w,h,s.id===freshId);marks.lastElementChild.classList.add('pi-technique-mark')}else{circle(marks,s,w,h,s.id===freshId);const box=marks.lastElementChild;box.classList.add('pi-technique-mark');if(s.reveal==='meaning'){box.classList.add('pi-meaning-box');box.style.transform='rotate(-1deg)'}}
    if(r.techniques.includes(s.id))sticky(s,'techniques',occupied,w,h);
   }
+  const obstacles=[...marks.querySelectorAll('.pi-sticky')].map(e=>markBounds(e,12));
+  for(const s of shown.filter(s=>s.reveal==='meaning'))meaningPaper(s,w,h,s.id===freshId,obstacles);
  }
  function rebuildTargets(){
   targets.replaceChildren();const [w,h]=dimensions(),isLoupe=ui.mode==='loupe',list=isLoupe?ui.p.hotspots:ui.p.techniques,seen=record()[isLoupe?'hotspots':'techniques'];

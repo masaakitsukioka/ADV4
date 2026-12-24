@@ -1,0 +1,274 @@
+{
+  "assets.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.4s)"
+  },
+  "bgm-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(12.0s)"
+  },
+  "char-bleed-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.2s)"
+  },
+  "cmd-261120.cjs": {
+    "status": "PASS",
+    "elapsed": "(4.7s)"
+  },
+  "apple-layout-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(20.0s)"
+  },
+  "cmd-twoline-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(6.7s)"
+  },
+  "conditions.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.1s)"
+  },
+  "debug-261118.cjs": {
+    "status": "PASS",
+    "elapsed": "(13.7s)"
+  },
+  "debug-dialogue.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.7s)"
+  },
+  "deduce-261118.cjs": {
+    "status": "PASS",
+    "elapsed": "(14.6s)"
+  },
+  "cmd-motion-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(45.6s)"
+  },
+  "deduce-command-261206.cjs": {
+    "status": "PASS",
+    "elapsed": "(14.4s)"
+  },
+  "deduce-crash-recovery-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(20.8s)"
+  },
+  "deduce-polish.cjs": {
+    "status": "PASS",
+    "elapsed": "(12.7s)"
+  },
+  "expr-a.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.9s)"
+  },
+  "idle.cjs": {
+    "status": "PASS",
+    "elapsed": "(52.5s)"
+  },
+  "deduce-name-261222.cjs": {
+    "status": "PASS",
+    "elapsed": "(86.3s)"
+  },
+  "ios-audio-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.9s)"
+  },
+  "landscape-only-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(9.9s)"
+  },
+  "inspect-name-fix-261222.cjs": {
+    "status": "PASS",
+    "elapsed": "(29.5s)"
+  },
+  "logic.cjs": {
+    "status": "PASS",
+    "elapsed": "(2.1s)"
+  },
+  "manga-fix1.cjs": {
+    "status": "PASS",
+    "elapsed": "(5.9s)"
+  },
+  "layout-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(27.5s)"
+  },
+  "manga-fix2.cjs": {
+    "status": "PASS",
+    "elapsed": "(11.7s)"
+  },
+  "manga-rebuild.cjs": {
+    "status": "PASS",
+    "elapsed": "(8.3s)"
+  },
+  "memo-split-model-261222.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.0s)"
+  },
+  "menu-note-261120.cjs": {
+    "status": "PASS",
+    "elapsed": "(9.2s)"
+  },
+  "menu-phs-browser.cjs": {
+    "status": "PASS",
+    "elapsed": "(5.7s)"
+  },
+  "menu-phs.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.1s)"
+  },
+  "mobile-landscape-261120.cjs": {
+    "status": "PASS",
+    "elapsed": "(3.3s)"
+  },
+  "nakako-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(22.7s)"
+  },
+  "nakako-animation-unit.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.0s)"
+  },
+  "memo-split-261222.cjs": {
+    "status": "PASS",
+    "elapsed": "(80.6s)"
+  },
+  "nakako-scene-261130.cjs": {
+    "status": "PASS",
+    "elapsed": "(46.9s)"
+  },
+  "nakako-scene2-261130.cjs": {
+    "status": "PASS",
+    "elapsed": "(41.7s)"
+  },
+  "nakako-scene3-261130.cjs": {
+    "status": "PASS",
+    "elapsed": "(60.9s)"
+  },
+  "name-model-261222.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.1s)"
+  },
+  "nakako-scene4-261130.cjs": {
+    "status": "PASS",
+    "elapsed": "(32.8s)"
+  },
+  "portrait-animation.cjs": {
+    "status": "PASS",
+    "elapsed": "(8.5s)"
+  },
+  "portrait-loupe-261224.cjs": {
+    "status": "PASS",
+    "elapsed": "(10.2s)"
+  },
+  "portrait-model-261222.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.1s)"
+  },
+  "portrait-technique-261224.cjs": {
+    "status": "PASS",
+    "elapsed": "(31.4s)"
+  },
+  "presentation-resolution.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.1s)"
+  },
+  "qa-deduction-hit-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(12.6s)"
+  },
+  "portrait-inspect-261222.cjs": {
+    "status": "PASS",
+    "elapsed": "(69.4s)"
+  },
+  "qa-fix1-notebook-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(9.7s)"
+  },
+  "qa-fix1-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(20.4s)"
+  },
+  "qa-lifetime-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(2.5s)"
+  },
+  "qa-notebook-layout-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(2.3s)"
+  },
+  "qa-loading-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(21.6s)"
+  },
+  "qa-settings-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(5.3s)"
+  },
+  "qa-ui-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(62.2s)"
+  },
+  "qa-webkit-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(6.2s)"
+  },
+  "qa-worker-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(4.8s)"
+  },
+  "saves.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.0s)"
+  },
+  "scene-transfers.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.1s)"
+  },
+  "se-261118.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.9s)"
+  },
+  "se-deduce-files-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(6.0s)"
+  },
+  "short-screen-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.3s)"
+  },
+  "sound2-deduce-261205.cjs": {
+    "status": "PASS",
+    "elapsed": "(7.6s)"
+  },
+  "stability.cjs": {
+    "status": "PASS",
+    "elapsed": "(7.4s)"
+  },
+  "story.cjs": {
+    "status": "PASS",
+    "elapsed": "(0.1s)"
+  },
+  "transfers.cjs": {
+    "status": "PASS",
+    "elapsed": "(1.1s)"
+  },
+  "ui-layout.cjs": {
+    "status": "PASS",
+    "elapsed": "(8.2s)"
+  },
+  "qa-playthrough-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(293.6s)"
+  },
+  "deduce-crash-measure-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(63.5s)"
+  },
+  "deduce-crash-memory-261121.cjs": {
+    "status": "PASS",
+    "elapsed": "(4.6s)"
+  },
+  "portrait-technique-fix-261224.cjs": {
+    "status": "PASS",
+    "cases": "Chromium/WebKit × 1920×1080/852×340, paper/ink motion"
+  }
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "status": "PASS",
+    "three": {
+      "problems": [],
+      "compact": false,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 飾られる物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "first": {
+      "problems": [],
+      "compact": false,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "seven": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "まなざしの約束事",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "覗き見の構図",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "寓意の人の姿",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "塗り消し",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 852,
+    "height": 340,
+    "status": "PASS",
+    "three": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 2,
+          "fontPx": 12.499985462962963,
+          "parts": [
+            "物に",
+            "意味を込める"
+          ]
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 飾られる物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "first": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 2,
+          "fontPx": 12.499985462962963,
+          "parts": [
+            "物に",
+            "意味を込める"
+          ]
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "seven": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 2,
+          "fontPx": 12.499985462962963,
+          "parts": [
+            "物に",
+            "意味を込める"
+          ]
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        },
+        {
+          "text": "まなざしの約束事",
+          "lines": 2,
+          "fontPx": 12.499985462962963,
+          "parts": [
+            "まなざしの",
+            "約束事"
+          ]
+        },
+        {
+          "text": "覗き見の構図",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        },
+        {
+          "text": "寓意の人の姿",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        },
+        {
+          "text": "塗り消し",
+          "lines": 1,
+          "fontPx": 12.499985462962963,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1920,
+    "height": 1080,
+    "status": "PASS",
+    "three": {
+      "problems": [],
+      "compact": false,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 飾られる物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "first": {
+      "problems": [],
+      "compact": false,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "seven": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "まなざしの約束事",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "覗き見の構図",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "寓意の人の姿",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        },
+        {
+          "text": "塗り消し",
+          "lines": 1,
+          "fontPx": 28,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 852,
+    "height": 340,
+    "status": "PASS",
+    "three": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 2,
+          "fontPx": 12.499999640740741,
+          "parts": [
+            "物に",
+            "意味を込める"
+          ]
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 飾られる物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "first": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 2,
+          "fontPx": 12.499999640740741,
+          "parts": [
+            "物に",
+            "意味を込める"
+          ]
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    },
+    "seven": {
+      "problems": [],
+      "compact": true,
+      "names": [
+        {
+          "text": "歪み絵",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        },
+        {
+          "text": "物に意味を込める",
+          "lines": 2,
+          "fontPx": 12.499999640740741,
+          "parts": [
+            "物に",
+            "意味を込める"
+          ]
+        },
+        {
+          "text": "上が丸い画面",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        },
+        {
+          "text": "まなざしの約束事",
+          "lines": 2,
+          "fontPx": 12.499999640740741,
+          "parts": [
+            "まなざしの",
+            "約束事"
+          ]
+        },
+        {
+          "text": "覗き見の構図",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        },
+        {
+          "text": "寓意の人の姿",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        },
+        {
+          "text": "塗り消し",
+          "lines": 1,
+          "fontPx": 12.499999640740741,
+          "parts": []
+        }
+      ],
+      "paperMetrics": [
+        {
+          "text": "→ 叩かれて回る物",
+          "ratio": 6.023022931350844,
+          "paper": "rgb(244, 241, 234)",
+          "border": "1px",
+          "turn": -0.052336,
+          "inkSize": "30px",
+          "opacity": "1"
+        }
+      ],
+      "mode": "technique",
+      "actor": "0px 300px"
+    }
+  }
+]

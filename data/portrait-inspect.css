@@ -119,8 +119,8 @@
 #mangaStage.portrait-debug .pi-target{opacity:1;border:1px dashed #ffffff99}
 #mangaStage.portrait-debug .pi-target.pi-locked{color:#fff;font:700 22px var(--font-head)}
 
-/* Technique bookmarks replace the external comparison book. All figures are local placeholders. */
-#portraitInspect .pi-techniques{position:absolute;left:80px;top:88px;width:320px;display:grid;grid-template-columns:320px;gap:24px;pointer-events:auto}
+/* Technique bookmarks: full diagrams on desktop, compact name-only labels otherwise. */
+#portraitInspect .pi-techniques{position:absolute;left:40px;top:88px;width:320px;display:grid;grid-template-columns:320px;gap:24px;pointer-events:auto}
 #portraitInspect .pi-techniques[hidden],#portraitInspect .pi-technique-tag[hidden],#portraitInspect .pi-tech-new[hidden]{display:none}
 #portraitInspect .pi-technique-card{position:relative;width:320px;height:200px;box-sizing:border-box;padding:12px;border:2px solid #8b8a86;background:#f4f1ea;color:#1b1b1b;transform:rotate(var(--pi-tilt));text-align:left;cursor:pointer;transition:translate .18s,box-shadow .18s;box-shadow:1px 3px 4px #0004}
 #portraitInspect .pi-technique-card.selected{border:4px solid #c0392b;translate:0 -6px;box-shadow:3px 9px 12px #0007}
@@ -128,21 +128,28 @@
 #portraitInspect .pi-technique-head{display:contents}
 #portraitInspect .pi-technique-figure{position:absolute;left:12px;top:12px;width:120px;height:100px;border:1px solid #8b8a86;box-sizing:border-box;background:repeating-linear-gradient(-35deg,#f3f1ea 0 7px,#dcd9d0 7px 8px);display:grid;place-items:center;font:400 16px var(--font-body);color:#555}
 #portraitInspect .pi-technique-figure img{width:100%;height:100%;object-fit:contain}
-#portraitInspect .pi-technique-name{position:absolute;left:144px;right:12px;top:14px;font:900 28px/1.2 var(--font-body);color:#1b1b1b;overflow-wrap:anywhere}
-#portraitInspect .pi-technique-summary{position:absolute;left:12px;right:12px;bottom:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:400 18px/1.45 var(--font-body);color:#3a3a3a}
-#portraitInspect .pi-techniques.dense{width:340px;top:0;grid-template-columns:154px 154px;gap:16px}
-#portraitInspect .dense .pi-technique-card{width:154px;padding:8px}
-#portraitInspect .dense .pi-technique-figure{position:static;float:right;margin-left:4px;width:34px;height:28px;font-size:12px}
-#portraitInspect .dense .pi-technique-name{position:static;display:block;font-size:28px;line-height:1.08}
-#portraitInspect .dense .pi-technique-summary{left:8px;right:8px;bottom:8px;line-height:1.2}
-#portraitInspect .dense .pi-technique-head{position:absolute;display:block;left:8px;right:8px;top:0}
-#portraitInspect .dense .selected .pi-technique-head{left:6px;right:6px;top:-2px}
-#portraitInspect .dense .selected .pi-technique-summary{left:6px;right:6px;bottom:6px}
+#portraitInspect .pi-technique-name{position:absolute;left:12px;right:12px;top:134px;font:900 28px/1.2 var(--font-body);color:#1b1b1b;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#portraitInspect .pi-technique-summary{position:absolute;left:144px;right:12px;top:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 18px/1.45 var(--font-body);color:#3a3a3a}
+#portraitInspect .selected .pi-technique-figure{left:10px;top:10px}
+#portraitInspect .selected .pi-technique-name{left:10px;right:10px;top:132px}
+#portraitInspect .selected .pi-technique-summary{left:142px;right:10px;top:10px}
+#portraitInspect .pi-techniques.compact{gap:12px}
+#portraitInspect .compact .pi-technique-card{height:72px;padding:4px}
+#portraitInspect .compact .pi-technique-figure,#portraitInspect .compact .pi-technique-summary{display:none}
+#portraitInspect .compact .pi-technique-name{left:10px;right:10px;top:50%;transform:translateY(-50%);line-height:1.02;text-align:center}
+#portraitInspect .compact .selected .pi-technique-name{left:8px;right:8px}
+#portraitInspect .pi-technique-name.wrap{white-space:normal}
+#portraitInspect .pi-technique-word{display:inline-block;white-space:nowrap}
 #portraitInspect .pi-technique-tag{position:absolute;padding:3px 7px;border:1px solid #c0392b;background:#f4f1ea;color:#c0392b;font:700 18px var(--font-body);pointer-events:none;z-index:6;white-space:nowrap}
 #portraitInspect .pi-tech-new{color:#c0392b;font:900 17px var(--font-body);border:1px solid currentColor;padding:0 4px;margin-left:8px}
 #portraitTechniqueTool:disabled{opacity:.35;cursor:default}
 #portraitInspect .pi-tech-sticky{font-size:24px;color:#2f5aa0}
-#portraitInspect .pi-meaning-note{position:absolute;width:360px;font:400 30px/1.3 ArmedLemon,var(--font-body);color:#2f5aa0;animation:piWrite .6s linear both;pointer-events:none;white-space:normal}
+#portraitInspect .pi-meaning-paper{position:absolute;width:280px;box-sizing:border-box;padding:10px 12px;background:#f4f1ea;border:1.5px solid #8b8a86;transform:rotate(-3deg);animation:piPaperStick .15s linear both;pointer-events:none;z-index:2}
+#portraitInspect .pi-meaning-paper::before{content:"";position:absolute;left:18px;top:-10px;width:34px;height:16px;background:#e6e6dcBF;transform:rotate(-4deg)}
+#portraitInspect .pi-meaning-note{font:400 30px/1.3 ArmedLemon,var(--font-body);color:#2f5aa0;animation:piWrite .6s .15s linear both;white-space:normal}
+@keyframes piPaperStick{from{opacity:0}to{opacity:1}}
+#portraitInspect .pi-meaning-box{border-radius:24px}
+#portraitInspect[data-mode="technique"] .pi-loupe-mark,#portraitInspect[data-mode="loupe"] .pi-technique-mark{opacity:.35}
 @keyframes piWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 #portraitInspect .pi-arch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #portraitInspect .pi-arch-corners{fill:#000;fill-opacity:.6;opacity:1;animation:piArchDim .5s linear both}
@@ -153,16 +160,7 @@
 @keyframes piTechniqueGain{from{opacity:0;translate:-70px 35px;scale:.7}to{opacity:1;translate:0 0;scale:1}}
 #portraitInspect .pi-card-pic::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 2px,#00000014 2px 3px)}
 @media(max-width:1279px),(max-height:650px){
- #portraitInspect .pi-techniques{top:60px}
- #portraitInspect .pi-technique-card{height:240px}
- #portraitInspect .pi-technique-figure{width:72px;height:60px}
- #portraitInspect .pi-technique-name{left:96px;right:8px;font-size:max(28px,calc(12.5px / var(--manga-scale)));line-height:1.1}
- #portraitInspect .pi-technique-summary{font-size:max(18px,calc(12.5px / var(--manga-scale)));line-height:1.2}
- #portraitInspect .pi-techniques.dense{top:0;gap:16px}
- #portraitInspect .dense .pi-technique-card{height:232px}
- #portraitInspect .dense .pi-technique-figure{width:24px;height:20px;font-size:12px}
- #portraitInspect .dense .pi-technique-name{font-size:max(28px,calc(12.5px / var(--manga-scale)));line-height:1.03}
- #portraitInspect .dense .pi-technique-summary{line-height:1}
+ #portraitInspect .pi-techniques.compact{top:16px;gap:10px}
+ #portraitInspect .compact .pi-technique-card{height:104px}
+ #portraitInspect .pi-status{font-size:max(18px,calc(12.5px / var(--manga-scale)));line-height:1.35;max-height:300px;overflow:auto;pointer-events:auto}
 }
-
-#mangaStage.portrait-active:has(.pi-techniques.dense:not([hidden])):not(.portrait-talk) .character-card{translate:0 450px}
