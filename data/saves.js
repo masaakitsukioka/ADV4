@@ -115,7 +115,7 @@
     }
    }
    if(p.inventory.some(i=>typeof i!=='string'||!items.has(i))||new Set(p.inventory).size!==p.inventory.length)fail();
-   const owned=global.SaikachiNames?global.SaikachiNames.validateCards(p.nameCards===undefined?[]:p.nameCards,flags):p.nameCards;
+   const owned=global.SaikachiNames?global.SaikachiNames.validateCards(p.nameCards===undefined?[]:p.nameCards,flags,p.inventory):p.nameCards;
    const nameProgress=global.SaikachiNames?global.SaikachiNames.validate(p.nameDeduction,p.completedNames,owned,flags):{nameDeduction:null,completedNames:[]};
    for(const [id,d] of Object.entries(global.NAME_DECKS||{})){if(nameProgress.completedNames.includes(id)){if(flags[d.doneFlag]===false)fail();flags[d.doneFlag]=true}else if(flags[d.doneFlag])fail()}
    const portraitProgress=global.SaikachiPortraits?global.SaikachiPortraits.validate(p.portraits,owned):{portraits:{},nameCards:[]};

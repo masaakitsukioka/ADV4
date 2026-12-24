@@ -1,0 +1,14 @@
+menu-phs-browser.cjs: PASS (7.4s)
+PASS: persistent/deferred arrival, five-tab navigation, inline PHS/reactions/read state, actual 3-slot save/load/title/legacy, unscrolled relation chart at three sizes, memo full text, focus trap, touch, deduction lock
+
+cmd-twoline-261205.cjs: PASS (7.9s)
+PASS 1920×1080: show and crowded investigation
+PASS 1280×720: show and crowded investigation
+PASS 852×340: show and crowded investigation
+PASS 1180×820: show and crowded investigation
+
+se-261118.cjs: PASS (1.4s)
+PASS: real movement and item acquisition timing, no repeat/show/load sounds, multiple items, separate OFF setting and legacy saves
+
+sound2-deduce-261205.cjs: PASS (8.4s)
+PASS: narration, gain, manual advance, control exclusion, discovery, command and mail sounds, deduction fallback timing and color

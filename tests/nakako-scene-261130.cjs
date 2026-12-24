@@ -131,10 +131,11 @@ async function checkCommands(page) {
  await page.evaluate(([first, second]) => {
   state.inventory = [first, second];
   state.flags.okaboChecked = false;
+  state.nameCards=(state.nameCards||[]).filter(id=>id!=='card-okabo');
   render();
  }, [nakakoBook, okaboBook]);
  const show = async (item, variant, file, expression) => {
-  await select(page, 'show', scenario.commandLabels.items[item].replace('\n',''));
+  const label=await page.evaluate(item=>{window.SaikachiNames.acquire(state);const id=state.nameCards.find(id=>NAME_CARDS[id]?.item===item),c=NAME_CARDS[id];return(c.showLabel||c.title).replace('\n','')},item);await select(page,'show',label);
   await entry(page, nakako).click();await waitCommandMotion(page);
   await dialogue(page, person.showItems[item][variant].lines, tag => tag === expression ? file : null);
  };

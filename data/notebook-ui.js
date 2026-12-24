@@ -5,6 +5,7 @@ const Notebook=window.SaikachiNotebook;
 const NOTEBOOK_PHS=Object.freeze({body:'assets/ui/phs-silver.svg',strap:'assets/ui/phs-strap.svg'});
 let notebookOpen=false,notebookSection='memo',notebookSpecial=null,notebookSelection=1,notebookReturnFocus=null,notebookSlot=1,notebookRecordAction='save';
 let mailQueue=[],mailSelected=0,mailCurrent=null;
+let memoPage=0,memoSelectedCard=null;
 const notebookSections=[['items','もちもの'],['memo','メモ'],['relations','相関図'],['mail','ＰＨＳ'],['save','記録']];
 const memoEntries=[['sketchFound','ナカコのスケッチブック','先週のクロ研で描いた1ページが破かれている。','作品棚を調べよう。'],['layoutChecked','モチーフの配置図','ナカコとオカボーは同じ果物を描いた。','机の配置図を確認しよう。'],['dutyChecked','クロ研の当番表','その日の当番はオカボー。スケッチブックとモチーフを管理する係だ。','旧校舎廊下で、掲示板の当番表を確認しよう。'],['okaboChecked','オカボーのスケッチブック','完成作には落書きがある。今週の描き途中の絵には落書きがない。','準備室の作品棚と手に入れた持ち物を調べよう。'],['deductionDone','解決','オカボーが自分の絵と間違ってナカコの絵に落書きし、そのページを破いて隠した。','']];
 function nbElement(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
@@ -24,6 +25,7 @@ function initNotebook(){
  fitNotebook();window.addEventListener('resize',fitNotebook);window.visualViewport?.addEventListener('resize',fitNotebook);window.visualViewport?.addEventListener('scroll',fitNotebook);window.addEventListener('orientationchange',fitNotebook);
 }
 function syncNotebook(){
+ if(window.SaikachiNames)window.SaikachiNames.acquire(state);
  const added=Notebook.sync(SCENARIO,state,Events);for(const id of added)if(!mailQueue.includes(id))mailQueue.push(id);
  flushMailNotification();
 }
@@ -36,7 +38,7 @@ function flushMailNotification(){
   if(mailQueue.length){mailQueue=[];playSE('phsMail')}
  }
 }
-function resetNotebookUI(){if(notebookOpen)detachNotebook();mailQueue=[];$('mailToast')?.classList.add('hidden');mailCurrent=null;mailSelected=0;notebookSection='memo'}
+function resetNotebookUI(){memoPage=0;memoSelectedCard=null;if(notebookOpen)detachNotebook();mailQueue=[];$('mailToast')?.classList.add('hidden');mailCurrent=null;mailSelected=0;notebookSection='memo'}
 function openNotebook(section='memo',directMail=false){
  if(deductionActive||!['exploration','menu'].includes(state.mode))return;
  if(notebookOpen)return;
@@ -47,7 +49,7 @@ function openNotebook(section='memo',directMail=false){
 function detachNotebook(){notebookOpen=false;notebookSpecial=null;$('game').classList.remove('notebook-visible');$('game').appendChild($('panel'));$('panel').classList.add('hidden');$('notebook').classList.add('hidden');$('notebook').classList.remove('nb-mail-dialogue','nb-direct-mail')}
 function closeNotebook(){if(!notebookOpen)return;detachNotebook();state.mode='exploration';render();notebookReturnFocus?.focus()}
 function updateNotebookHeader(){const c=calendar(),date=c.date.split('-').map(Number);$('nbHeaderDate').textContent='Date　'+date.join(' . ')}
-function notebookStatus(key){if(key==='items')return String(state.inventory.length);if(key==='memo')return memoEntries.some(([f])=>state.flags[f]&&!state.notebook.seenMemo.includes(f))?'new':'';if(key==='relations')return Notebook.tokens(state.notebook).some(t=>!state.notebook.seenRelations.includes(t))?'new':'';if(key==='mail')return String(Notebook.unread(state).length);return ''}
+function notebookStatus(key){if(key==='items')return String(state.inventory.length);if(key==='memo')return notebookClues().some(c=>!(state.notebook.seenCards||[]).includes(c.id))?'new':'';if(key==='relations')return Notebook.tokens(state.notebook).some(t=>!state.notebook.seenRelations.includes(t))?'new':'';if(key==='mail')return String(Notebook.unread(state).length);return ''}
 function updateNotebookNav(){for(const b of $('nbTabs').children){const key=b.dataset.section,on=key===notebookSection||key==='save'&&['help','load'].includes(notebookSection);b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');b.querySelector('.badge,.dot')?.remove();const status=notebookStatus(key);if(key==='mail'&&Number(status)>0)b.appendChild(nbElement('span',status,'badge'));else if(status==='new')b.appendChild(nbElement('span','','dot'))}}
 function prepareNotebookPanel(){$('panelTitle').hidden=false;if(notebookOpen){$('panel').classList.add('nb-modal');$('nbDoodles').replaceChildren()}}
 function startNotebookView(kind,title,subtitle){
@@ -75,22 +77,6 @@ function notebookInventory(){
  startNotebookView('items','もちもの',state.inventory.length+'点');
  state.inventory.forEach((item,i)=>{const b=nbAt(nbButton('',()=>{closeNotebook();inspectItem(item)},'item'),70+(i%2)*360,240+Math.floor(i/2)*330);b.style.setProperty('--r',i%2?'2deg':'-2deg');b.setAttribute('aria-label',item+'をしらべる');b.appendChild(nbElement('div','','tape'));const photo=nbElement('div','','ph'),graphic=itemGraphicFor(item);if(graphic)photo.style.backgroundImage=`url("assets/items/${graphic}.png")`;b.appendChild(photo);b.appendChild(nbElement('div',item,'cap'));b.appendChild(nbElement('div',i?'作品棚にあった':'1ページが破かれている','sub'))});
  const note=nbAt(nbElement('div',state.inventory.length?'えらぶと、ノートを閉じてその物を調べる。\n見せる時は、捜査コマンドの「見せる」から。':'まだ何も持っていない。調査で見つけたものがここに並びます。','note'),880,250);note.style.width='640px';renderNotebookDoodles('items');
-}
-function notebookMemo(){
- const unseen=new Set(state.notebook.seenMemo);startNotebookView('memo','ちょうさメモ',dayLabel()+'　'+calendar().label+'　'+room().name);
- let top=224;for(const [flag,title,text] of memoEntries){if(!state.flags[flag])continue;const m=nbAt(nbButton('',()=>{panel(title,[['メモにもどる',()=>selectNotebook('memo')]]);note(text+(flag==='layoutChecked'&&state.flags.okaboWordHeard?'「創造の後には破壊がセット」とオカボーは話していた。':''))},'memo nb-memo'),60,top);m.dataset.memo=flag;m.setAttribute('aria-label',title+'の全文を読む');m.appendChild(nbElement('b','■ '+title));if(!unseen.has(flag))m.appendChild(nbElement('span','NEW','newmark'));
-  if(flag==='layoutChecked'){const line=nbElement('p');line.append('ナカコとオカボーは');const mark=nbElement('span','同じ果物','pen');mark.style.cssText='font-weight:700;border-bottom:3px solid #24407a';line.appendChild(mark);line.append('を描いた。');m.appendChild(line);if(state.flags.okaboWordHeard)m.appendChild(nbElement('p','「創造の後には破壊がセット」とオカボー。'))}
-  else if(flag==='dutyChecked'){const line=nbElement('p');line.append('その日の当番は');const mark=nbElement('span','オカボー','redpen');mark.style.fontWeight='900';line.appendChild(mark);line.append('。');m.appendChild(line)}
-  else m.appendChild(nbElement('p',text));top+=flag==='layoutChecked'?144:108}
- const list=nbElement('div',undefined,'nb-memo-list');list.id='nbMemoList';for(const memo of [...$('nbView').querySelectorAll('.nb-memo')])list.appendChild(memo);$('nbView').appendChild(list);
- if(top===224)nbAt(nbElement('div','まだ記録はない。まずは作品棚を調べよう。','memo'),60,224);
- const q=state.flags.deductionDone?'解決　破られたページの真相がわかった':'？　誰が、なぜページを破いたのか';nbAt(nbElement('div',q,'q'),880,170);
- const next=memoEntries.find(([flag])=>!state.flags[flag]&&flag!=='deductionDone');nbAt(nbElement('div',next?'→ 次：'+(next[0]==='dutyChecked'&&!state.flags.okaboWordHeard?'旧校舎廊下でナカコに話を聞こう。':next[3]):'→ 手がかりをノートで読み返そう','next'),880,290);
-
- nbAt(nbButton('手がかりのコマ　'+(state.nameCards||[]).length+'枚',()=>selectNotebook('cards'),'btn'),880,630);
- if(deductionReady())nbAt(nbElement('div','ヒントが揃った。『推理する』で答え合わせができる。','next'),880,740);
- if(state.flags.deductionDone)nbAt(nbButton('エンディングを読み返す',()=>{closeNotebook();say(SCENARIO.ending,showEnding)},'btn'),880,740);
- renderNotebookDoodles('memo');state.notebook.seenMemo=memoEntries.filter(([f])=>state.flags[f]).map(([f])=>f);
 }
 function relationPositions(nodes,groups,mini){
  const w=mini?112:150,h=mini?170:225,counts=new Map();return nodes.map(n=>{if(notebookPortrait()){const g=groups.find(g=>g.id===(n.group||'nb-ungrouped'))||groups[0],key=g?.id||'all',i=counts.get(key)||0;counts.set(key,i+1);return{...n,px:50+(i%3)*220,py:(g?.rect[1]||220)+50+Math.floor(i/3)*(mini?170:330),w:200,h:mini?170:330,fw:mini?84:150,fh:mini?92:162}}if(n.pos)return {...n,px:n.pos[0],py:n.pos[1],w,h,fw:mini?104:150,fh:mini?112:162};const group=groups.find(g=>g.id===n.group),rect=group?.rect||[40,210,1550,660],key=group?.id||'all',i=counts.get(key)||0;counts.set(key,i+1);const pad=mini?28:60,cols=Math.max(1,Math.floor((rect[2]-pad*2)/(w+14))),rows=Math.max(1,Math.ceil(nodes.filter(v=>(v.group||'all')===(n.group||'all')&&!v.pos).length/cols)),stepY=Math.min(h+24,(rect[3]-50)/rows);return {...n,px:rect[0]+pad+(i%cols)*(w+14),py:rect[1]+30+Math.floor(i/cols)*stepY,w,h,fw:mini?104:150,fh:mini?112:162}});
@@ -209,19 +195,43 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Tab'){const list=buttons(),i=list.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();list.at(-1)?.focus()}else if(!e.shiftKey&&i===list.length-1){e.preventDefault();list[0]?.focus()}return}
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Escape','Enter','[',']'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();
  if(e.key==='Escape'){if(notebookSection==='mail'&&!$('notebook').classList.contains('nb-direct-mail')){selectNotebook('memo');$('nbTabs').querySelector('[aria-current="page"]')?.focus()}else closeNotebook();return}
+ if(notebookSection==='memo'&&['ArrowLeft','ArrowRight'].includes(e.key)&&document.activeElement?.closest('.memo-clues,.memo-pager')){stepMemoPage(e.key==='ArrowRight'?1:-1);return}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const index=Math.max(0,notebookSections.findIndex(s=>s[0]===notebookSection)),next=(index+(e.key==='ArrowRight'?1:-1)+5)%5;selectNotebook(notebookSections[next][0]);if(notebookSection==='mail'&&mailCurrent)chooseNotebookMail(mailCurrent);$('nbTabs').querySelector('[aria-current="page"]')?.focus();return}
  if(notebookSection==='mail'&&['ArrowUp','ArrowDown','[',']'].includes(e.key)){stepNotebookMail(e.key==='ArrowUp'||e.key==='['?-1:1);return}
  if(e.key==='Enter'){document.activeElement?.click();return}
  const list=[...$('panelBody').querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.disabled);if(list.length){const i=list.indexOf(document.activeElement);list[(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus()}
 },true);
 
-// A memo subpage keeps the five existing navigation tabs and their keyboard order.
+
+function notebookClues(){if(window.SaikachiNames)window.SaikachiNames.acquire(state);return (state.nameCards||[]).map(id=>{const c=window.NAME_CARDS?.[id]||Object.values(window.PORTRAITS||{}).find(p=>p.card.id===id)?.card;return c?{...c,id}:null}).filter(Boolean)}
+function memoImage(card,cls){const n=nbElement('div',undefined,'memo-thumb '+(cls||''));if(card.image){n.style.backgroundImage=`url("${card.image}")`;n.classList.add('has-image')}else{n.setAttribute('aria-label','コマの絵は準備中');n.appendChild(nbElement('span',card.placeholder||'コマの絵'))}return n}
+function stepMemoPage(delta){const count=Math.max(1,Math.ceil(notebookClues().length/8));memoPage=Math.max(0,Math.min(count-1,memoPage+delta));notebookMemo();$('nbMemoPager')?.querySelector('button:not(:disabled)')?.focus()}
+function notebookMemo(){
+ const cards=notebookClues();Notebook.sync(SCENARIO,state,Events);memoPage=Math.max(0,Math.min(Math.max(0,Math.ceil(cards.length/8)-1),memoPage));
+ const view=startNotebookView('memo','',undefined);view.replaceChildren();
+ const head=nbAt(nbElement('h2','手がかり','memo-heading'),60,118);head.appendChild(nbElement('small',cards.length+'件','memo-count'));
+ const right=nbAt(nbElement('h2','謎','memo-heading mystery-heading'),880,118),all=Notebook.mysteries(SCENARIO,state),open=all.filter(m=>!m.isSolved),solved=all.filter(m=>m.isSolved);right.appendChild(nbElement('small','開いている謎　'+open.length,'memo-count'));
+ const list=nbAt(nbElement('div',undefined,'memo-clues'),52,210);list.id='nbMemoList';
+ if(!cards.length)list.appendChild(nbElement('p','まだ手がかりはない。調べて見つけたものが、ネームのカードとしてここに並ぶ。','memo-empty'));
+ for(const c of cards.slice(memoPage*8,memoPage*8+8)){
+  const b=nbButton('',()=>{state.notebook.seenCards||=[];if(!state.notebook.seenCards.includes(c.id))state.notebook.seenCards.push(c.id);memoSelectedCard=c.id;selectNotebook('cards')},'memo-clue nb-memo');b.dataset.card=c.id;b.setAttribute('aria-label',c.title+'の全文を読む');b.title=c.title;b.appendChild(memoImage(c));const copy=nbElement('div',undefined,'memo-clue-copy'),title=nbElement('div',undefined,'memo-clue-heading');title.appendChild(nbElement('b',c.title,'memo-clue-title'));if(!(state.notebook.seenCards||[]).includes(c.id))title.appendChild(nbElement('span','NEW','newmark'));copy.append(title,nbElement('p',c.shortText||c.text,'memo-clue-summary'));b.appendChild(copy);list.appendChild(b);
+ }
+ if(cards.length>8){const pager=nbAt(nbElement('nav',undefined,'memo-pager'),60,null);pager.id='nbMemoPager';pager.setAttribute('aria-label','手がかりのページ');const prev=nbButton('←',()=>stepMemoPage(-1),'memo-page-button'),next=nbButton('→',()=>stepMemoPage(1),'memo-page-button');prev.disabled=memoPage===0;next.disabled=(memoPage+1)*8>=cards.length;prev.setAttribute('aria-label','前の手がかりのページ');next.setAttribute('aria-label','次の手がかりのページ');pager.append(prev,nbElement('span','No. '+(memoPage+1)+' / '+Math.ceil(cards.length/8)),next)}
+ const mysteries=nbAt(nbElement('div',undefined,'memo-mysteries'),880,186);mysteries.setAttribute('aria-label','謎の一覧');
+ for(const m of [...open,...solved]){const q=nbElement('article',undefined,'memo-mystery'+(m.isSolved?' solved':''));q.dataset.mystery=m.id;q.appendChild(nbElement('div',m.q,'memo-question'));if(m.isSolved){q.appendChild(nbElement('p','→ '+m.answer,'memo-answer hw'));const seal=nbElement('span','解','memo-solved-seal');seal.setAttribute('aria-label','解決済み');q.appendChild(seal)}mysteries.appendChild(q)}
+ if(!all.length)mysteries.appendChild(nbElement('p','今は、まだ謎の記録はない。','memo-empty'));
+ const footer=nbAt(nbElement('div',undefined,'memo-footer'),880,null),next=memoEntries.find(([flag])=>!state.flags[flag]&&flag!=='deductionDone');
+ footer.appendChild(nbElement('div',next?'→ 次：'+(next[0]==='dutyChecked'&&!state.flags.okaboWordHeard?'旧校舎廊下でナカコに話を聞こう。':next[3]):'→ 手がかりをノートで読み返そう','memo-hint next'));
+ if(deductionReady())footer.appendChild(nbElement('p','ヒントが揃った。『推理する』で答え合わせができる。','memo-hint'));
+ for(const id of state.completedNames||[])footer.appendChild(nbButton('完成したネーム：'+NAME_DECKS[id].title,()=>reviewNameDeck(id),'btn'));
+ if(state.flags.deductionDone)footer.appendChild(nbButton('エンディングを読み返す',()=>{closeNotebook();say(SCENARIO.ending,showEnding)},'btn'));
+ renderNotebookDoodles('memo-split');updateNotebookNav();
+}
 function notebookPortraitCards(){
- if(window.SaikachiNames)SaikachiNames.acquire(state);
- const cards=(state.nameCards||[]).map(id=>{const c=window.NAME_CARDS?.[id]||Object.values(window.PORTRAITS||{}).find(p=>p.card.id===id)?.card;return c&&{...c,id}}).filter(Boolean);
- startNotebookView('cards','手がかりのコマ',cards.length+'枚');
- for(const [i,id] of (state.completedNames||[]).entries())nbAt(nbButton('完成したネーム：'+NAME_DECKS[id].title,()=>reviewNameDeck(id),'btn'),60,800+i*60);
+ const cards=notebookClues(),c=cards.find(c=>c.id===memoSelectedCard)||cards[0];startNotebookView('cards','手がかりのコマ');
  nbAt(nbButton('メモにもどる',()=>selectNotebook('memo'),'btn'),1240,110);
- if(!cards.length)nbAt(nbElement('div','肖像を読み解くと、手がかりのコマがここに残る。','memo'),60,240);
- cards.forEach((p,i)=>{const c=nbAt(nbElement('article',undefined,'nb-portrait-card'),60+(i%2)*820,210+Math.floor(i/2)*190),image=nbElement('img');const source=p.image||Object.values(window.PORTRAITS||{}).find(x=>x.card.id===p.id)?.image;if(source){image.src=source;image.alt=p.title;c.appendChild(image)}c.dataset.card=p.id;c.appendChild(nbElement('strong',p.title));c.appendChild(nbElement('p',p.text))});
+ if(!c){nbAt(nbElement('p','まだ手がかりはない。','memo-empty'),60,240);return}
+ memoSelectedCard=c.id;const article=nbAt(nbElement('article',undefined,'nb-portrait-card memo-card-detail'),60,210);article.dataset.card=c.id;article.append(memoImage(c),nbElement('strong',c.title),nbElement('p',c.text));
+ const full=nbAt(nbElement('div',undefined,'memo-card-text'),880,220);full.appendChild(nbElement('h3',c.title));full.appendChild(nbElement('p',c.detail||c.text));for(const n of c.notes||[])if(state.flags[n.when])full.appendChild(nbElement('p',n.text));
+ renderNotebookDoodles('memo-split');
 }

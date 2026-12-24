@@ -81,9 +81,7 @@ function commandEntries(kind,roomId){
   run:()=>showItemToPerson(state.showingItem,person)
  }));
  if(kind==='search')return commandPeople().map(person=>({key:commandEntryKey('person',person.flag),label:person.name,run:()=>searchPerson(person)}));
- if(kind==='show')return state.inventory.map(item=>({
-  key:commandEntryKey('item',item),label:SCENARIO.commandLabels?.items?.[item]||item,run:()=>chooseItemToShow(item)
- }));
+ if(kind==='show'){if(window.SaikachiNames)window.SaikachiNames.acquire(state);return (state.nameCards||[]).filter(id=>window.NAME_CARDS?.[id]).map(id=>{const c=window.NAME_CARDS[id];return{key:commandEntryKey(c.item?'item':'card',c.item||id),label:c.showLabel||c.title,run:()=>chooseItemToShow(id)}})}
  return Object.entries(DATA.rooms).filter(([id])=>id!==roomId).map(([id,room])=>({
   key:commandEntryKey('room',id),base:true,label:SCENARIO.commandLabels?.rooms?.[id]||room.name,
   run:()=>{commandSelection=null;moveTo(id)}
@@ -149,17 +147,18 @@ function randomConversation(){
  if(chosen.eventRelated)state.flags[chosen.seenFlag]=true;else dailyConversationHistory.get(state.room).add(chosen.id);
  commandSpeak(chosen.lines);
 }
-function showItemToPerson(item,person){
- if(!state.inventory.includes(item)||!person||person.name==='サイジ'||person.id==='saiji')return;
- const key=itemGraphicFor(item);const candidates=person.showItems?.[item]||[];const event=Events.select(candidates,state);
+function shownClue(value){if(window.SaikachiNames)window.SaikachiNames.acquire(state);const id=(state.nameCards||[]).find(id=>id===value||window.NAME_CARDS?.[id]?.item===value);return id?{id,...window.NAME_CARDS[id]}:null}
+function showItemToPerson(value,person){
+ const clue=shownClue(value);if(!clue||!person||person.name==='サイジ'||person.id==='saiji')return;
+ const item=clue.item,key=item?itemGraphicFor(item):null;const candidates=item?person.showItems?.[item]||[]:[];const event=Events.select(candidates,state);
  if(event){const lines=(event.lines||[]).map((line,i)=>i===0?[line[0],line[1],line[2]||'通常',{item:key,label:item}]:line);runEvent({...event,lines});return}
- commandSpeak([[person.name,'そのスケッチブックは、ここで確かめておこう。','通常',{item:key,label:item}]]);
+ commandSpeak([[person.name,'その手がかりは、ここで確かめておこう。','通常',key?{item:key,label:item}:undefined]]);
 }
-function chooseItemToShow(item){
- if(!state.inventory.includes(item))return;
+function chooseItemToShow(value){
+ const clue=shownClue(value);if(!clue)return;const item=clue.item;
  const people=showRecipients();
  if(!people.length){commandSpeak([['','ここには見せる相手がいない。','通常',{item:itemGraphicFor(item),label:item}]]);return}
- commandSelection='showRecipient';state.showingItem=item;renderCommands();
+ commandSelection='showRecipient';state.showingItem=clue.id;renderCommands();
 }
 function commandSpeak(lines,after=null){choicesPending=false;say(lines,after)}
 function searchPerson(person){
@@ -181,7 +180,7 @@ function chooseCommand(kind,focusFirst=true){
  if(kind==='deduce'){if(deductionReady()){if(typeof beginDeductionCommand==='function')return beginDeductionCommand();commandSpeak([['サイジ','さあ、答え合わせをしよう。','確信']],startDeduction)}return}
  if(kind==='chat'){if(deductionReady())commandSpeak([['サイジ','さあ、答え合わせの時間だ。','確信']]);else randomConversation();return}
  if(kind==='search'&&!commandPeople().length){renderCommands();commandSpeak([['','まだ探す相手がいない。']]);return}
- if(kind==='show'&&!state.inventory.length){renderCommands();commandSpeak([['','見せられるアイテムをまだ持っていない。']]);return}
+ if(kind==='show'&&!commandEntries('show',state.room).length){renderCommands();commandSpeak([['','見せられる手がかりをまだ持っていない。']]);return}
  if(kind==='listen'&&!roomOccupants().length){renderCommands();commandSpeak([['','ここには誰もいない。']]);return}
  if(typeof openCommandMotion==='function')return openCommandMotion(kind,focusFirst);
  commandSelection=kind;renderCommands();

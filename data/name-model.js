@@ -1,8 +1,15 @@
 (function(g){
  'use strict';
  const object=v=>v&&typeof v==='object'&&!Array.isArray(v),own=(o,k)=>Object.hasOwn(o,k),decks=()=>g.NAME_DECKS||{},cards=()=>g.NAME_CARDS||{};
- function acquire(s){s.nameCards||=[];for(const [id,c] of Object.entries(cards()))if(c.flag&&s.flags[c.flag]&&!s.nameCards.includes(id))s.nameCards.push(id)}
- function validateCards(ids,flags){if(!Array.isArray(ids)||new Set(ids).size!==ids.length)throw Error('カードの記録が正しくありません。');for(const id of ids){const c=own(cards(),id)&&cards()[id];if(!c||c.flag&&!flags[c.flag])throw Error('カードの入手条件が正しくありません。')}const s={flags,nameCards:[...ids]};acquire(s);return s.nameCards}
+ function acquire(s){
+  s.nameCards||=[];
+  for(const [id,c] of Object.entries(cards())){
+   if(c.acquireItem&&s.inventory?.includes(c.acquireItem))s.flags[c.flag]=true;
+   if(c.replacedBy&&s.flags[c.replaceWhen]){if(s.nameCards.includes(id)){s.nameCards=[...new Set(s.nameCards.map(x=>x===id?c.replacedBy:x))];if(s.notebook?.seenCards)s.notebook.seenCards=s.notebook.seenCards.filter(x=>x!==c.replacedBy)}continue}
+   if(c.flag&&s.flags[c.flag]&&!s.nameCards.includes(id))s.nameCards.push(id);
+  }
+ }
+ function validateCards(ids,flags,inventory=[]){if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!own(cards(),id)))throw Error('カードの記録が正しくありません。');const s={flags,inventory,nameCards:[...ids]};acquire(s);for(const id of s.nameCards){const c=cards()[id];if(c.flag&&!flags[c.flag])throw Error('カードの入手条件が正しくありません。')}return s.nameCards}
  function empty(deck){return {deck,placements:{},answers:{}}}
  function validate(draft,completed=[],owned=[],flags={}){
   const fail=()=>{throw Error('ネームの記録が正しくありません。')};

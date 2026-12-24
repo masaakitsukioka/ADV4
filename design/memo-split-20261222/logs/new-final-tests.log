@@ -1,0 +1,4 @@
+PASS chromium 1920 1080 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves
+PASS chromium 852 340 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves
+PASS webkit 1920 1080 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves
+PASS webkit 852 340 0/3/9, paging, card NEW/detail/save, solved mysteries, contrast, real closed/open/resolved show route and legacy saves

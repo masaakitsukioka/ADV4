@@ -710,7 +710,11 @@
         },
         "give": [
           "オカボーのスケッチブック"
-        ]
+        ],
+        "set": {
+          "okaboBookFound": true
+        },
+        "card": "card-okabo-closed"
       },
       {
         "lines": [
@@ -2344,6 +2348,15 @@
         80,
         80
       ]
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "torn-page",
+      "q": "誰が、なぜページを破いたのか",
+      "answer": "オカボーが自分の絵と間違えて落書きし、破って隠した",
+      "open": true,
+      "solved": "deductionDone"
     }
   ]
 }

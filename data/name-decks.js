@@ -4,25 +4,39 @@ window.NAME_CARDS = {
     "title": "クロ研の当番表",
     "text": "先週の当番はオカボー",
     "image": null,
-    "flag": "dutyChecked"
+    "flag": "dutyChecked",
+    "detail": "その日の当番はオカボー。スケッチブックの出し入れとモチーフを管理する係だ。"
   },
   "card-layout": {
     "title": "モチーフの配置図",
     "text": "二人は同じ果物を描いていた",
     "image": null,
-    "flag": "layoutChecked"
+    "flag": "layoutChecked",
+    "detail": "ナカコとオカボーは同じ果物を描いた。",
+    "notes": [
+      {
+        "when": "okaboWordHeard",
+        "text": "「創造の後には破壊がセット」とオカボーは話していた。"
+      }
+    ]
   },
   "card-okabo": {
     "title": "落書きだらけのスケッチブック",
     "text": "描き途中の絵は無事だった",
     "image": "assets/items/okabo-graffiti.png",
-    "flag": "okaboChecked"
+    "flag": "okaboChecked",
+    "item": "オカボーのスケッチブック",
+    "showLabel": "落書きだらけの\nスケッチブック",
+    "detail": "完成作には落書きがある。今週の描き途中の絵には落書きがない。"
   },
   "card-nakako-sketch": {
     "title": "ナカコのスケッチブック",
     "text": "先週の一枚が破かれている",
     "image": "assets/items/nakako-torn.png",
-    "flag": "sketchFound"
+    "flag": "sketchFound",
+    "item": "ナカコのスケッチブック",
+    "showLabel": "ナカコの\nスケッチブック",
+    "detail": "先週のクロ研で描いた1ページが破かれている。"
   },
   "card-sample-note": {
     "title": "（仮）独楽を叩く子どもの絵",
@@ -41,6 +55,18 @@ window.NAME_CARDS = {
     "text": "（仮）七枚すべてにある印",
     "image": null,
     "debugOnly": true
+  },
+  "card-okabo-closed": {
+    "title": "オカボーのスケッチブック",
+    "placeholder": "閉じた本",
+    "text": "まだ中を見ていない",
+    "image": null,
+    "item": "オカボーのスケッチブック",
+    "flag": "okaboBookFound",
+    "acquireItem": "オカボーのスケッチブック",
+    "replaceWhen": "okaboChecked",
+    "replacedBy": "card-okabo",
+    "showLabel": "オカボーの\nスケッチブック"
   }
 };
 for(const p of Object.values(window.PORTRAITS||{}))window.NAME_CARDS[p.card.id]={...p.card};

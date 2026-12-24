@@ -1,0 +1,21 @@
+debug-261118.cjs: PASS (16.8s)
+PASS 1920x1080
+PASS 1280x720
+PASS 390x844: rotation notice
+
+nakako-scene-261130.cjs: PASS (52.7s)
+PASS: first meeting, persistent room cast, search, six listening stages, checkmarks, all show variants, deduction return, promise mail, ten emotions and legacy save.
+
+deduce-name-261222.cjs: PASS (109.2s)
+PASS chromium 1920 1080 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium 1280 720 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium 852 340 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium sample debug cards and seven panels
+PASS webkit 1920 1080 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit 1280 720 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit 852 340 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit sample debug cards and seven panels
+
+nakako-scene2-261130.cjs: PASS (47.2s)
+Longest ending line: 2 page(s)
+PASS: clue prerequisite and old checkmarks, room cast, speaker lighting, eight list items and ending pagination

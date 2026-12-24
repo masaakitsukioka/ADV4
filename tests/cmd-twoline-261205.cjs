@@ -12,7 +12,7 @@ run(async page=>{
   await page.setViewportSize({width,height});
   await page.evaluate(({side,bottom,books})=>{
    mangaSafeArea.style.padding=`0 ${side}px ${bottom}px`;fitManga();
-   state.inventory=books;state.flags.layoutSeen=true;
+   state.inventory=books;state.flags.layoutSeen=true;state.flags.sketchFound=true;
    state.examined['classroom:item:'+books[0]]=[0];render();
   },{side,bottom,books});
   for(const kind of ['show','investigate']){

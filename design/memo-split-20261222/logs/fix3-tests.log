@@ -1,0 +1,30 @@
+inspect-name-fix-261222.cjs: PASS (34.0s)
+PASS chromium 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS chromium 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+
+menu-note-261120.cjs: PASS (13.1s)
+PASS: five tabs/keyboard, P from every page, persistent arrival/read/reaction, inline PHS selection, 3-slot save/load/settings/legacy, 5-person original chart and 17-person grouped views/no overlap, unchanged five-person labels, ArmedLemon swap, empty doodles, deduction lock, 1920/1280 screenshots
+
+deduce-name-261222.cjs: PASS (107.8s)
+PASS chromium 1920 1080 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium 1280 720 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium 852 340 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS chromium sample debug cards and seven panels
+PASS webkit 1920 1080 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit 1280 720 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit 852 340 full story, drag/tap/keyboard, red pen retained, draft save/load, ink, stamp, notebook review, ending
+PASS webkit sample debug cards and seven panels
+
+portrait-inspect-261222.cjs: PASS (84.8s)
+PASS chromium 1920 1080 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS chromium 1280 720 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS chromium 852 340 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS chromium debug first portrait and normalized cord
+PASS chromium 0.8s monochrome, 650ms discovery, 1.55 zoom, raised cast, oblique sequence and color/resource restore
+PASS webkit 1920 1080 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS webkit 1280 720 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS webkit 852 340 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, compare, card, notebook, partial/complete/legacy saves
+PASS webkit debug first portrait and normalized cord
+PASS webkit 0.8s monochrome, 650ms discovery, 1.55 zoom, raised cast, oblique sequence and color/resource restore

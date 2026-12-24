@@ -109,7 +109,7 @@ async function checkScene(page) {
  assert.equal(await page.evaluate(()=>state.flags.dutyChecked),true);
  await root(page,'investigate');await listShot(page,'09-list-corridor',['掲示板','扉','肖像画','当番表']);
  await root(page,'search');await listShot(page,'10-list-search',['ナカコ','オカボー','犯人']);
- await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック']);
+ await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック','モチーフの配置図','クロ研の当番表']);
 
  const legacy=await page.evaluate(()=>{
   const record=Saves.snapshot(state,textSettings);
@@ -137,7 +137,7 @@ async function checkScene(page) {
  await select(page,'investigate','作品棚');await drain(page);
  await root(page,'investigate');
  await listShot(page,'08-list-prep',['机','作品棚','窓','ドア','床','配置図','ナカコのスケッチブック','オカボーのスケッチブック']);
- await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック','オカボーのスケッチブック']);
+ await root(page,'show');await listShot(page,'11-list-show',['ナカコのスケッチブック','モチーフの配置図','クロ研の当番表','オカボーのスケッチブック']);
 
  await select(page,'investigate','オカボーのスケッチブック');await drain(page);await page.keyboard.press('Escape');await waitCommandMotion(page);await page.locator('[data-command=deduce]').click();await page.waitForFunction(()=>state.mode==='dialogue');await drain(page);
  await require('./name-test-helpers.cjs').drain(page);
