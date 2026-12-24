@@ -1,4 +1,31 @@
-// 仮台詞・未着の図版を、台本と図版だけで差し替えるためのデータ。
+window.PORTRAIT_TECHNIQUE_UNLOCK = {
+  "portrait": "portrait-4school",
+  "known": "techniquesDay3",
+  "seen": "techniquesSeen"
+};
+window.PORTRAIT_TECHNIQUES = {
+  "anamorphosis": {
+    "name": "歪み絵",
+    "text": "決まった場所から見た時だけ、本当の形が現れる",
+    "id": "anamorphosis",
+    "figure": null,
+    "known": "techniquesDay3"
+  },
+  "allegory": {
+    "name": "物に意味を込める",
+    "text": "描かれた物が、言葉の代わりをする",
+    "id": "allegory",
+    "figure": null,
+    "known": "techniquesDay3"
+  },
+  "arch": {
+    "name": "上が丸い画面",
+    "text": "上を丸くした画面。昔の格式ある肖像の型",
+    "id": "arch",
+    "figure": null,
+    "known": "techniquesDay3"
+  }
+};
 window.PORTRAITS = {
   "portrait-1father": {
     "title": "その一「笑う少女」",
@@ -127,74 +154,6 @@ window.PORTRAITS = {
         "width": 0.04
       }
     ],
-    "compare": {
-      "ref": {
-        "image": null,
-        "caption": "（仮）岸田劉生《麗子微笑》1921年",
-        "credit": "東京国立博物館所蔵　出典：ColBase"
-      },
-      "diffs": [
-        {
-          "id": "比1-1",
-          "box": [
-            0.41,
-            0.61,
-            0.62,
-            0.74
-          ],
-          "refBox": null,
-          "note": "独楽を持たせた",
-          "lines": [
-            {
-              "speaker": "サイジ",
-              "emotion": "確信",
-              "text": "（仮）ミカンの代わりに、独楽だ。"
-            }
-          ]
-        },
-        {
-          "id": "比1-4",
-          "box": [
-            0.51,
-            0.79,
-            0.57,
-            0.99
-          ],
-          "refBox": null,
-          "note": "叩く人がいない",
-          "lines": [
-            {
-              "speaker": "サイジ",
-              "emotion": "確信",
-              "text": "（仮）紐が垂れている。叩く人は、どこだ。"
-            }
-          ]
-        },
-        {
-          "id": "比1-2",
-          "box": [
-            0.2,
-            0.38,
-            0.8,
-            0.62
-          ],
-          "refBox": null,
-          "note": "ケープを足した",
-          "lines": [
-            {
-              "speaker": "サイジ",
-              "emotion": "確信",
-              "text": "（仮）元の絵は着物だけだ。ケープを重ねている。"
-            }
-          ]
-        }
-      ],
-      "sameLine": {
-        "speaker": "ハルキ",
-        "emotion": "通常",
-        "text": "（仮）元の絵と同じみたいだ。"
-      }
-    },
     "card": {
       "id": "card-1father",
       "title": "（仮）笑う少女の独楽",
@@ -215,13 +174,72 @@ window.PORTRAITS = {
         "1-4",
         "1-5"
       ],
-      "diffs": [
-        "比1-1",
-        "比1-4",
-        "比1-2"
+      "techniques": [
+        "技1-1",
+        "技1-2"
       ]
     },
-    "description": "拡大鏡で細部を調べ、画集と見比べよう。"
+    "description": "拡大鏡で細部を調べ、技法で読み解こう。",
+    "techniques": [
+      {
+        "id": "技1-1",
+        "technique": "allegory",
+        "box": [
+          0.41,
+          0.61,
+          0.62,
+          0.99
+        ],
+        "reveal": "meaning",
+        "note": "叩かれて回る物",
+        "flag": "day3_p1_object",
+        "lines": [
+          {
+            "speaker": "サイジ",
+            "emotion": "確信",
+            "text": "（仮）叩き独楽だ。叩かれて、回り続ける物。"
+          }
+        ]
+      },
+      {
+        "id": "技1-2",
+        "technique": "arch",
+        "boxes": [
+          [
+            0,
+            0,
+            0.16,
+            0.14
+          ],
+          [
+            0.84,
+            0,
+            1,
+            0.14
+          ]
+        ],
+        "reveal": "arch",
+        "note": "肖像の型を借りた",
+        "flag": "day3_p1_frame",
+        "lines": [
+          {
+            "speaker": "サイジ",
+            "emotion": "確信",
+            "text": "（仮）上が丸い。娘を描いた肖像の型だ。"
+          }
+        ]
+      }
+    ],
+    "wrongLine": {
+      "speaker": "ハルキ",
+      "emotion": "通常",
+      "text": "（仮）……ここじゃない気がする。"
+    },
+    "selectTechniqueLine": {
+      "speaker": "ハルキ",
+      "emotion": "通常",
+      "text": "（仮）先に、使う技法を選ぼう。"
+    }
   },
   "portrait-4school": {
     "title": "その四「石膏の少女」",
@@ -287,7 +305,8 @@ window.PORTRAITS = {
           0.635,
           0.075
         ],
-        "optional": true
+        "optional": true,
+        "flag": "day3_p4_flower"
       },
       {
         "id": "4-3",
@@ -349,6 +368,11 @@ window.PORTRAITS = {
             "speaker": "サイジ",
             "emotion": "確信",
             "text": "（仮）描き手が残したものかもしれない。"
+          },
+          {
+            "speaker": "ハルキ",
+            "emotion": "通常",
+            "text": "（仮）汚れ……？　正面からだと、形にならない。"
           }
         ],
         "line": [
@@ -358,82 +382,13 @@ window.PORTRAITS = {
           0.97
         ],
         "width": 0.04,
-        "special": "oblique"
+        "flag": "day3_p4_streak"
       }
     ],
-    "compare": {
-      "ref": {
-        "image": null,
-        "caption": "（仮）元になった名画の図版",
-        "credit": "（仮）所蔵・出典は作者確認待ち"
-      },
-      "diffs": [
-        {
-          "id": "比4-1",
-          "box": [
-            0.52,
-            0.03,
-            0.64,
-            0.59
-          ],
-          "refBox": null,
-          "note": "人を石膏にした",
-          "lines": [
-            {
-              "speaker": "サイジ",
-              "emotion": "確信",
-              "text": "（仮）人ではなく、石膏の像になっている。"
-            }
-          ]
-        },
-        {
-          "id": "比4-2",
-          "box": [
-            0.1,
-            0.18,
-            0.42,
-            0.65
-          ],
-          "refBox": null,
-          "note": "品々がない",
-          "lines": [
-            {
-              "speaker": "サイジ",
-              "emotion": "確信",
-              "text": "（仮）元の絵にあった品々が、消えている。"
-            }
-          ]
-        },
-        {
-          "id": "比4-3",
-          "refBox": null,
-          "note": "髑髏を鳥かごに",
-          "lines": [
-            {
-              "speaker": "サイジ",
-              "emotion": "確信",
-              "text": "（仮）髑髏の代わりに、鳥かごがある。"
-            }
-          ],
-          "line": [
-            0.3,
-            0.8,
-            0.56,
-            0.97
-          ],
-          "width": 0.05
-        }
-      ],
-      "sameLine": {
-        "speaker": "ハルキ",
-        "emotion": "通常",
-        "text": "（仮）元の絵と同じみたいだ。"
-      }
-    },
     "card": {
       "id": "card-4school",
       "title": "（仮）石膏の少女の鳥かご",
-      "text": "（仮）髑髏の代わりの空の鳥かご",
+      "text": "（仮）白い筋から現れた鳥かご",
       "image": null,
       "crop": [
         0.48,
@@ -450,12 +405,64 @@ window.PORTRAITS = {
         "4-5",
         "4-6"
       ],
-      "diffs": [
-        "比4-1",
-        "比4-2",
-        "比4-3"
+      "techniques": [
+        "技4-1",
+        "技4-2"
       ]
     },
-    "description": "拡大鏡で細部を調べ、画集と見比べよう。"
+    "description": "拡大鏡で細部を調べ、技法で読み解こう。",
+    "techniques": [
+      {
+        "id": "技4-1",
+        "technique": "anamorphosis",
+        "line": [
+          0.3,
+          0.8,
+          0.56,
+          0.97
+        ],
+        "width": 0.05,
+        "reveal": "oblique",
+        "note": "鳥かごが現れる",
+        "flag": "day3_p4_cage",
+        "lines": [
+          {
+            "speaker": "サイジ",
+            "emotion": "確信",
+            "text": "（仮）左の壁際から見ろ。……鳥かごだ。"
+          }
+        ]
+      },
+      {
+        "id": "技4-2",
+        "technique": "allegory",
+        "box": [
+          0.48,
+          0.03,
+          0.69,
+          0.94
+        ],
+        "reveal": "meaning",
+        "note": "飾られる物",
+        "flag": "day3_p4_object",
+        "lines": [
+          {
+            "speaker": "サイジ",
+            "emotion": "確信",
+            "text": "（仮）人じゃない。台に載せて、飾られる物として描いてる。"
+          }
+        ]
+      }
+    ],
+    "wrongLine": {
+      "speaker": "ハルキ",
+      "emotion": "通常",
+      "text": "（仮）……ここじゃない気がする。"
+    },
+    "selectTechniqueLine": {
+      "speaker": "ハルキ",
+      "emotion": "通常",
+      "text": "（仮）先に、使う技法を選ぼう。"
+    }
   }
 };

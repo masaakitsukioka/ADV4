@@ -1,0 +1,17 @@
+inspect-name-fix-261222.cjs: PASS (30.4s)
+PASS chromium 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS chromium 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+
+portrait-inspect-261222.cjs: PASS (72.0s)
+PASS chromium 1920 1080 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, techniques, card, notebook, partial/complete/legacy saves
+PASS chromium 1280 720 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, techniques, card, notebook, partial/complete/legacy saves
+PASS chromium 852 340 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, techniques, card, notebook, partial/complete/legacy saves
+PASS chromium debug first portrait and normalized cord
+PASS chromium 0.8s monochrome, 650ms discovery, 1.55 zoom, raised cast, oblique sequence and color/resource restore
+PASS webkit 1920 1080 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, techniques, card, notebook, partial/complete/legacy saves
+PASS webkit 1280 720 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, techniques, card, notebook, partial/complete/legacy saves
+PASS webkit 852 340 corridor entry, grayscale/color, full loupe, touch/keyboard, oblique, optional reward, techniques, card, notebook, partial/complete/legacy saves
+PASS webkit debug first portrait and normalized cord
+PASS webkit 0.8s monochrome, 650ms discovery, 1.55 zoom, raised cast, oblique sequence and color/resource restore

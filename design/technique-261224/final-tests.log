@@ -1,0 +1,8 @@
+portrait-model-261222.cjs: PASS (0.0s)
+PASS: normalized boxes/line distance, overlapping optional reward, required completion, save/card validation, old-save defaults, optional corridor detour
+
+inspect-name-fix-261222.cjs: PASS (29.3s)
+PASS chromium 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS chromium 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 1920 1080 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review
+PASS webkit 852 340 lower-left line hit/marks/note, data help, contained plate, hidden solution until ink and completed review

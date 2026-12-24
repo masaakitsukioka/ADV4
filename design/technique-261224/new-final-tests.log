@@ -1,0 +1,7 @@
+PASS model: catalogue/gating, required techniques, both arch corners, record validation, done/partial legacy saves and flags
+PASS chromium 1920 1080 unlock/flags, prompts/wrong, oblique/meaning/arch, completion cards, replay, saves, seven bookmarks and contrast
+PASS chromium 852 340 unlock/flags, prompts/wrong, oblique/meaning/arch, completion cards, replay, saves, seven bookmarks and contrast
+PASS chromium motion {"meaningMs":609,"archMs":1715,"timing":{"pi-arch-corners":500,"pi-arch-stroke":1200},"gain":[{"duration":400,"delay":0},{"duration":400,"delay":140},{"duration":400,"delay":280}]}
+PASS webkit 1920 1080 unlock/flags, prompts/wrong, oblique/meaning/arch, completion cards, replay, saves, seven bookmarks and contrast
+PASS webkit 852 340 unlock/flags, prompts/wrong, oblique/meaning/arch, completion cards, replay, saves, seven bookmarks and contrast
+PASS webkit motion {"meaningMs":611,"archMs":1709,"timing":{"pi-arch-corners":500,"pi-arch-stroke":1200},"gain":[{"duration":400,"delay":0},{"duration":400,"delay":140},{"duration":400,"delay":280}]}

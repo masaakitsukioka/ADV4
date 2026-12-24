@@ -18,7 +18,9 @@
    Object.values(value).forEach(collect);
   }
   collect(scenario);
-  for(const p of Object.values(global.PORTRAITS||{}))flagTypes.set(p.doneFlag,'boolean');
+  for(const p of Object.values(global.PORTRAITS||{})){flagTypes.set(p.doneFlag,'boolean');for(const s of [...p.hotspots,...p.techniques])if(s.flag)flagTypes.set(s.flag,'boolean')}
+  for(const t of Object.values(global.PORTRAIT_TECHNIQUES||{}))if(t.known)flagTypes.set(t.known,'boolean');
+  if(global.PORTRAIT_TECHNIQUE_UNLOCK)flagTypes.set(global.PORTRAIT_TECHNIQUE_UNLOCK.seen,'boolean');
   for(const d of Object.values(global.NAME_DECKS||{}))flagTypes.set(d.doneFlag,'boolean');
   function validateCommandHistory(value){
    const history={};
@@ -120,6 +122,7 @@
    for(const [id,d] of Object.entries(global.NAME_DECKS||{})){if(nameProgress.completedNames.includes(id)){if(flags[d.doneFlag]===false)fail();flags[d.doneFlag]=true}else if(flags[d.doneFlag])fail()}
    const portraitProgress=global.SaikachiPortraits?global.SaikachiPortraits.validate(p.portraits,owned):{portraits:{},nameCards:[]};
    for(const [id,portrait] of Object.entries(global.PORTRAITS||{})){const done=portraitProgress.portraits[id]?.done===true;if(flags[portrait.doneFlag]===true&&!done)fail();if(done){if(own(flags,portrait.doneFlag)&&flags[portrait.doneFlag]!==true)fail();flags[portrait.doneFlag]=true}}
+   global.SaikachiPortraits?.syncFlags({flags,portraits:portraitProgress.portraits});
    const deductionStep=p.deductionStep;
    if(deductionStep!==undefined&&(!flags.okaboChecked||flags.deductionDone||!Number.isInteger(deductionStep)||deductionStep<0||deductionStep>=scenario.questions.length))fail();
    if(!Number.isInteger(settings.textSpeed)||settings.textSpeed<0||settings.textSpeed>3||typeof settings.auto!=='boolean'||(settings.sound!==undefined&&typeof settings.sound!=='boolean')||(settings.se!==undefined&&typeof settings.se!=='boolean')||(settings.bgm!==undefined&&typeof settings.bgm!=='boolean'))fail();

@@ -46,20 +46,6 @@
 @keyframes piBurst{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 #portraitInspect .pi-fx{position:absolute;font:900 64px var(--font-head);color:#fff;-webkit-text-stroke:3px #111;paint-order:stroke;animation:piFx .8s ease-out both;pointer-events:none;white-space:nowrap}
 @keyframes piFx{0%{opacity:0;transform:rotate(-10deg) scale(2.2)}20%{opacity:1;transform:rotate(-10deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:rotate(-10deg) scale(1.05) translateY(-14px)}}
-#portraitInspect .pi-book{position:absolute;left:70px;top:70px;width:560px;height:830px;transform:translateX(-120%) rotate(-3deg);transition:transform .6s cubic-bezier(.3,.7,.2,1);padding:40px 38px;box-sizing:border-box;visibility:hidden}
-#portraitInspect .pi-book::before{content:"";position:absolute;inset:0;z-index:-1;background:#e8e8e5;box-shadow:0 20px 40px #0009,inset -18px 0 30px #0003}
-#portraitInspect .pi-book.open{transform:translateX(0) rotate(-1.5deg);visibility:visible}
-#portraitInspect .pi-book .pi-cap{font:700 17px var(--font-head);color:#333;margin-top:12px;letter-spacing:.05em}
-#portraitInspect .pi-book .pi-credit{font:12px var(--font-body);color:#555;line-height:1.4}
-#portraitInspect .pi-book .pi-no{font:12px var(--font-body);color:#777;letter-spacing:.2em}
-#portraitInspect .pi-ref-wrap{position:relative;width:484px;height:648px;margin-top:8px;box-shadow:0 0 0 1px #aaa}
-#portraitInspect .pi-reference{position:absolute;background:center/100% 100% no-repeat}
-#portraitInspect .pi-ref-marks{position:absolute;pointer-events:none}
-#portraitInspect .pi-print{filter:grayscale(1) contrast(1.05)}
-#portraitInspect .pi-print::after,#portraitInspect .pi-card-pic::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 2px,#00000014 2px 3px)}
-#portraitInspect .pi-slip{position:absolute;right:-26px;bottom:60px;width:150px;padding:10px 12px;background:#fafaf8;border:1px solid #bbb;transform:rotate(6deg);font:12px var(--font-body);color:#555;box-shadow:2px 3px 4px #0004}
-#portraitInspect .pi-slip b{display:block;font:700 14px var(--font-head);color:#333;margin-bottom:4px}
-#portraitInspect .pi-note{position:absolute;font:400 30px var(--hw-font);color:var(--pi-red);white-space:nowrap;transform:rotate(-6deg);animation:piStick .35s ease-out both;max-width:440px}
 #portraitInspect .pi-tools{position:absolute;left:calc(1548px + var(--extra-x));top:0;width:360px;height:1080px}
 #portraitInspect .pi-stamp{position:absolute;display:inline-block;border:3px solid var(--pi-blue,#2c5d9f);color:var(--pi-blue,#2c5d9f);font:700 24px var(--font-head);padding:2px 9px;transform:rotate(-3deg);letter-spacing:.12em;background:#f7f5ee99;filter:url(#ink);transition:filter .8s ease;cursor:pointer}
 #portraitInspect .pi-heading{left:16px;top:119px;cursor:default}
@@ -70,7 +56,7 @@
 #portraitInspect .pi-tool .s1,#portraitInspect .pi-tool .s4{font:900 52px var(--font-head)}
 #portraitInspect .pi-tool .s2{font:900 34px var(--font-body)}
 #portraitInspect .pi-tool .s3{font:700 30px var(--font-head)}
-#portraitLoupeTool{left:20px;top:186px}#portraitCompareTool{left:34px;top:268px}
+#portraitLoupeTool{left:20px;top:186px}#portraitTechniqueTool{left:34px;top:268px}
 #portraitBack{left:30px;top:362px;font-size:22px}
 #portraitInspect .pi-prog{position:absolute;left:18px;width:310px}
 #portraitInspect .pi-prog h4{margin:0 0 8px;font:700 18px var(--font-head);color:#3a3a3a;letter-spacing:.1em}
@@ -109,7 +95,6 @@
 #portraitInspect .pi-tool :is(.s2,.s4){color:#fff;background:#141414!important}
 #mangaStage.portrait-mono #portraitInspect .pi-stamp{filter:url(#ink) grayscale(1)}
 #mangaStage.portrait-mono #portraitInspect .pi-tool{filter:grayscale(1)}
-#portraitInspect .pi-reference{filter:grayscale(1)}
 #mangaStage.portrait-mono #portraitInspect .pi-frame::after{filter:grayscale(1)}
 #mangaStage.portrait-mono #portraitInspect .pi-loupe:not(.hot){box-shadow:0 0 0 7px #777,0 0 0 9px #333,0 14px 30px #0009,inset 0 0 30px #0006}
 #portraitInspect .pi-loupe::after{filter:grayscale(1)}
@@ -126,10 +111,58 @@
 
 /* Found details are replayed from their sticky, never rediscovered through the loupe. */
 #portraitInspect .pi-sticky{border:0;padding:0;pointer-events:auto;cursor:pointer}
-#portraitInspect[data-mode="compare"] .pi-sticky{pointer-events:none;cursor:default}
+#portraitInspect .pi-sticky:disabled{pointer-events:none;cursor:default}
 #portraitInspect .pi-sticky:focus-visible{outline:4px dashed var(--pi-red);outline-offset:4px}
 #portraitInspect .pi-hit-range{position:absolute;border:1px solid #83d0eaaa;background:#83d0ea18;border-radius:36px;pointer-events:none;box-sizing:border-box;font:700 24px var(--font-head);color:#fff;display:grid;place-items:center}
 #portraitInspect .pi-hit-range.line{border-radius:999px}
 #portraitInspect .pi-hit-range[data-locked="true"]{border-style:dashed;background:#ffffff0c}
 #mangaStage.portrait-debug .pi-target{opacity:1;border:1px dashed #ffffff99}
 #mangaStage.portrait-debug .pi-target.pi-locked{color:#fff;font:700 22px var(--font-head)}
+
+/* Technique bookmarks replace the external comparison book. All figures are local placeholders. */
+#portraitInspect .pi-techniques{position:absolute;left:80px;top:88px;width:320px;display:grid;grid-template-columns:320px;gap:24px;pointer-events:auto}
+#portraitInspect .pi-techniques[hidden],#portraitInspect .pi-technique-tag[hidden],#portraitInspect .pi-tech-new[hidden]{display:none}
+#portraitInspect .pi-technique-card{position:relative;width:320px;height:200px;box-sizing:border-box;padding:12px;border:2px solid #8b8a86;background:#f4f1ea;color:#1b1b1b;transform:rotate(var(--pi-tilt));text-align:left;cursor:pointer;transition:translate .18s,box-shadow .18s;box-shadow:1px 3px 4px #0004}
+#portraitInspect .pi-technique-card.selected{border:4px solid #c0392b;translate:0 -6px;box-shadow:3px 9px 12px #0007}
+#portraitInspect .pi-technique-card:focus-visible{outline:3px dashed #c0392b;outline-offset:4px}
+#portraitInspect .pi-technique-head{display:contents}
+#portraitInspect .pi-technique-figure{position:absolute;left:12px;top:12px;width:120px;height:100px;border:1px solid #8b8a86;box-sizing:border-box;background:repeating-linear-gradient(-35deg,#f3f1ea 0 7px,#dcd9d0 7px 8px);display:grid;place-items:center;font:400 16px var(--font-body);color:#555}
+#portraitInspect .pi-technique-figure img{width:100%;height:100%;object-fit:contain}
+#portraitInspect .pi-technique-name{position:absolute;left:144px;right:12px;top:14px;font:900 28px/1.2 var(--font-body);color:#1b1b1b;overflow-wrap:anywhere}
+#portraitInspect .pi-technique-summary{position:absolute;left:12px;right:12px;bottom:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:400 18px/1.45 var(--font-body);color:#3a3a3a}
+#portraitInspect .pi-techniques.dense{width:340px;top:0;grid-template-columns:154px 154px;gap:16px}
+#portraitInspect .dense .pi-technique-card{width:154px;padding:8px}
+#portraitInspect .dense .pi-technique-figure{position:static;float:right;margin-left:4px;width:34px;height:28px;font-size:12px}
+#portraitInspect .dense .pi-technique-name{position:static;display:block;font-size:28px;line-height:1.08}
+#portraitInspect .dense .pi-technique-summary{left:8px;right:8px;bottom:8px;line-height:1.2}
+#portraitInspect .dense .pi-technique-head{position:absolute;display:block;left:8px;right:8px;top:0}
+#portraitInspect .dense .selected .pi-technique-head{left:6px;right:6px;top:-2px}
+#portraitInspect .dense .selected .pi-technique-summary{left:6px;right:6px;bottom:6px}
+#portraitInspect .pi-technique-tag{position:absolute;padding:3px 7px;border:1px solid #c0392b;background:#f4f1ea;color:#c0392b;font:700 18px var(--font-body);pointer-events:none;z-index:6;white-space:nowrap}
+#portraitInspect .pi-tech-new{color:#c0392b;font:900 17px var(--font-body);border:1px solid currentColor;padding:0 4px;margin-left:8px}
+#portraitTechniqueTool:disabled{opacity:.35;cursor:default}
+#portraitInspect .pi-tech-sticky{font-size:24px;color:#2f5aa0}
+#portraitInspect .pi-meaning-note{position:absolute;width:360px;font:400 30px/1.3 ArmedLemon,var(--font-body);color:#2f5aa0;animation:piWrite .6s linear both;pointer-events:none;white-space:normal}
+@keyframes piWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#portraitInspect .pi-arch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#portraitInspect .pi-arch-corners{fill:#000;fill-opacity:.6;opacity:1;animation:piArchDim .5s linear both}
+#portraitInspect .pi-arch-stroke{fill:none;stroke:#c0392b;stroke-width:4;stroke-linecap:round;stroke-dasharray:var(--pi-arch-length);stroke-dashoffset:0;animation:piArchDraw 1.2s .5s linear both}
+@keyframes piArchDim{from{opacity:0}to{opacity:1}}
+@keyframes piArchDraw{from{stroke-dashoffset:var(--pi-arch-length)}to{stroke-dashoffset:0}}
+#portraitInspect.pi-unlocking .pi-technique-card{animation:piTechniqueGain .4s var(--pi-gain-delay) cubic-bezier(.2,1.2,.3,1) both}
+@keyframes piTechniqueGain{from{opacity:0;translate:-70px 35px;scale:.7}to{opacity:1;translate:0 0;scale:1}}
+#portraitInspect .pi-card-pic::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 2px,#00000014 2px 3px)}
+@media(max-width:1279px),(max-height:650px){
+ #portraitInspect .pi-techniques{top:60px}
+ #portraitInspect .pi-technique-card{height:240px}
+ #portraitInspect .pi-technique-figure{width:72px;height:60px}
+ #portraitInspect .pi-technique-name{left:96px;right:8px;font-size:max(28px,calc(12.5px / var(--manga-scale)));line-height:1.1}
+ #portraitInspect .pi-technique-summary{font-size:max(18px,calc(12.5px / var(--manga-scale)));line-height:1.2}
+ #portraitInspect .pi-techniques.dense{top:0;gap:16px}
+ #portraitInspect .dense .pi-technique-card{height:232px}
+ #portraitInspect .dense .pi-technique-figure{width:24px;height:20px;font-size:12px}
+ #portraitInspect .dense .pi-technique-name{font-size:max(28px,calc(12.5px / var(--manga-scale)));line-height:1.03}
+ #portraitInspect .dense .pi-technique-summary{line-height:1}
+}
+
+#mangaStage.portrait-active:has(.pi-techniques.dense:not([hidden])):not(.portrait-talk) .character-card{translate:0 450px}
